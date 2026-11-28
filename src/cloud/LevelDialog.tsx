@@ -47,7 +47,7 @@ export function LevelDialog({
                 />
                 <span className="level-option-name">{name}</span>
                 <span className="level-option-mark" aria-hidden="true">
-                  {!open ? "🔒" : l === level ? "← הרמה שלך" : "✓"}
+                  {!open ? "🔒" : l === level ? "הרמה שלך" : "✓"}
                 </span>
               </label>
             );

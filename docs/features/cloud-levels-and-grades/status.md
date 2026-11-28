@@ -7,9 +7,9 @@
 - [x] Design — designer — 2026-11-28
 - [x] Architecture — tech-lead — 2026-11-28
 - [x] Implementation — developer — 2026-11-28
-- [ ] Tests — qa — not started
+- [x] Tests — qa — 2026-11-28 (cloud 29/29 ×2, api 25/25, live 452/452)
 
-**Current phase:** qa
+**Current phase:** ממתין לריוויו
 **Branch:** `feature/cloud-levels-and-grades`
 **PR:** not opened yet
 

@@ -17,7 +17,7 @@ export default defineConfig({
   use: { baseURL: 'http://localhost:5174', viewport: { width: 390, height: 664 } },
   webServer: [
     {
-      command: `cd api && DEV_AUTH=1 PAYWALL=${PAYWALL} PORT=8788 node --import tsx src/index.ts`,
+      command: `cd api && DEV_AUTH=1 REGISTRATIONS_PER_HOUR=1000 PAYWALL=${PAYWALL} PORT=8788 node --import tsx src/index.ts`,
       url: 'http://localhost:8788/health',
       reuseExistingServer: false,
     },
