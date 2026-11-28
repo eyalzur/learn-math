@@ -101,7 +101,8 @@ export function createApp(o: AppOptions) {
   app.put("/child/settings", h(async (q, r) => r.json(await svc.childSetSettings(o.deps, child(q), q.body ?? {}))));
   app.post("/child/session", h(async (q, r) => r.json(await svc.childStartSession(o.deps, child(q), q.body ?? {}))));
   app.post("/child/session/:sid/answer", h(async (q, r) => r.json(await svc.childAnswer(o.deps, child(q), q.params.sid, q.body?.correct === true))));
-  app.post("/child/session/:sid/finish", h(async (q, r) => { await svc.childFinish(o.deps, child(q), q.params.sid); r.json({ ok: true }); }));
+  app.get("/child/topics", h(async (q, r) => r.json(await svc.childTopics(o.deps, child(q)))));
+  app.post("/child/session/:sid/finish", h(async (q, r) => r.json(await svc.childFinish(o.deps, child(q), q.params.sid))));
 
   // ── dev only
   if (o.devClock) {

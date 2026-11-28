@@ -43,7 +43,8 @@ export function createHttpApi(
     childSetSettings: (s) => C("PUT", "/child/settings", s),
     childStartSession: (i) => C("POST", "/child/session", i),
     childAnswer: (sid, correct) => C("POST", `/child/session/${encodeURIComponent(sid)}/answer`, { correct }),
-    childFinish: async (sid) => void (await C("POST", `/child/session/${encodeURIComponent(sid)}/finish`)),
+    childTopics: () => C("GET", "/child/topics"),
+    childFinish: (sid) => C("POST", `/child/session/${encodeURIComponent(sid)}/finish`),
     childAbandon: async () => {},
   };
 }

@@ -110,6 +110,7 @@ export function createLocalApi(tokens: { parent: () => string | undefined; child
     childLink: (code) => svc.childLink(deps, child(), code),
     childMe: () => svc.childMe(deps, child()),
     childSetSettings: (s) => svc.childSetSettings(deps, child(), s),
+    childTopics: () => svc.childTopics(deps, child()),
     childStartSession: (i) => svc.childStartSession(deps, child(), i),
     childAnswer: (sid, correct) => svc.childAnswer(deps, child(), sid, correct),
     childFinish: (sid) => svc.childFinish(deps, child(), sid),

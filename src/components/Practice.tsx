@@ -53,6 +53,9 @@ interface PracticeProps {
    *  default). See docs/features/resume-interrupted-practice/architecture.md. */
   initialIndex?: number;
   initialCorrectCount?: number;
+  /** A small label beside the title — the lesson's level in the two-app version (see
+   *  docs/features/cloud-levels-and-grades/). Absent → the title alone, exactly as before. */
+  titleBadge?: { text: string; tone: "easy" | "medium" | "hard" };
 }
 
 /** One burst-star particle's randomized path — picked once per correct answer in
@@ -96,6 +99,7 @@ export function Practice({
   onAnswered,
   initialIndex = 0,
   initialCorrectCount = 0,
+  titleBadge,
 }: PracticeProps) {
   const [index, setIndex] = useState(initialIndex);
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
@@ -337,7 +341,15 @@ export function Practice({
         onExit();
       }}
       headerRightLabel={`שאלה ${index + 1} מתוך ${lesson.questions.length}`}
-      title={<h2 className="practice-title">{lesson.title}</h2>}
+      title={
+        titleBadge ? (
+          <h2 className="practice-title">
+            {lesson.title} <span className={`level-badge level-${titleBadge.tone}`}>{titleBadge.text}</span>
+          </h2>
+        ) : (
+          <h2 className="practice-title">{lesson.title}</h2>
+        )
+      }
       aboveProblem={dots && <QuantityDots data={dots} label={mathToWords(question.prompt)} />}
       problemText={isWordProblem ? segmented(question.prompt) : <>{promptWithEquals(question.prompt)}</>}
       isWordProblem={isWordProblem}

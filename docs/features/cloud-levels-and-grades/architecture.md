@@ -132,3 +132,13 @@ FinishResult   = { score, correct, total, played: Level|null, before: Level|null
 
 ## Open Questions
 None.
+
+## Implementation Notes
+Built as planned. The level logic is in `src/data/levels.ts`. The session and finish logic is in `src/cloud/server/service.ts`, plus the new `childTopics` and `GET /child/topics`. The kids-app screens are the new `src/cloud/LevelDialog.tsx` and `src/cloud/LevelResult.tsx`, plus optional props `gradeTabs`/`cardStatus` on `TopicPicker` and `titleBadge` on `Practice`. The parent rows are in `ParentApp.tsx`. Styles are in `src/cloud/cloud.css`, all with new class names.
+
+Deviations:
+- **Level dialog:** it is the same overlay pattern the parent app already uses (`.cloud-overlay` + `role="dialog"`, Esc and backdrop close, `autoFocus` on the recommended radio). It is not a native `<dialog>`, so it is consistent with the existing cloud screens. The behaviour is the same as planned.
+- **Grade letters:** the row shows `{shortLabel}׳` (for example `א׳`), because `Grade.shortLabel` holds only the bare letter.
+- **Parent topic row:** the old date at the end of the row was dropped, to match design §5 exactly. Dates stay in "תרגולים אחרונים".
+- **`TopicLevelView` has no `inProgressLevel`.** Nothing reads it: a tap on an in-progress topic resumes without showing a level.
+- **Tests:** two existing service tests assumed 20-question, mid-lesson-adaptive sessions, and were rewritten for 10 questions at a fixed level. New tests cover the level rule, a replay, `bad_level`, the fixed-levels topic, the old-progress mapping, the legacy session and `lastGradeId`. They are in `api/test/service.test.ts` and `api/test/levels.test.ts`: 25/25 pass.
