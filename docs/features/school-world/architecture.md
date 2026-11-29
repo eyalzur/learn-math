@@ -73,3 +73,45 @@ Deviations:
   - going back to the map after a lesson that raised the level, where the building swaps and the professor's congratulation appears.
 
   None of these screens had any errors.
+
+## Revision 2 — 2026-11-29
+### Affected Files
+- `src/cloud/SchoolWorld.tsx`:
+  - each building is placed by its index from the bottom;
+  - the path is built bottom-up, with no stub;
+  - the page scrolls to the bottom on open and on a grade change;
+  - the copy says "שיעור".
+- `src/cloud/world.css`: buildings are centred without `transform`, and the pop-in keyframe only scales.
+- `tests/cloud/school-world.spec.ts` and the other cloud specs: they follow the new copy and order (qa).
+
+### Technical Approach
+- **The sideways jump (R1).** `src/App.css` has a global `button:active { transform: translateY(5px) }`. It replaces the building's `transform: translateX(-50%)`, so on a touch the building shifts half its width.
+  - Centre with `margin-left: -86px` instead (half of the 172px width). `transform` is then free for the press dip.
+  - `world-pop` animates `transform: scale(0.6)` only, with the default `transform-origin` (centre).
+- **Order (R2).**
+  - Row of topic `i` = `n-1-i`, and `top = 40 + row*ROW`.
+  - `xOf` keys on `i`, so the first topic stays on the right and the zigzag alternates up the map.
+  - DOM order stays `i` ascending, so screen readers and Tab start at the first topic.
+  - The `--i` stagger stays on `i`, so the bottom building pops in first.
+- **Path (R5).**
+  - Points are taken in topic order (bottom → top), with the same S-curves.
+  - `M` starts at the first point: the old `M x y-120 L` stub is deleted.
+  - With one topic, `d` is just `M x y`, which draws nothing visible.
+- **Opens at the bottom (R3).**
+  - A `useLayoutEffect` on `[gradeId, topics.length]` calls `window.scrollTo(0, document.documentElement.scrollHeight)` when `celebrate` is null.
+  - If `celebrate` is set, the existing `scrollIntoView` on the upgraded school runs instead.
+  - A layout effect avoids a visible jump from the top.
+- **Copy (R4).** The professor's lines and the sheet's heading follow design.md Revision 2 verbatim.
+
+### Edge Cases
+- **Topics load after the first render.** `topics.length` is in the deps, so the page re-scrolls when they arrive.
+- **The settings dialog and the sheet** are overlays: opening them does not change `gradeId`, so there is no re-scroll.
+- **Back from a lesson without an upgrade:** SchoolWorld remounts, so it opens at the bottom (R3).
+
+### Risks
+- A long scroll on open.
+  - This is accepted: the map is about 200px per topic.
+  - Under reduced motion it stays instant, because `scrollTo` here is never smooth.
+
+### Open Questions
+None.
