@@ -9,9 +9,9 @@
 - [x] Implementation — developer — 2026-11-29
 - [x] Tests — qa — 2026-11-29 (cloud 40/40 ×2, api 25/25, live 452/452)
 
-**Current phase:** ממתין לריוויו
+**Current phase:** done — מוזג ל-`main`
 **Branch:** `feature/school-world`
-**PR:** https://github.com/eyalzur/learn-math/pull/143
+**PR:** https://github.com/eyalzur/learn-math/pull/143 — מוזג 2026-11-29
 
 ## Open questions / blockers
 None.
