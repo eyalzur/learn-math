@@ -67,13 +67,15 @@ function Demo() {
       </div>
       <SchoolWorld
         name="נועם"
+        greeting="שלום נועם!"
+        onOpenSettings={() => setNote("כאן נפתחות ההגדרות")}
         avatarEmoji="🐼"
         grades={grades.map((g) => ({ id: g.id, label: g.label, letter: `${g.shortLabel}׳` }))}
         gradeId={gradeId}
         onGrade={(id) => { setGradeId(id); setCelebrate(null); }}
         topics={topics}
         celebrate={celebrate}
-        onStart={(id, l) => setNote(`כאן היה מתחיל שיעור: ${topics.find((t) => t.id === id)?.title}, רמה ${["קלה", "בינונית", "קשה"][l]}`)}
+        onStart={(id, l) => setNote(`כאן היה מתחיל שיעור: ${topics.find((t) => t.id === id)?.title}${l !== null ? `, רמה ${["קלה", "בינונית", "קשה"][l]}` : ""}`)}
       />
     </>
   );

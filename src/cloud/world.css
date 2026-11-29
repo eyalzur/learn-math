@@ -22,7 +22,7 @@
   background:
     radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.18) 0 2px, transparent 3px) 0 0 / 46px 46px,
     linear-gradient(var(--w-grass), var(--w-grass-dark));
-  padding-bottom: 200px;
+  padding-bottom: 40px;
 }
 
 /* The sky and hills: the top of the generated campus picture, fading into the meadow. */
@@ -41,28 +41,32 @@
   top: 0;
   z-index: 5;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 10px 12px;
+  gap: 6px 8px;
+  padding: 8px 12px 10px;
   background: rgba(255, 250, 243, 0.86);
   backdrop-filter: blur(6px);
   border-radius: 0 0 22px 22px;
   box-shadow: 0 4px 14px rgba(63, 42, 79, 0.15);
 }
-.world-hello { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; font-weight: 700; }
+.world-hello { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; font-weight: 700; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .world-avatar { font-size: 1.6rem; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 2px 0 var(--w-path-edge); }
-.world-grades { display: flex; gap: 6px; }
+.world-grades { display: flex; gap: 10px; order: 3; width: 100%; justify-content: center; }
+.world button { box-shadow: none !important; }
+.world-settings { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; font-size: 1.3rem; cursor: pointer; box-shadow: none !important; display: grid; place-items: center; flex: none; }
+.world:has(.world-professor) { padding-bottom: 200px; }
 .world-grades button {
   width: 44px; height: 44px; border-radius: 50%;
   border: 3px solid #fff; background: #e9dcf7; color: var(--w-ink);
   font: inherit; font-size: 1.15rem; font-weight: 800; cursor: pointer;
-  box-shadow: 0 3px 0 rgba(63, 42, 79, 0.25);
+  box-shadow: 0 3px 0 rgba(63, 42, 79, 0.25) !important;
 }
 .world-grades button.on { background: var(--w-accent); color: #fff; transform: translateY(-2px); }
 .world-grades button:focus-visible, .world-school:focus-visible, .world-start:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
-.world-map { position: relative; margin-top: 70px; }
+.world-map { position: relative; margin-top: 40px; }
 .world-path { position: absolute; inset: 0; width: 100%; height: 100%; }
 .world-path path { fill: none; stroke-linecap: round; }
 .world-path-edge { stroke: var(--w-path-edge); stroke-width: 46; }
@@ -173,12 +177,12 @@
 .world-history li { display: grid; grid-template-columns: 4em 1fr auto; align-items: center; padding: 8px 12px; border-radius: 12px; background: #fff; font-weight: 700; }
 .world-history-score { font-size: 1.2rem; font-weight: 800; color: var(--w-accent); }
 .world-empty { margin: 0; color: #6b5b78; font-weight: 700; }
-.world-start {
+.world .world-start {
   margin-top: 6px; min-height: 56px; border: 0; border-radius: 18px;
   background: var(--w-accent); color: #fff; font: inherit; font-size: 1.15rem; font-weight: 800; cursor: pointer;
-  box-shadow: 0 5px 0 #8c1a57;
+  box-shadow: 0 5px 0 #8c1a57 !important;
 }
-.world-start:active { transform: translateY(3px); box-shadow: 0 2px 0 #8c1a57; }
+.world .world-start:active { transform: translateY(3px); box-shadow: 0 2px 0 #8c1a57 !important; }
 
 @keyframes world-pop { from { transform: translateX(-50%) scale(0.6); opacity: 0; } }
 @keyframes world-bubble-in { from { transform: scale(0.6); opacity: 0; } }

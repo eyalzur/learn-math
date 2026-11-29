@@ -7,10 +7,10 @@ import { speak, speechSupported } from "../data/speech";
 import { showError } from "./errors";
 import { feedback } from "./feedback";
 import { Practice } from "../components/Practice";
-import { LevelDialog } from "./LevelDialog";
+import { SchoolWorld, type WorldTopic } from "./SchoolWorld";
+import { hasAnySettings } from "../lib/settingsVisibility";
 import { LevelResult } from "./LevelResult";
 import { SettingsDialog } from "../components/SettingsDialog";
-import { TopicPicker } from "../components/TopicPicker";
 import { ApiError, type ChildMe, type CloudApi, type FinishResult, type SessionView, type TopicLevelView } from "./server/types";
 
 type Screen =
@@ -19,10 +19,6 @@ type Screen =
   | { name: "result"; result: FinishResult; topic: Topic };
 
 const STOP_TEXT = "בקשו מההורים להמשיך";
-
-/** The picture the child chose sits in the greeting. (The old profile drawer belongs to the on-device
- *  roster; here nothing about the child lives on the device, so there is no drawer yet.) */
-const greeting = (name: string, emoji: string) => `${emoji} שלום ${name}!`;
 
 const gradeOrNull = (id: string | undefined) => {
   if (!id) return null;
@@ -46,7 +42,8 @@ export function ChildApp({ api, initialCode, onLeave }: { api: CloudApi; initial
   const [offline, setOffline] = useState(false);
   const [topics, setTopics] = useState<TopicLevelView[]>([]);
   const [chosenGradeId, setChosenGradeId] = useState<string | null>(null);
-  const [choosing, setChoosing] = useState<{ topic: Topic; level: LevelIndex; reached: LevelIndex } | null>(null);
+  /** A school that just went up a level: the map plays the upgrade when the child gets back to it. */
+  const [celebrate, setCelebrate] = useState<{ topicId: string; from: LevelIndex } | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -94,21 +91,15 @@ export function ChildApp({ api, initialCode, onLeave }: { api: CloudApi; initial
 
   function chooseGrade(gradeId: string) {
     setChosenGradeId(gradeId);
+    setCelebrate(null);
     api.childSetSettings({ lastGradeId: gradeId }).then(
       (settings) => setMe((m) => (m ? { ...m, settings } : m)),
       () => setOffline(true),
     );
   }
 
-  /** A card tap: straight in when only "קלה" is open or a lesson is under way, else the level choice. */
-  function open(topic: Topic) {
-    const st = statusOf(topic.id);
-    if (st && st.reached > 0 && !st.inProgress) setChoosing({ topic, level: st.level, reached: st.reached });
-    else void start(topic);
-  }
-
   async function start(topic: Topic, level?: LevelIndex) {
-    setChoosing(null);
+    setCelebrate(null);
     try {
       const session = await api.childStartSession({ gradeId: grade.id, topicId: topic.id, ...(level !== undefined ? { level } : {}) });
       setScreen({ name: "practice", session, questions: session.questions });
@@ -175,35 +166,48 @@ export function ChildApp({ api, initialCode, onLeave }: { api: CloudApi; initial
         result={screen.result}
         nextLevel={screen.result.after}
         onNext={() => void start(screen.topic, screen.result.after ?? undefined)}
-        onHome={() => { setScreen({ name: "home" }); void load(); void loadTopics(); }}
+        onHome={() => {
+          const r = screen.result;
+          if (r.played !== null && r.before !== null && r.after !== null && r.played === r.before && r.after > r.before) {
+            setCelebrate({ topicId: screen.topic.id, from: r.before });
+          }
+          setScreen({ name: "home" });
+          void load();
+          void loadTopics();
+        }}
       />
     );
   }
 
   return (
     <div className="cloud-kids-scope">
-      <TopicPicker
-        studentId={me.child.id}
-        gradeLabel={greeting(me.child.name, avatarFor({ id: me.child.id, avatar: me.child.avatar }).emoji)}
-        locked={locked}
-        topics={grade.topicSets}
-        onSelect={open}
-        gradeTabs={{ grades: grades.map((g) => ({ id: g.id, label: g.label, letter: `${g.shortLabel}׳` })), currentId: grade.id, onChange: chooseGrade }}
-        cardStatus={(t) => {
+      <SchoolWorld
+        name={me.child.name}
+        greeting={`שלום ${me.child.name}!`}
+        avatarEmoji={avatarFor({ id: me.child.id, avatar: me.child.avatar }).emoji}
+        grades={grades.map((g) => ({ id: g.id, label: g.label, letter: `${g.shortLabel}׳` }))}
+        gradeId={grade.id}
+        onGrade={chooseGrade}
+        topics={grade.topicSets.map((t): WorldTopic => {
           const st = statusOf(t.id);
-          const level = st?.level ?? 0;
-          return (
-            <span className="topic-level">
-              <span className={`level-badge level-${LEVEL_TONES[level]}`}>{`רמה ${LEVEL_NAMES[level]}`}</span>
-              <span className="topic-score">{st?.score != null ? `ציון ${st.score}` : "עוד לא תרגלת"}</span>
-            </span>
-          );
+          return {
+            id: t.id,
+            title: t.title,
+            state: !t.reviewed ? "soon" : locked ? "locked" : "open",
+            level: st?.level ?? 0,
+            reached: st?.reached ?? 0,
+            score: st?.score ?? null,
+            lessons: st?.recent ?? [],
+            inProgress: st?.inProgress ?? false,
+          };
+        })}
+        onStart={(id, level) => {
+          const topic = grade.topicSets.find((t) => t.id === id);
+          if (topic) void start(topic, level ?? undefined);
         }}
-        onBack={() => { void load(); void loadTopics(); }}
-        backLabel="↻ רענון"
-        onOpenSettings={() => setSettingsOpen(true)}
-        avatar={avatarFor({ id: me.child.id, avatar: me.child.avatar })}
-        {...settingsProps}
+        onOpenSettings={hasAnySettings(settingsProps) ? () => setSettingsOpen(true) : undefined}
+        showProfessor={!locked}
+        celebrate={celebrate}
       />
       {locked && <div aria-hidden="true" style={{ height: 220 }} />}
       {locked && (
@@ -222,15 +226,6 @@ export function ChildApp({ api, initialCode, onLeave }: { api: CloudApi; initial
         />
       )}
       {settingsOpen && <SettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} {...settingsProps} />}
-      {choosing && (
-        <LevelDialog
-          title={choosing.topic.title}
-          level={choosing.level}
-          reached={choosing.reached}
-          onStart={(level) => void start(choosing.topic, level)}
-          onCancel={() => setChoosing(null)}
-        />
-      )}
       {offlineBar}
     </div>
   );

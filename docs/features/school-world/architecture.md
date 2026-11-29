@@ -52,3 +52,24 @@
 
 ## Open Questions
 None.
+
+## Implementation Notes
+Built as planned:
+- `SchoolWorld` replaces `TopicPicker` and `LevelDialog` in `ChildApp`. `LevelDialog.tsx` is deleted, together with its CSS and the unused grade-row CSS.
+- `childTopics` returns `recent`.
+
+Deviations:
+- **The pictures and topic signs moved to `src/cloud/worldArt.ts`.** The reason is the lint rule that a component file only exports components.
+- **The header has two rows:**
+  - first row: profile picture and "שלום {שם}!" on one side, ⚙️ on the other;
+  - second row: the grades.
+
+  On a 390px phone, one row left no room for the greeting.
+- **The app's global button style (an offset pink shadow) is turned off inside `.world`.** It is on only for the start button and the grade buttons, which have shadows of their own.
+- **Checked at phone size in the real kids' app:**
+  - a child not linked yet;
+  - the map;
+  - the inside of a school;
+  - going back to the map after a lesson that raised the level, where the building swaps and the professor's congratulation appears.
+
+  None of these screens had any errors.

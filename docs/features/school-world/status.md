@@ -6,10 +6,10 @@
 - [x] Product spec — product-manager — 2026-11-29
 - [x] Design — designer — 2026-11-29
 - [x] Architecture — tech-lead — 2026-11-29
-- [ ] Implementation — developer — not started
+- [x] Implementation — developer — 2026-11-29
 - [ ] Tests — qa — not started
 
-**Current phase:** developer
+**Current phase:** qa
 **Branch:** `feature/school-world`
 **PR:** not opened yet
 

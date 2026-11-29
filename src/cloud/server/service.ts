@@ -473,12 +473,17 @@ export async function childTopics(d: Deps, who: ChildIdentity): Promise<TopicLev
       topic,
     );
     const s = sessions.find((r) => encodeURIComponent(decodeURIComponent(r.id)) === key)?.data;
+    const mine = history.filter((h) => entryKey(h.data) === key).map((h) => h.data);
     out.push({
       ...parts,
       level: l.level,
       reached: l.reached,
-      score: topicScore(history.filter((h) => entryKey(h.data) === key).map((h) => h.data)),
+      score: topicScore(mine),
       inProgress: !!s && s.answeredCount < s.questions.length,
+      recent: [...mine]
+        .sort((x, y) => y.at.localeCompare(x.at))
+        .slice(0, 5)
+        .map((e) => ({ at: e.at, level: isLevel(e.level) ? e.level : null, score: lessonScore(e.correct, e.total) })),
     });
   }
   return out;

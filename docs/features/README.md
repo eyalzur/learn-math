@@ -6,7 +6,7 @@ architecture, implementation notes, and tests.
 
 | Feature | Status | Details |
 |---|---|---|
-| עולם בתי ספר — מסך הבית של אפליקציית הילדים | 🟡 in implementation | [status](./school-world/status.md) |
+| עולם בתי ספר — מסך הבית של אפליקציית הילדים | 🟡 in testing | [status](./school-world/status.md) |
 | רמות, ציונים ובחירת כיתה — באפליקציות החדשות | 🟢 done — מוזג ל-main | [status](./cloud-levels-and-grades/status.md) |
 | שיפור UI לשתי האפליקציות החדשות — משוב, ניגודיות, נגישות | 🟢 done — מוזג ל-main (2026-11-28); בדיקה במכשיר פתוחה | [status](./ui-polish-two-apps/status.md) |
 | מנוי הורים — שתי אפליקציות (ילדים והורים), שרת וקודי חיבור | 🟢 done — מוזג ל-main (לא פעיל עד הגדרת שרת) | [status](./parent-subscription/status.md) |

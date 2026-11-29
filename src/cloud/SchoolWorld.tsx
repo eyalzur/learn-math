@@ -1,24 +1,10 @@
 import { useEffect, useState } from "react";
 import { LEVEL_NAMES, type LevelIndex } from "../data/levels";
-import l1 from "../assets/world/school-l1.webp";
-import l2 from "../assets/world/school-l2.webp";
-import l3 from "../assets/world/school-l3.webp";
 import locked from "../assets/world/school-locked.webp";
 import professor from "../assets/world/professor.webp";
 import bg from "../assets/world/bg-campus.webp";
-import israeli1 from "../assets/world/themes/israeli-l1.webp";
-import israeli2 from "../assets/world/themes/israeli-l2.webp";
-import israeli3 from "../assets/world/themes/israeli-l3.webp";
-import greek1 from "../assets/world/themes/greek-l1.webp";
-import greek2 from "../assets/world/themes/greek-l2.webp";
-import greek3 from "../assets/world/themes/greek-l3.webp";
-import bauhaus1 from "../assets/world/themes/bauhaus-l1.webp";
-import bauhaus2 from "../assets/world/themes/bauhaus-l2.webp";
-import bauhaus3 from "../assets/world/themes/bauhaus-l3.webp";
-import classic1 from "../assets/world/themes/classic-l1.webp";
-import classic2 from "../assets/world/themes/classic-l2.webp";
-import classic3 from "../assets/world/themes/classic-l3.webp";
 import "./world.css";
+import { GRADE_ART, SCHOOL_ART, topicGlyph, type Art } from "./worldArt";
 
 /**
  * The kids' home screen as a world of schools (mock stage — see docs/design/school-world/).
@@ -28,18 +14,6 @@ import "./world.css";
  * says what to do next in one big bubble.
  */
 
-type Art = readonly [string, string, string];
-export const SCHOOL_ART: Art = [l1, l2, l3];
-
-/** Each grade has its own architecture (user's choice, 2026-11-29): the building grows
- *  within its style. Ten directions were drawn — the other six wait in
- *  assets/ai-art/gemini/school-world/options/ for future grades and places. */
-export const GRADE_ART: Record<string, Art> = {
-  "1": [israeli1, israeli2, israeli3], // ישראלי: קרוואן ← אבן ירושלמית ← קמפוס
-  "2": [greek1, greek2, greek3], // אקדמיה יוונית: עץ זית ← מקדש ← אקדמיה
-  "6": [bauhaus1, bauhaus2, bauhaus3], // העיר הלבנה
-  "8": [classic1, classic2, classic3], // קלאסי אקדמי
-};
 const artOf = (gradeId: string): Art => GRADE_ART[gradeId] ?? SCHOOL_ART;
 
 export interface WorldLesson {
@@ -57,45 +31,28 @@ export interface WorldTopic {
   reached: LevelIndex;
   score: number | null;
   lessons: WorldLesson[];
+  /** A lesson was left half-way: a tap resumes it straight away, no sheet. */
+  inProgress?: boolean;
 }
 
 export interface SchoolWorldProps {
+  /** The child's name — the professor uses it. */
   name: string;
+  /** The header's greeting, e.g. "שלום נועם!". */
+  greeting: string;
   avatarEmoji: string;
   grades: { id: string; label: string; letter: string }[];
   gradeId: string;
   onGrade: (id: string) => void;
   topics: WorldTopic[];
-  onStart: (topicId: string, level: LevelIndex) => void;
+  /** `null`: resume the lesson under way, or start at the recommended level. */
+  onStart: (topicId: string, level: LevelIndex | null) => void;
+  /** ⚙️ in the header — absent when there is nothing to set. */
+  onOpenSettings?: () => void;
+  /** Off while the parents'-code panel sits at the bottom. */
+  showProfessor?: boolean;
   /** A topic whose school just went up a level: it plays the upgrade and the professor cheers. */
   celebrate?: { topicId: string; from: LevelIndex } | null;
-}
-
-/** A sign for each topic's badge — symbols, not words, so a pre-reader can find "her" school. */
-export function topicGlyph(title: string): string {
-  const rules: [RegExp, string][] = [
-    [/חיבור וחיסור/, "±"],
-    [/חיבור/, "+"],
-    [/חיסור/, "−"],
-    [/כפל|חילוק/, "×"],
-    [/שעון|זמן/, "🕐"],
-    [/צורות|גופים|שטח|היקף/, "▲"],
-    [/עשרוני/, "0.5"],
-    [/שבר/, "½"],
-    [/אחוז/, "%"],
-    [/יחס|פרופורציה/, "∶"],
-    [/ממוצע/, "x̄"],
-    [/חזקות|שורשים/, "x²"],
-    [/פיתגורס/, "a²"],
-    [/זוויות|משולש/, "∠"],
-    [/פונקציה/, "📈"],
-    [/משוואות/, "="],
-    [/ביטויים/, "xy"],
-    [/מילוליות/, "?"],
-    [/עשרות|יחידות/, "10"],
-    [/מספרים/, "123"],
-  ];
-  return rules.find(([re]) => re.test(title))?.[1] ?? "★";
 }
 
 const ROW = 200; // vertical distance between schools on the path
@@ -132,6 +89,7 @@ function School({ topic, index, onOpen, upgrading, art: set }: { topic: WorldTop
     <button
       type="button"
       className={`world-school world-school-${topic.state}${upgrading ? " world-upgrading" : ""}`}
+      data-topic={topic.id}
       style={{ left: `${xOf(index)}%`, top: 40 + index * ROW, ["--i" as string]: index }}
       onClick={onOpen}
       disabled={topic.state !== "open"}
@@ -217,11 +175,19 @@ function SchoolInside({ topic, onClose, onStart, art }: { topic: WorldTopic; onC
   );
 }
 
-export function SchoolWorld({ name, avatarEmoji, grades, gradeId, onGrade, topics, onStart, celebrate }: SchoolWorldProps) {
+export function SchoolWorld({ name, greeting, avatarEmoji, grades, gradeId, onGrade, topics, onStart, celebrate, onOpenSettings, showProfessor = true }: SchoolWorldProps) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [bubble, setBubble] = useState(true);
   const open = topics.find((t) => t.id === openId) ?? null;
   const height = 40 + topics.length * ROW + 40;
+
+  // An upgrade is shown where it happens: bring that school into view.
+  useEffect(() => {
+    if (!celebrate) return;
+    const t = topics.find((x) => x.id === celebrate.topicId);
+    if (t) document.querySelector(`.world-school[data-topic="${CSS.escape(t.id)}"]`)?.scrollIntoView({ block: "center", behavior: "smooth" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [celebrate]);
 
   // Path through every school's centre: smooth S-curves.
   const pts = topics.map((_, i) => ({ x: xOf(i) * 4, y: 40 + i * ROW + 85 }));
@@ -237,7 +203,7 @@ export function SchoolWorld({ name, avatarEmoji, grades, gradeId, onGrade, topic
       <header className="world-top">
         <span className="world-hello">
           <span className="world-avatar" aria-hidden="true">{avatarEmoji}</span>
-          {name}
+          {greeting}
         </span>
         <div className="world-grades" role="group" aria-label="בחירת כיתה">
           {grades.map((g) => (
@@ -246,6 +212,11 @@ export function SchoolWorld({ name, avatarEmoji, grades, gradeId, onGrade, topic
             </button>
           ))}
         </div>
+        {onOpenSettings && (
+          <button type="button" className="world-settings" aria-label="הגדרות" onClick={onOpenSettings}>
+            <span aria-hidden="true">⚙️</span>
+          </button>
+        )}
       </header>
 
       <div className="world-sky" aria-hidden="true" />
@@ -260,14 +231,14 @@ export function SchoolWorld({ name, avatarEmoji, grades, gradeId, onGrade, topic
             key={t.id}
             topic={t}
             index={i}
-            onOpen={() => setOpenId(t.id)}
+            onOpen={() => (t.inProgress ? onStart(t.id, null) : setOpenId(t.id))}
             art={artOf(gradeId)}
             upgrading={celebrate && celebrate.topicId === t.id ? { from: celebrate.from } : null}
           />
         ))}
       </div>
 
-      <div className="world-professor">
+      {showProfessor && <div className="world-professor">
         {bubble && (
           <div className="world-bubble" role="status">
             {professorLine(name, topics, celebrate)}
@@ -276,7 +247,7 @@ export function SchoolWorld({ name, avatarEmoji, grades, gradeId, onGrade, topic
         <button type="button" className="world-professor-btn" aria-label="הפרופסור" onClick={() => setBubble((b) => !b)}>
           <img src={professor} alt="" />
         </button>
-      </div>
+      </div>}
 
       {open && (
         <SchoolInside
