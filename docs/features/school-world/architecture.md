@@ -115,3 +115,16 @@ Deviations:
 
 ### Open Questions
 None.
+
+### Implementation Notes (Revision 2)
+- Built as planned.
+- **`School`** gets a `row` prop, `topics.length-1-i`. The path points use the same rows.
+- **Scrolling:**
+  - `useLayoutEffect` on `[gradeId, topics.length]` scrolls the window to the bottom.
+  - With `celebrate` set, it does not scroll there, and the `scrollIntoView` on the upgraded building wins.
+- **Centring:** `margin-left: -86px` replaces `translateX(-50%)`.
+- **Checked on an iPhone 13 viewport** in `previews/school-world`:
+  - The page opens at the bottom (scrollY = max).
+  - The building x positions are unchanged under a forced `translateY(5px)` (the press).
+  - The path ends at the top building.
+- **Version:** 1.70.1, with a changelog entry.

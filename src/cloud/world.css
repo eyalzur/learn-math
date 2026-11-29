@@ -75,7 +75,9 @@
 
 .world-school {
   position: absolute;
-  transform: translateX(-50%);
+  /* Centred by margin, not transform: the global button:active transform (src/App.css) would
+     replace a translateX(-50%) and throw the building half its width sideways on every touch. */
+  margin-left: -86px;
   width: 172px;
   display: flex; flex-direction: column; align-items: center;
   background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit;
@@ -184,7 +186,7 @@
 }
 .world .world-start:active { transform: translateY(3px); box-shadow: 0 2px 0 #8c1a57 !important; }
 
-@keyframes world-pop { from { transform: translateX(-50%) scale(0.6); opacity: 0; } }
+@keyframes world-pop { from { transform: scale(0.6); opacity: 0; } }
 @keyframes world-bubble-in { from { transform: scale(0.6); opacity: 0; } }
 @keyframes world-sink { to { transform: translateY(30px) scale(0.6); opacity: 0; } }
 @keyframes world-rise { from { transform: translateY(40px) scale(0.3); opacity: 0; } }

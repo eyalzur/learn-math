@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { LEVEL_NAMES, type LevelIndex } from "../data/levels";
 import locked from "../assets/world/school-locked.webp";
 import professor from "../assets/world/professor.webp";
@@ -56,26 +56,27 @@ export interface SchoolWorldProps {
 }
 
 const ROW = 200; // vertical distance between schools on the path
-const xOf = (i: number) => (i % 2 === 0 ? 66 : 34); // % from the left — first school on the right (RTL reading start)
+const xOf = (i: number) => (i % 2 === 0 ? 66 : 34); // % from the left — first topic on the right (RTL reading start)
+// Topics climb the map: the first is the bottom building, next to the professor; `row` 0 is the top.
 
 /** What the professor says: cheer an upgrade, else point at the school closest to its next level. */
 function professorLine(name: string, topics: WorldTopic[], celebrate: SchoolWorldProps["celebrate"]): string {
   if (celebrate) {
     const t = topics.find((x) => x.id === celebrate.topicId);
-    if (t) return `וואו, ${name}! בית הספר של ${t.title} גדל — עלית לרמה ${LEVEL_NAMES[t.level]}!`;
+    if (t) return `וואו, ${name}! השיעור ${t.title} גדל — עלית לרמה ${LEVEL_NAMES[t.level]}!`;
   }
   const open = topics.filter((t) => t.state === "open");
-  if (open.length === 0) return `שלום ${name}! בתי הספר עוד סגורים. מקלידים את הקוד של ההורים — ופותחים אותם.`;
+  if (open.length === 0) return `שלום ${name}! השיעורים עוד סגורים. מקלידים את הקוד של ההורים — ופותחים אותם.`;
   const fresh = open.find((t) => t.lessons.length === 0);
   const close = open
     .filter((t) => t.level < 2 && t.score !== null)
     .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))[0];
-  if (close) return `שלום ${name}! בית הספר של ${close.title} כמעט גדל. עוד שיעור טוב אחד — ונבנה קומה!`;
-  if (fresh) return `שלום ${name}! יש בית ספר שעוד לא ביקרת בו: ${fresh.title}. נציץ פנימה?`;
-  return `שלום ${name}! לאיזה בית ספר הולכים היום?`;
+  if (close) return `שלום ${name}! השיעור ${close.title} כמעט גדל. עוד שיעור טוב אחד — ונבנה קומה!`;
+  if (fresh) return `שלום ${name}! יש שיעור שעוד לא ביקרת בו: ${fresh.title}. נציץ פנימה?`;
+  return `שלום ${name}! לאיזה שיעור הולכים היום?`;
 }
 
-function School({ topic, index, onOpen, upgrading, art: set }: { topic: WorldTopic; index: number; onOpen: () => void; upgrading: { from: LevelIndex } | null; art: Art }) {
+function School({ topic, index, row, onOpen, upgrading, art: set }: { topic: WorldTopic; index: number; row: number; onOpen: () => void; upgrading: { from: LevelIndex } | null; art: Art }) {
   const art = topic.state === "open" ? set[topic.level] : locked;
   const label =
     topic.state === "soon"
@@ -90,7 +91,7 @@ function School({ topic, index, onOpen, upgrading, art: set }: { topic: WorldTop
       type="button"
       className={`world-school world-school-${topic.state}${upgrading ? " world-upgrading" : ""}`}
       data-topic={topic.id}
-      style={{ left: `${xOf(index)}%`, top: 40 + index * ROW, ["--i" as string]: index }}
+      style={{ left: `${xOf(index)}%`, top: 40 + row * ROW, ["--i" as string]: index }}
       onClick={onOpen}
       disabled={topic.state !== "open"}
       aria-label={`${topic.title}, ${label}`}
@@ -137,7 +138,7 @@ function SchoolInside({ topic, onClose, onStart, art }: { topic: WorldTopic; onC
           </div>
         </div>
 
-        <h3>הבניינים של בית הספר</h3>
+        <h3>הבניינים של השיעור</h3>
         <div className="world-levels" role="radiogroup" aria-label="באיזו רמה מתרגלים?">
           {([0, 1, 2] as LevelIndex[]).map((l) => {
             const open = l <= topic.reached;
@@ -181,6 +182,12 @@ export function SchoolWorld({ name, greeting, avatarEmoji, grades, gradeId, onGr
   const open = topics.find((t) => t.id === openId) ?? null;
   const height = 40 + topics.length * ROW + 40;
 
+  // The map starts at the bottom, where the first topic is (Revision 2, R3) — unless an upgrade is shown.
+  useLayoutEffect(() => {
+    if (!celebrate) window.scrollTo(0, document.documentElement.scrollHeight);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gradeId, topics.length]);
+
   // An upgrade is shown where it happens: bring that school into view.
   useEffect(() => {
     if (!celebrate) return;
@@ -189,10 +196,10 @@ export function SchoolWorld({ name, greeting, avatarEmoji, grades, gradeId, onGr
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [celebrate]);
 
-  // Path through every school's centre: smooth S-curves.
-  const pts = topics.map((_, i) => ({ x: xOf(i) * 4, y: 40 + i * ROW + 85 }));
+  // Path through every school's centre, first (bottom) to last (top): smooth S-curves, no stub past either end.
+  const pts = topics.map((_, i) => ({ x: xOf(i) * 4, y: 40 + (topics.length - 1 - i) * ROW + 85 }));
   const d = pts.reduce((acc, p, i) => {
-    if (i === 0) return `M ${p.x} ${p.y - 120} L ${p.x} ${p.y}`;
+    if (i === 0) return `M ${p.x} ${p.y}`;
     const q = pts[i - 1];
     const my = (q.y + p.y) / 2;
     return `${acc} C ${q.x} ${my}, ${p.x} ${my}, ${p.x} ${p.y}`;
@@ -231,6 +238,7 @@ export function SchoolWorld({ name, greeting, avatarEmoji, grades, gradeId, onGr
             key={t.id}
             topic={t}
             index={i}
+            row={topics.length - 1 - i}
             onOpen={() => (t.inProgress ? onStart(t.id, null) : setOpenId(t.id))}
             art={artOf(gradeId)}
             upgrading={celebrate && celebrate.topicId === t.id ? { from: celebrate.from } : null}
