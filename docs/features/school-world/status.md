@@ -7,9 +7,9 @@
 - [x] Design — designer — 2026-11-29
 - [x] Architecture — tech-lead — 2026-11-29
 - [x] Implementation — developer — 2026-11-29
-- [ ] Tests — qa — not started
+- [x] Tests — qa — 2026-11-29 (cloud 40/40 ×2, api 25/25, live 452/452)
 
-**Current phase:** qa
+**Current phase:** ממתין לריוויו
 **Branch:** `feature/school-world`
 **PR:** not opened yet
 

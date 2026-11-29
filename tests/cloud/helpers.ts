@@ -23,7 +23,7 @@ export async function createKidProfile(page: Page, name: string, grade = 'כית
   await dialog.locator('.grade-card', { hasText: grade }).click();
   if (avatar) await dialog.getByRole('button', { name: avatar }).click();
   await dialog.getByRole('button', { name: 'יצירה' }).click();
-  await expect(page.getByText(`שלום ${name}!`)).toBeVisible();
+  await expect(page.getByText(`שלום ${name}!`).first()).toBeVisible();
 }
 
 /** The code the parent reads out for the children. */
