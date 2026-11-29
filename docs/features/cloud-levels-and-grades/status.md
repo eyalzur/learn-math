@@ -9,9 +9,9 @@
 - [x] Implementation — developer — 2026-11-28
 - [x] Tests — qa — 2026-11-28 (cloud 29/29 ×2, api 25/25, live 452/452)
 
-**Current phase:** ממתין לריוויו
+**Current phase:** done — מוזג ל-`main`
 **Branch:** `feature/cloud-levels-and-grades`
-**PR:** https://github.com/eyalzur/learn-math/pull/142
+**PR:** https://github.com/eyalzur/learn-math/pull/142 — מוזג 2026-11-29
 
 ## Open questions / blockers
 None.
