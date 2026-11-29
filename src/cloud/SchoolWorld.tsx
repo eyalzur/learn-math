@@ -6,6 +6,18 @@ import l3 from "../assets/world/school-l3.webp";
 import locked from "../assets/world/school-locked.webp";
 import professor from "../assets/world/professor.webp";
 import bg from "../assets/world/bg-campus.webp";
+import israeli1 from "../assets/world/themes/israeli-l1.webp";
+import israeli2 from "../assets/world/themes/israeli-l2.webp";
+import israeli3 from "../assets/world/themes/israeli-l3.webp";
+import greek1 from "../assets/world/themes/greek-l1.webp";
+import greek2 from "../assets/world/themes/greek-l2.webp";
+import greek3 from "../assets/world/themes/greek-l3.webp";
+import bauhaus1 from "../assets/world/themes/bauhaus-l1.webp";
+import bauhaus2 from "../assets/world/themes/bauhaus-l2.webp";
+import bauhaus3 from "../assets/world/themes/bauhaus-l3.webp";
+import classic1 from "../assets/world/themes/classic-l1.webp";
+import classic2 from "../assets/world/themes/classic-l2.webp";
+import classic3 from "../assets/world/themes/classic-l3.webp";
 import "./world.css";
 
 /**
@@ -16,7 +28,19 @@ import "./world.css";
  * says what to do next in one big bubble.
  */
 
-export const SCHOOL_ART = [l1, l2, l3] as const;
+type Art = readonly [string, string, string];
+export const SCHOOL_ART: Art = [l1, l2, l3];
+
+/** Each grade has its own architecture (user's choice, 2026-11-29): the building grows
+ *  within its style. Ten directions were drawn — the other six wait in
+ *  assets/ai-art/gemini/school-world/options/ for future grades and places. */
+export const GRADE_ART: Record<string, Art> = {
+  "1": [israeli1, israeli2, israeli3], // ישראלי: קרוואן ← אבן ירושלמית ← קמפוס
+  "2": [greek1, greek2, greek3], // אקדמיה יוונית: עץ זית ← מקדש ← אקדמיה
+  "6": [bauhaus1, bauhaus2, bauhaus3], // העיר הלבנה
+  "8": [classic1, classic2, classic3], // קלאסי אקדמי
+};
+const artOf = (gradeId: string): Art => GRADE_ART[gradeId] ?? SCHOOL_ART;
 
 export interface WorldLesson {
   at: string;
@@ -94,8 +118,8 @@ function professorLine(name: string, topics: WorldTopic[], celebrate: SchoolWorl
   return `שלום ${name}! לאיזה בית ספר הולכים היום?`;
 }
 
-function School({ topic, index, onOpen, upgrading }: { topic: WorldTopic; index: number; onOpen: () => void; upgrading: { from: LevelIndex } | null }) {
-  const art = topic.state === "open" ? SCHOOL_ART[topic.level] : locked;
+function School({ topic, index, onOpen, upgrading, art: set }: { topic: WorldTopic; index: number; onOpen: () => void; upgrading: { from: LevelIndex } | null; art: Art }) {
+  const art = topic.state === "open" ? set[topic.level] : locked;
   const label =
     topic.state === "soon"
       ? "בקרוב"
@@ -114,7 +138,7 @@ function School({ topic, index, onOpen, upgrading }: { topic: WorldTopic; index:
       aria-label={`${topic.title}, ${label}`}
     >
       <span className="world-school-art">
-        {upgrading && <img className="world-art-old" src={SCHOOL_ART[upgrading.from]} alt="" />}
+        {upgrading && <img className="world-art-old" src={set[upgrading.from]} alt="" />}
         <img className="world-art" src={art} alt="" />
         {upgrading && <span className="world-sparkles" aria-hidden="true">✨🎉✨</span>}
       </span>
@@ -127,7 +151,7 @@ function School({ topic, index, onOpen, upgrading }: { topic: WorldTopic; index:
   );
 }
 
-function SchoolInside({ topic, onClose, onStart }: { topic: WorldTopic; onClose: () => void; onStart: (l: LevelIndex) => void }) {
+function SchoolInside({ topic, onClose, onStart, art }: { topic: WorldTopic; onClose: () => void; onStart: (l: LevelIndex) => void; art: Art }) {
   const [chosen, setChosen] = useState<LevelIndex>(topic.level);
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -140,7 +164,7 @@ function SchoolInside({ topic, onClose, onStart }: { topic: WorldTopic; onClose:
       <div className="world-sheet" role="dialog" aria-modal="true" aria-labelledby="world-sheet-title">
         <button type="button" className="world-sheet-close" aria-label="סגירה" onClick={onClose}>✕</button>
         <div className="world-sheet-hero">
-          <img src={SCHOOL_ART[topic.level]} alt="" />
+          <img src={art[topic.level]} alt="" />
           <span className="world-badge world-badge-big" aria-hidden="true">{topicGlyph(topic.title)}</span>
         </div>
         <h2 id="world-sheet-title">{topic.title}</h2>
@@ -162,7 +186,7 @@ function SchoolInside({ topic, onClose, onStart }: { topic: WorldTopic; onClose:
             return (
               <label key={l} className={`world-level${open ? "" : " world-level-locked"}${chosen === l ? " world-level-on" : ""}`}>
                 <input type="radio" name="world-level" checked={chosen === l} disabled={!open} onChange={() => setChosen(l)} aria-label={open ? `רמה ${LEVEL_NAMES[l]}` : `רמה ${LEVEL_NAMES[l]}, נעולה`} />
-                <img src={SCHOOL_ART[l]} alt="" />
+                <img src={art[l]} alt="" />
                 <span>{LEVEL_NAMES[l]}</span>
                 <span className="world-level-mark" aria-hidden="true">{!open ? "🔒" : l === topic.level ? "הרמה שלך" : "✓"}</span>
               </label>
@@ -237,6 +261,7 @@ export function SchoolWorld({ name, avatarEmoji, grades, gradeId, onGrade, topic
             topic={t}
             index={i}
             onOpen={() => setOpenId(t.id)}
+            art={artOf(gradeId)}
             upgrading={celebrate && celebrate.topicId === t.id ? { from: celebrate.from } : null}
           />
         ))}
@@ -256,6 +281,7 @@ export function SchoolWorld({ name, avatarEmoji, grades, gradeId, onGrade, topic
       {open && (
         <SchoolInside
           topic={open}
+          art={artOf(gradeId)}
           onClose={() => setOpenId(null)}
           onStart={(l) => {
             setOpenId(null);

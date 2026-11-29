@@ -14,6 +14,10 @@ const seed: Record<string, { level: LevelIndex; reached: LevelIndex; scores: [nu
   "שברים פשוטים": { level: 2, reached: 2, scores: [[80, 2], [90, 1]] },
   "שברים עשרוניים": { level: 1, reached: 1, scores: [[60, 1], [80, 0]] },
   "אחוזים": { level: 0, reached: 1, scores: [[30, 1], [80, 0]] },
+  "מספרים עד 20": { level: 2, reached: 2, scores: [[100, 2], [90, 1]] },
+  "חיבור עד 10": { level: 1, reached: 1, scores: [[80, 0]] },
+  "ביטויים אלגבריים": { level: 1, reached: 1, scores: [[70, 1], [80, 0]] },
+  "משוואות": { level: 2, reached: 2, scores: [[90, 2], [80, 1]] },
 };
 
 function topicsOf(gradeId: string, linked: boolean, bumped: Record<string, LevelIndex>): WorldTopic[] {
