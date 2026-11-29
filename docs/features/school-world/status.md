@@ -11,7 +11,7 @@
 
 **Current phase:** ממתין לריוויו
 **Branch:** `feature/school-world`
-**PR:** not opened yet
+**PR:** https://github.com/eyalzur/learn-math/pull/143
 
 ## Open questions / blockers
 None.
