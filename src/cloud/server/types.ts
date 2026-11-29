@@ -58,8 +58,13 @@ export interface TopicProgress {
   /** correct / total, whole percent. */
   percent: number;
   lastAt: string;
-  /** The adaptive difficulty the child has reached in this topic (null for a fixed-level topic). */
+  /** The adaptive difficulty the child has reached in this topic (null for a fixed-level topic).
+   *  Kept for compatibility; the screens show `tier` instead. */
   level: number | null;
+  /** The recommended level (0 קלה / 1 בינונית / 2 קשה), or null when none is known. */
+  tier: import("../../data/levels").LevelIndex | null;
+  /** The topic's score out of 100 (mean of the newest 5 lessons), null with no lessons. */
+  score: number | null;
 }
 
 export interface ProgressView {
@@ -76,6 +81,8 @@ export interface HistoryEntry {
   topicId: string;
   topicTitle: string;
   difficulty: number | null;
+  /** The level the lesson was played at. Absent on lessons from before levels existed. */
+  level?: import("../../data/levels").LevelIndex;
   correct: number;
   total: number;
 }
@@ -83,6 +90,32 @@ export interface HistoryEntry {
 export interface ChildSettings {
   readAloud: boolean;
   pace: "slow" | "medium" | "fast";
+  /** The grade the child last chose on the home screen — reopening returns to it. */
+  lastGradeId?: string;
+}
+
+/** Where a child stands in one topic. Topics with no record are absent: level 0, nothing reached, no score. */
+export interface TopicLevelView {
+  gradeId: string;
+  topicId: string;
+  /** The recommended level. */
+  level: import("../../data/levels").LevelIndex;
+  /** The highest level ever recommended — every level up to it can be replayed. */
+  reached: import("../../data/levels").LevelIndex;
+  score: number | null;
+  /** An unfinished lesson exists: a tap resumes it, no level choice. */
+  inProgress: boolean;
+}
+
+/** What finishing a lesson did. `played`/`before`/`after` are null for a lesson from before levels. */
+export interface FinishResult {
+  score: number;
+  correct: number;
+  total: number;
+  played: import("../../data/levels").LevelIndex | null;
+  before: import("../../data/levels").LevelIndex | null;
+  after: import("../../data/levels").LevelIndex | null;
+  topicScore: number | null;
 }
 
 export interface ChildProfile {
@@ -110,6 +143,8 @@ export interface SessionView {
   topicId: string;
   title: string;
   difficulty: number | null;
+  /** The lesson's level; null for a lesson started before levels existed. */
+  level: import("../../data/levels").LevelIndex | null;
   questions: import("../../data/curriculum").Question[];
   resume: { index: number; correctCount: number } | null;
 }
@@ -153,8 +188,10 @@ export interface CloudApi {
   childLink(code: string): Promise<ChildMe>;
   childMe(): Promise<ChildMe>;
   childSetSettings(settings: Partial<ChildSettings>): Promise<ChildSettings>;
-  childStartSession(input: { gradeId: string; topicId: string; levelId?: string }): Promise<SessionView>;
+  /** Level, reached level and score for every topic the child has any record in. */
+  childTopics(): Promise<TopicLevelView[]>;
+  childStartSession(input: { gradeId: string; topicId: string; level?: import("../../data/levels").LevelIndex }): Promise<SessionView>;
   childAnswer(sessionId: string, correct: boolean): Promise<AnswerResult>;
-  childFinish(sessionId: string): Promise<void>;
+  childFinish(sessionId: string): Promise<FinishResult | null>;
   childAbandon(sessionId: string): Promise<void>;
 }

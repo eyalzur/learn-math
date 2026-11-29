@@ -128,27 +128,107 @@ test("prices: first paid month 10, then 30; cancel ends access at once", async (
   assert.equal(b.subscription.active, false);
 });
 
-test("an adaptive session: answers move difficulty, resume restores position, finish writes history", async () => {
+test("a lesson at a level: 10 questions, no mid-lesson change, resume restores position, finish writes history and moves the level", async () => {
   const { d, mom, who, cid } = await connected("6");
   const { gradeById } = await import("../../src/data/curriculum.ts");
   const topic = gradeById("6").topicSets.find((t) => t.adaptive)!;
   const s = await svc.childStartSession(d, who, { gradeId: "6", topicId: topic.id });
-  assert.equal(s.questions.length, topic.adaptive!.questionCount);
+  assert.equal(s.questions.length, 10);
+  assert.equal(s.level, 0);
   assert.equal(s.resume, null);
   const r1 = await svc.childAnswer(d, who, s.sessionId, true);
   assert.equal(r1.index, 1);
-  assert.ok(r1.nextQuestion);
-  const again = await svc.childStartSession(d, who, { gradeId: "6", topicId: topic.id });
+  assert.equal(r1.nextQuestion, null); // the lesson stays at its level: nothing is redrawn
+  const again = await svc.childStartSession(d, who, { gradeId: "6", topicId: topic.id, level: 0 });
   assert.deepEqual(again.resume, { index: 1, correctCount: 1 });
+  assert.deepEqual(again.questions, s.questions);
   for (let i = 1; i < s.questions.length; i++) await svc.childAnswer(d, who, s.sessionId, true);
-  await svc.childFinish(d, who, s.sessionId);
+  const f = await svc.childFinish(d, who, s.sessionId);
+  assert.deepEqual(f, { score: 100, correct: 10, total: 10, played: 0, before: 0, after: 1, topicScore: 100 });
   const hist = await svc.parentHistory(d, mom, cid);
   assert.equal(hist.length, 1);
-  assert.equal(hist[0].correct, s.questions.length);
+  assert.equal(hist[0].correct, 10);
+  assert.equal(hist[0].level, 0);
   assert.equal((await svc.parentHousehold(d, mom)).children[0].practicesThisWeek, 1);
-  // next visit starts from the reached tier, not from zero
+  // the next lesson starts at the level reached
   const next = await svc.childStartSession(d, who, { gradeId: "6", topicId: topic.id });
-  assert.ok((next.difficulty ?? 0) >= (topic.adaptive!.initialDifficulty));
+  assert.equal(next.level, 1);
+});
+
+/** Plays one whole lesson with `right` correct answers. */
+async function play(d: svc.Deps, who: svc.ChildIdentity, gradeId: string, topicId: string, right: number, level?: 0 | 1 | 2) {
+  const s = await svc.childStartSession(d, who, { gradeId, topicId, ...(level !== undefined ? { level } : {}) });
+  for (let i = 0; i < s.questions.length; i++) await svc.childAnswer(d, who, s.sessionId, i < right);
+  return (await svc.childFinish(d, who, s.sessionId))!;
+}
+
+test("the level rule: 8+ up, 4 or less down, 5-7 stay, clamped; a replay below never moves it; locked levels refused", async () => {
+  const { d, who, advanceDays } = await connected("6");
+  const { gradeById } = await import("../../src/data/curriculum.ts");
+  const t = gradeById("6").topicSets.find((x) => x.adaptive)!.id;
+  const playLater = async (...a: Parameters<typeof play>) => { advanceDays(0.001); return play(...a); };
+  assert.equal((await playLater(d, who, "6", t, 4)).after, 0); // easy, ≤40: stays easy
+  assert.equal(await code(svc.childStartSession(d, who, { gradeId: "6", topicId: t, level: 1 })), "bad_level");
+  assert.equal((await playLater(d, who, "6", t, 8)).after, 1);
+  assert.equal((await playLater(d, who, "6", t, 7)).after, 1);
+  assert.equal((await playLater(d, who, "6", t, 9)).after, 2);
+  assert.equal((await playLater(d, who, "6", t, 10)).after, 2); // hard, 80+: stays hard
+  const replay = await playLater(d, who, "6", t, 10, 0);
+  assert.deepEqual([replay.played, replay.before, replay.after], [0, 2, 2]);
+  assert.equal((await playLater(d, who, "6", t, 4)).after, 1); // down from hard
+  const topics = await svc.childTopics(d, who);
+  const row = topics.find((x) => x.topicId === t)!;
+  assert.deepEqual([row.level, row.reached, row.inProgress], [1, 2, false]);
+  // newest 5 lessons: 40, 100, 100, 90, 70 → 80
+  assert.equal(row.score, 80);
+  // reached stays: hard can still be replayed after going down
+  const s = await svc.childStartSession(d, who, { gradeId: "6", topicId: t, level: 2 });
+  assert.equal(s.level, 2);
+});
+
+test("a fixed-levels topic uses its written level of 10", async () => {
+  const { d, who } = await connected("1");
+  const { gradeById } = await import("../../src/data/curriculum.ts");
+  const topic = gradeById("1").topicSets.find((x) => !x.adaptive)!;
+  await play(d, who, "1", topic.id, 10);
+  const s = await svc.childStartSession(d, who, { gradeId: "1", topicId: topic.id });
+  assert.equal(s.level, 1);
+  assert.deepEqual(s.questions, topic.levels[1].questions);
+});
+
+test("old progress: a saved adaptive difficulty maps to a level, and an old 20-question lesson finishes as it was", async () => {
+  const { d, who, cid } = await connected("6");
+  const { gradeById } = await import("../../src/data/curriculum.ts");
+  const topic = gradeById("6").topicSets.find((x) => x.adaptive && x.adaptive.maxDifficulty === 5)!;
+  const hid = (await d.store.get<{ hid: string }>(`childIndex/${cid}`))!.hid;
+  const base = `households/${hid}/children/${cid}`;
+  const key = encodeURIComponent(`6__${topic.id}`);
+  await d.store.set(`${base}/adaptive/${key}`, { difficulty: 4 });
+  const row = (await svc.childTopics(d, who)).find((x) => x.topicId === topic.id)!;
+  assert.deepEqual([row.level, row.reached, row.score], [2, 2, null]);
+  // a lesson left half-way before the update
+  const legacy = { gradeId: "6", topicId: topic.id, title: topic.title, adaptive: true, difficulty: 3, streak: 0, answeredCount: 0, correctCount: 0, questions: Array.from({ length: 20 }, () => topic.adaptive!.generate(3)) };
+  await d.store.set(`${base}/sessions/${key}`, legacy);
+  const s = await svc.childStartSession(d, who, { gradeId: "6", topicId: topic.id, level: 0 });
+  assert.equal(s.level, null);
+  assert.equal(s.questions.length, 20);
+  for (let i = 0; i < 20; i++) await svc.childAnswer(d, who, s.sessionId, true);
+  const f = (await svc.childFinish(d, who, s.sessionId))!;
+  assert.equal(f.played, null);
+  assert.equal(f.score, 100);
+  const next = await svc.childStartSession(d, who, { gradeId: "6", topicId: topic.id });
+  assert.equal(next.questions.length, 10);
+});
+
+test("the last chosen grade is kept in the settings; an unknown grade is ignored", async () => {
+  const { d, who } = await connected("6");
+  assert.equal((await svc.childSetSettings(d, who, { lastGradeId: "2" })).lastGradeId, "2");
+  assert.equal((await svc.childSetSettings(d, who, { lastGradeId: "99" })).lastGradeId, "2");
+  assert.equal((await svc.childMe(d, who)).settings.lastGradeId, "2");
+  // a session in another grade than the registered one
+  const { gradeById } = await import("../../src/data/curriculum.ts");
+  const s = await svc.childStartSession(d, who, { gradeId: "2", topicId: gradeById("2").topicSets[0].id });
+  assert.equal(s.gradeId, "2");
 });
 
 test("subscription ending mid-run: the answer is saved, no next question", async () => {
@@ -219,9 +299,10 @@ test("a parent sees progress per topic: practices, accuracy, level, and the late
   const t = p.topics[0];
   assert.equal(t.topicId, topic.id);
   assert.equal(t.practices, 2);
-  assert.equal(t.total, 2 * topic.adaptive!.questionCount);
+  assert.equal(t.total, 2 * 10);
   assert.equal(t.percent, Math.round((100 * t.correct) / t.total));
-  assert.ok(t.level !== null);
+  assert.equal(t.tier, 0); // 5 of 10 twice: stays at קלה
+  assert.equal(t.score, 50);
   assert.equal(p.recent.length, 2);
   const stranger = { uid: "x", email: "x@example.com" };
   await svc.parentHousehold(d, stranger);

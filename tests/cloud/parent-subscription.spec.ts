@@ -204,8 +204,8 @@ test('a parent sees a child\'s progress per topic, with the share of right answe
   await parent.getByRole('button', { name: /רותם/ }).click();
   const byTopic = parent.getByRole('list', { name: 'התקדמות לפי נושא' });
   await expect(byTopic).toContainText(topic.title);
-  await expect(byTopic).toContainText(`${right}/${n}`);
-  await expect(byTopic).toContainText(`${Math.round((100 * right) / n)}%`);
+  // docs/features/cloud-levels-and-grades/ S1: the level and a score out of 100 replaced "x/y (z%)".
+  await expect(byTopic).toContainText(`רמה קלה · ציון ${Math.round((100 * right) / n)} · 1 תרגולים`);
   await expect(parent.getByRole('list', { name: 'תרגולים אחרונים' }).getByRole('listitem')).toHaveCount(1);
 });
 

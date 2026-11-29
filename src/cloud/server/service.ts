@@ -4,7 +4,8 @@
  * Identity arrives already verified (a Firebase ID token for a parent, a signed device token
  * for a child); this file never sees a password or a token.
  */
-import { gradeById, type Question } from "../../data/curriculum";
+import { gradeById, type Question, type Topic } from "../../data/curriculum";
+import { LESSON_LENGTH, difficultiesForLesson, isLevel, lessonScore, levelOfDifficulty, nextLevel, topicScore, type LevelIndex } from "../../data/levels";
 import { withoutRepeatingPrompt } from "../../data/adaptiveHelpers";
 import { DEFAULT_PACE_LEVEL } from "../../data/adaptivePace";
 import { pricing } from "../../data/pricing";
@@ -21,6 +22,8 @@ import {
   type HouseholdView,
   type SessionView,
   type SubscriptionView,
+  type FinishResult,
+  type TopicLevelView,
 } from "./types";
 
 export interface Deps {
@@ -59,6 +62,8 @@ interface SessionDoc {
   title: string;
   adaptive: boolean;
   difficulty: number | null;
+  /** The lesson's level. Absent on a lesson started before levels existed (20 questions, adaptive). */
+  level?: LevelIndex;
   streak: number;
   answeredCount: number;
   correctCount: number;
@@ -268,6 +273,9 @@ export async function parentProgress(d: Deps, parent: ParentIdentity, cid: strin
     const total = list.reduce((n, r) => n + r.total, 0);
     const tier = await d.store.get<{ difficulty: number }>(`${base}/adaptive/${encodeURIComponent(k)}`);
     const newest = list.reduce((a, b) => (a.at > b.at ? a : b));
+    const saved = await d.store.get<LevelsDoc>(`${base}/levels/${encodeURIComponent(k)}`);
+    const topic = topicOf(newest.gradeId, newest.topicId);
+    const known = saved || (tier && topic?.adaptive);
     topics.push({
       gradeLabel: newest.gradeLabel,
       topicId: newest.topicId,
@@ -278,6 +286,8 @@ export async function parentProgress(d: Deps, parent: ParentIdentity, cid: strin
       percent: total ? Math.round((100 * correct) / total) : 0,
       lastAt: newest.at,
       level: tier?.difficulty ?? null,
+      tier: known ? levelsFrom(saved, tier, topic).level : null,
+      score: topicScore(list),
     });
   }
   return {
@@ -389,65 +399,138 @@ export async function childSetSettings(d: Deps, who: ChildIdentity, patch: Parti
     readAloud: typeof patch.readAloud === "boolean" ? patch.readAloud : c.settings.readAloud,
     pace: patch.pace === "slow" || patch.pace === "medium" || patch.pace === "fast" ? patch.pace : c.settings.pace,
   };
+  const lastGradeId = typeof patch.lastGradeId === "string" && topicGradeExists(patch.lastGradeId) ? patch.lastGradeId : c.settings.lastGradeId;
+  if (lastGradeId !== undefined) settings.lastGradeId = lastGradeId;
   await d.store.set(path, { ...c, settings });
   return settings;
+}
+
+function topicGradeExists(gradeId: string) {
+  try {
+    gradeById(gradeId);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// ───────────────────────── levels (docs/features/cloud-levels-and-grades/)
+
+interface LevelsDoc { level: LevelIndex; reached: LevelIndex }
+
+const keyParts = (id: string) => {
+  const raw = decodeURIComponent(id);
+  const at = raw.indexOf("__");
+  return at < 0 ? null : { gradeId: raw.slice(0, at), topicId: raw.slice(at + 2) };
+};
+
+function topicOf(gradeId: string, topicId: string) {
+  try {
+    return gradeById(gradeId).topicSets.find((t) => t.id === topicId);
+  } catch {
+    return undefined;
+  }
+}
+
+/** A topic's levels doc, or — before the first lesson at levels — what the saved adaptive
+ *  difficulty maps to (spec, Data reality check). Level 0 when there is nothing at all. */
+function levelsFrom(saved: LevelsDoc | undefined, adaptive: { difficulty: number } | undefined, topic: Topic | undefined): LevelsDoc {
+  if (saved && isLevel(saved.level) && isLevel(saved.reached)) return saved;
+  if (adaptive && topic?.adaptive) {
+    const l = levelOfDifficulty(topic.adaptive.minDifficulty, topic.adaptive.maxDifficulty, adaptive.difficulty);
+    return { level: l, reached: l };
+  }
+  return { level: 0, reached: 0 };
+}
+
+async function levelsOf(d: Deps, base: string, key: string, topic: Topic | undefined): Promise<LevelsDoc> {
+  const saved = await d.store.get<LevelsDoc>(`${base}/levels/${key}`);
+  if (saved) return levelsFrom(saved, undefined, topic);
+  return levelsFrom(undefined, await d.store.get<{ difficulty: number }>(`${base}/adaptive/${key}`), topic);
+}
+
+const entryKey = (e: { gradeId: string; topicId: string }) => sessionKey(e.gradeId, e.topicId);
+
+export async function childTopics(d: Deps, who: ChildIdentity): Promise<TopicLevelView[]> {
+  const { path: base } = await requireChild(d, who);
+  const [levels, adaptive, sessions, history] = await Promise.all([
+    d.store.list<LevelsDoc>(`${base}/levels`),
+    d.store.list<{ difficulty: number }>(`${base}/adaptive`),
+    d.store.list<SessionDoc>(`${base}/sessions`),
+    d.store.list<Omit<HistoryEntry, "id">>(`${base}/history`),
+  ]);
+  const keys = new Set<string>([...levels, ...adaptive, ...sessions].map((r) => encodeURIComponent(decodeURIComponent(r.id))));
+  for (const h of history) keys.add(entryKey(h.data));
+  const out: TopicLevelView[] = [];
+  for (const key of keys) {
+    const parts = keyParts(key);
+    if (!parts) continue;
+    const topic = topicOf(parts.gradeId, parts.topicId);
+    if (!topic) continue;
+    const l = levelsFrom(
+      levels.find((r) => encodeURIComponent(decodeURIComponent(r.id)) === key)?.data,
+      adaptive.find((r) => encodeURIComponent(decodeURIComponent(r.id)) === key)?.data,
+      topic,
+    );
+    const s = sessions.find((r) => encodeURIComponent(decodeURIComponent(r.id)) === key)?.data;
+    out.push({
+      ...parts,
+      level: l.level,
+      reached: l.reached,
+      score: topicScore(history.filter((h) => entryKey(h.data) === key).map((h) => h.data)),
+      inProgress: !!s && s.answeredCount < s.questions.length,
+    });
+  }
+  return out;
 }
 
 export async function childStartSession(
   d: Deps,
   who: ChildIdentity,
-  input: { gradeId: string; topicId: string; levelId?: string },
+  input: { gradeId: string; topicId: string; level?: LevelIndex },
 ): Promise<SessionView> {
   const { path: base, h } = await requireChild(d, who);
   if (!canPractise(d, h)) throw new ApiError(402, "subscription_inactive");
-  let grade;
-  try {
-    grade = gradeById(input.gradeId);
-  } catch {
-    throw new ApiError(404, "no_topic");
-  }
-  const topic = grade.topicSets.find((t) => t.id === input.topicId);
+  const topic = topicOf(input.gradeId, input.topicId);
   if (!topic) throw new ApiError(404, "no_topic");
   const key = sessionKey(input.gradeId, input.topicId);
 
+  // An unfinished lesson — old-style or at a level — is resumed as it is (design flow 7).
   const existing = await d.store.get<SessionDoc>(`${base}/sessions/${key}`);
   if (existing && existing.answeredCount < existing.questions.length) {
     return viewOf(key, existing, { index: existing.answeredCount, correctCount: existing.correctCount });
   }
 
-  let doc: SessionDoc;
+  const { level: recommended, reached } = await levelsOf(d, base, key, topic);
+  if (input.level !== undefined && (!isLevel(input.level) || input.level > reached)) throw new ApiError(400, "bad_level");
+  const level = input.level ?? recommended;
+
+  let questions: Question[];
   if (topic.adaptive) {
     const { adaptive } = topic;
-    const saved = await d.store.get<{ difficulty: number }>(`${base}/adaptive/${key}`);
-    const start = saved
-      ? Math.min(adaptive.maxDifficulty, Math.max(adaptive.minDifficulty, saved.difficulty))
-      : adaptive.initialDifficulty;
-    doc = {
-      gradeId: input.gradeId,
-      topicId: input.topicId,
-      title: topic.title,
-      adaptive: true,
-      difficulty: start,
-      streak: 0,
-      answeredCount: 0,
-      correctCount: 0,
-      questions: Array.from({ length: adaptive.questionCount }, () => adaptive.generate(start, d.rng)),
-    };
+    let previous: string | null = null;
+    questions = difficultiesForLesson(adaptive.minDifficulty, adaptive.maxDifficulty, level).map((diff) => {
+      const q = withoutRepeatingPrompt(() => adaptive.generate(diff, d.rng), previous);
+      previous = q.prompt;
+      return q;
+    });
   } else {
-    const level = topic.levels.find((l) => l.id === input.levelId) ?? topic.levels[0];
-    if (!level) throw new ApiError(404, "no_topic");
-    doc = {
-      gradeId: input.gradeId,
-      topicId: input.topicId,
-      title: level.title,
-      adaptive: false,
-      difficulty: null,
-      streak: 0,
-      answeredCount: 0,
-      correctCount: 0,
-      questions: level.questions,
-    };
+    const written = topic.levels[Math.min(level, topic.levels.length - 1)];
+    if (!written) throw new ApiError(404, "no_topic");
+    questions = written.questions.slice(0, LESSON_LENGTH);
   }
+  const doc: SessionDoc = {
+    gradeId: input.gradeId,
+    topicId: input.topicId,
+    title: topic.title,
+    adaptive: !!topic.adaptive,
+    difficulty: null,
+    level,
+    streak: 0,
+    answeredCount: 0,
+    correctCount: 0,
+    questions,
+  };
   await d.store.set(`${base}/sessions/${key}`, doc);
   return viewOf(key, doc, null);
 }
@@ -459,6 +542,7 @@ function viewOf(key: string, s: SessionDoc, resume: SessionView["resume"]): Sess
     topicId: s.topicId,
     title: s.title,
     difficulty: s.difficulty,
+    level: isLevel(s.level) ? s.level : null,
     questions: s.questions,
     resume,
   };
@@ -472,8 +556,9 @@ export async function childAnswer(d: Deps, who: ChildIdentity, sessionId: string
   const answeredCount = s.answeredCount + 1;
   const next: SessionDoc = { ...s, answeredCount, correctCount: s.correctCount + (correct ? 1 : 0) };
 
-  if (s.adaptive) {
-    const topic = gradeById(s.gradeId).topicSets.find((t) => t.id === s.topicId);
+  // Only a lesson from before levels still adapts mid-run; a lesson at a level stays at it (spec M3).
+  if (s.adaptive && !isLevel(s.level)) {
+    const topic = topicOf(s.gradeId, s.topicId);
     if (!topic?.adaptive) throw new ApiError(404, "no_topic");
     const { adaptive } = topic;
     const streak = correct ? (s.streak > 0 ? s.streak + 1 : 1) : s.streak < 0 ? s.streak - 1 : -1;
@@ -491,31 +576,61 @@ export async function childAnswer(d: Deps, who: ChildIdentity, sessionId: string
   }
   await d.store.set(path, next);
   const stopped = !canPractise(d, h);
+  const adapting = s.adaptive && !isLevel(s.level);
   return {
-    nextQuestion: stopped ? null : (next.questions[answeredCount] ?? null),
+    nextQuestion: stopped || !adapting ? null : (next.questions[answeredCount] ?? null),
     index: answeredCount,
     difficulty: next.difficulty,
     stopped,
   };
 }
 
-export async function childFinish(d: Deps, who: ChildIdentity, sessionId: string): Promise<void> {
+export async function childFinish(d: Deps, who: ChildIdentity, sessionId: string): Promise<FinishResult | null> {
   const { path: base } = await requireChild(d, who);
   const s = await d.store.get<SessionDoc>(`${base}/sessions/${sessionId}`);
-  if (!s) return;
+  if (!s) return null;
   const grade = gradeById(s.gradeId);
+  const topic = topicOf(s.gradeId, s.topicId);
+  const played = isLevel(s.level) ? s.level : null;
   const entry: Omit<HistoryEntry, "id"> = {
     at: new Date(d.now()).toISOString(),
     gradeId: s.gradeId,
     gradeLabel: grade.label,
     topicId: s.topicId,
-    topicTitle: grade.topicSets.find((t) => t.id === s.topicId)?.title ?? s.topicId,
+    topicTitle: topic?.title ?? s.topicId,
     difficulty: s.difficulty,
+    ...(played !== null ? { level: played } : {}),
     correct: s.correctCount,
     total: s.questions.length,
   };
   await d.store.set(`${base}/history/${d.newId()}`, entry);
   await d.store.delete(`${base}/sessions/${sessionId}`);
+
+  const key = sessionKey(s.gradeId, s.topicId);
+  const before = await levelsOf(d, base, key, topic);
+  let after: LevelsDoc;
+  if (played !== null) {
+    const level = nextLevel(before.level, played, s.correctCount, s.questions.length);
+    after = { level, reached: Math.max(before.reached, level) as LevelIndex };
+  } else if (topic?.adaptive && s.difficulty !== null) {
+    // A lesson from before levels: its final difficulty seeds the level.
+    const l = levelOfDifficulty(topic.adaptive.minDifficulty, topic.adaptive.maxDifficulty, s.difficulty);
+    after = { level: l, reached: Math.max(before.reached, l) as LevelIndex };
+  } else {
+    after = before;
+  }
+  await d.store.set(`${base}/levels/${key}`, after);
+
+  const history = await d.store.list<Omit<HistoryEntry, "id">>(`${base}/history`);
+  return {
+    score: lessonScore(s.correctCount, s.questions.length),
+    correct: s.correctCount,
+    total: s.questions.length,
+    played,
+    before: played !== null ? before.level : null,
+    after: played !== null ? after.level : null,
+    topicScore: topicScore(history.filter((x) => entryKey(x.data) === key).map((x) => x.data)),
+  };
 }
 
 /** Leaving mid-run keeps the session on the server so the next visit resumes it. */

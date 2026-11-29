@@ -37,6 +37,7 @@ const app = createApp({
   verifyChildToken: tokens.verify,
   allowedOrigins: process.env.ALLOWED_ORIGINS?.split(",").filter(Boolean),
   devClock,
+  registrationsPerHour: dev && process.env.REGISTRATIONS_PER_HOUR ? Number(process.env.REGISTRATIONS_PER_HOUR) : undefined,
 });
 
 const port = Number(process.env.PORT ?? 8787);

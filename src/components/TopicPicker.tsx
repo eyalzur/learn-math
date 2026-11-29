@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Topic } from "../data/curriculum";
 import type { Avatar } from "../data/avatars";
 import { ProfileChip } from "./ProfileChip";
@@ -40,6 +41,12 @@ interface TopicPickerProps {
   onOpenLessons?: () => void;
   /** The topics are shown but cannot be opened (cloud mode: no subscription yet). */
   locked?: boolean;
+  /** A row of grade buttons above the topics (the two-app version only — see
+   *  docs/features/cloud-levels-and-grades/). Absent → no row, exactly as before. */
+  gradeTabs?: { grades: { id: string; label: string; letter: string }[]; currentId: string; onChange: (gradeId: string) => void };
+  /** Replaces the three stars on an open topic's card (level + score in the two-app
+   *  version). Absent → the stars, exactly as before. */
+  cardStatus?: (topic: Topic) => ReactNode;
 }
 
 export function TopicPicker({
@@ -58,6 +65,8 @@ export function TopicPicker({
   lessonsLeft,
   onOpenLessons,
   locked = false,
+  gradeTabs,
+  cardStatus,
 }: TopicPickerProps) {
   /* Whether there is anything to open a dialog for at all — the invariant that the ⚙️
      button never leads to an empty dialog. Shared with `SettingsDialog` itself via the
@@ -118,6 +127,22 @@ export function TopicPicker({
         </p>
       )}
 
+      {gradeTabs && (
+        <div className="grade-tabs" role="group" aria-label="בחירת כיתה">
+          {gradeTabs.grades.map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              className={`grade-tab${g.id === gradeTabs.currentId ? " grade-tab-on" : ""}`}
+              aria-pressed={g.id === gradeTabs.currentId}
+              aria-label={g.label}
+              onClick={() => gradeTabs.onChange(g.id)}
+            >
+              {g.letter}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="topic-grid">
         {topics.map((topic) => {
           const row = statsByTitle.get(topic.title);
@@ -142,7 +167,8 @@ export function TopicPicker({
                   screen reader; the rating itself just isn't announced, same tradeoff
                   Result.tsx already made for its stars. */}
               {topic.reviewed && locked && <span className="topic-soon" aria-hidden="true">🔒</span>}
-              {topic.reviewed && !locked && (
+              {topic.reviewed && !locked && cardStatus && cardStatus(topic)}
+              {topic.reviewed && !locked && !cardStatus && (
                 <span className="topic-stars" aria-hidden="true">
                   {[1, 2, 3].map((n) => (
                     <span key={n} className={`topic-star ${n <= stars ? "topic-star-on" : ""}`}>

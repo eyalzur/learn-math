@@ -11,6 +11,8 @@ export interface AppOptions {
   allowedOrigins?: string[];
   /** DEV only: lets a test move the clock to expire a subscription. Never enabled in production. */
   devClock?: { offsetMs: number } | null;
+  /** New profiles per address per hour. 20 unless a DEV server raises it (the e2e suites make more). */
+  registrationsPerHour?: number;
 }
 
 const bearer = (req: Request) => (req.header("authorization") ?? "").replace(/^Bearer\s+/i, "");
@@ -72,7 +74,7 @@ export function createApp(o: AppOptions) {
   app.post("/child/register", h(async (q, r) => {
     const ip = q.ip ?? "";
     const recent = (registrations.get(ip) ?? []).filter((t) => Date.now() - t < 3_600_000);
-    if (recent.length >= 20) throw new ApiError(429, "too_many_attempts");
+    if (recent.length >= (o.registrationsPerHour ?? 20)) throw new ApiError(429, "too_many_attempts");
     registrations.set(ip, [...recent, Date.now()]);
     const { token, who } = await svc.childRegister(o.deps, q.body ?? {});
     r.json({ token, me: await svc.childMe(o.deps, who) });
@@ -101,7 +103,8 @@ export function createApp(o: AppOptions) {
   app.put("/child/settings", h(async (q, r) => r.json(await svc.childSetSettings(o.deps, child(q), q.body ?? {}))));
   app.post("/child/session", h(async (q, r) => r.json(await svc.childStartSession(o.deps, child(q), q.body ?? {}))));
   app.post("/child/session/:sid/answer", h(async (q, r) => r.json(await svc.childAnswer(o.deps, child(q), q.params.sid, q.body?.correct === true))));
-  app.post("/child/session/:sid/finish", h(async (q, r) => { await svc.childFinish(o.deps, child(q), q.params.sid); r.json({ ok: true }); }));
+  app.get("/child/topics", h(async (q, r) => r.json(await svc.childTopics(o.deps, child(q)))));
+  app.post("/child/session/:sid/finish", h(async (q, r) => r.json(await svc.childFinish(o.deps, child(q), q.params.sid))));
 
   // ── dev only
   if (o.devClock) {

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { grades } from "../data/curriculum";
 import { pricing } from "../data/pricing";
+import { LEVEL_NAMES, lessonScore } from "../data/levels";
 import { showError } from "./errors";
 import { appLinks, CodeCard, inviteText } from "./CodeCard";
 import { type ChildView, type CloudApi, type HouseholdView, type ProgressView } from "./server/types";
@@ -287,15 +288,14 @@ function ChildScreen({ api, child, onBack, onNewDevice, onChanged, run, error }:
                 <li key={`${t.gradeLabel}-${t.topicId}`}>
                   <strong>{t.topicTitle}</strong> · {t.gradeLabel}
                   <br />
-                  <span className="ltr">{t.correct}/{t.total}</span> נכון (<span className="ltr">{t.percent}%</span>) · {t.practices} תרגולים
-                  {t.level !== null && <> · רמה <span className="ltr">{t.level}</span></>} · {fmtDate(t.lastAt)}
+                  {[t.tier !== null ? `רמה ${LEVEL_NAMES[t.tier]}` : null, t.score !== null ? `ציון ${t.score}` : null, `${t.practices} תרגולים`].filter(Boolean).join(" · ")}
                 </li>
               ))}
             </ul>
             <h2>תרגולים אחרונים</h2>
             <ul className="cloud-list" aria-label="תרגולים אחרונים">
               {progress.recent.map((h) => (
-                <li key={h.id}>{h.topicTitle} · <span className="ltr">{h.correct}/{h.total}</span> · {fmtDate(h.at)}</li>
+                <li key={h.id}>{h.topicTitle} · {`ציון ${lessonScore(h.correct, h.total)}`}{h.level !== undefined && ` · רמה ${LEVEL_NAMES[h.level]}`} · {fmtDate(h.at)}</li>
               ))}
             </ul>
           </>

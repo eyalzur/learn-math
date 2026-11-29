@@ -1,7 +1,7 @@
 ---
 type: Feature
 title: "שתי אפליקציות: ילדים והורים, שרת וקודי חיבור"
-description: "אפליקציית ילדים ואפליקציית הורים נפרדות להתקנה; הילד יוצר פרופיל ומקליד קוד הורים, ההורה רואה התקדמות. מוזג, אבל לא פעיל עד הגדרת שרת."
+description: "אפליקציית ילדים ואפליקציית הורים נפרדות להתקנה; הילד יוצר פרופיל ומקליד קוד הורים, ההורה רואה התקדמות. מוזג; השרת מוגדר ופעיל."
 tags: [feature, parents, kids, pwa, api]
 aliases: ["parent-subscription", "מנוי הורים", "הפיצ'ר של שתי האפליקציות"]
 status: stable
@@ -17,7 +17,8 @@ generated: {by: "claude/sonnet-5-5", at: "2026-11-27T22:30:00Z"}
 * **נדחו:** לוח זמנים, תזכורות והתראות; ספק תשלום; PIN לילדים.
 
 # מצב
-מוזג ב-2026-11-27 ([#137](https://github.com/eyalzur/learn-math/pull/137)). **לא פעיל** עד ההגדרה החד-פעמית ב-`api/README.md` (Firestore, Firebase, secret, פריסה). לא נבדק מול Firebase/Firestore אמיתיים.
+מוזג ב-2026-11-27 ([#137](https://github.com/eyalzur/learn-math/pull/137)). ההגדרה החד-פעמית (`api/README.md`) בוצעה: המשתמש אישר ב-2026-11-28 ש-Google Cloud ו-Firebase מוגדרים; ה-API חי ב-Cloud Run והדפים חיים ב-`/learn-math/next/` וב-`/next/parents/`. כניסה אמיתית עדיין לא נבדקה בטלפון.
+רמות, ציונים ובחירת כיתה בשתי האפליקציות: [cloud-levels-and-grades](/features/cloud-levels-and-grades.md).
 
 # מסמכי הפיצ'ר
 * [status](../../docs/features/parent-subscription/status.md)
