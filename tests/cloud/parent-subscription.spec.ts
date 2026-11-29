@@ -48,15 +48,16 @@ test('a child makes their own profile, sees the topics locked, and the parent\'s
 
   const kid = await (await browser.newContext()).newPage();
   await createKidProfile(kid, 'רותם');
-  await expect(kid.locator('.topic-card').first()).toBeDisabled();
+  await expect(kid.locator('.world-school').first()).toBeDisabled();
   await expect(kid.getByText('הקלידו את הקוד של ההורים')).toBeVisible();
 
   await linkKid(kid, '0000');
   await expect(kid.getByText('הקוד לא נכון')).toBeVisible();
   await linkKid(kid, code);
   await expect(kid.getByLabel('הקלידו את הקוד של ההורים')).toHaveCount(0);
-  await expect(kid.locator('.topic-card').first()).toBeEnabled();
-  await kid.locator('.topic-card').first().click();
+  await expect(kid.locator('.world-school').first()).toBeEnabled();
+  await kid.locator('.world-school').first().click();
+  await kid.getByRole('dialog').getByRole('button', { name: /^נכנסים לשיעור/ }).click(); // school-world M3
   await expect(kid.getByText(/שאלה 1 מתוך/)).toBeVisible();
 
   await parent.goto('/learn-math/parents/');
@@ -69,7 +70,7 @@ test('a link or QR carries the code: opening it links the new profile by itself'
   const code = await parentChildCode(parent);
   const kid = await (await browser.newContext()).newPage();
   await createKidProfile(kid, 'עומר', 'כיתה ח׳', `/learn-math/?code=${code}`);
-  await expect(kid.locator('.topic-card').first()).toBeEnabled();
+  await expect(kid.locator('.world-school').first()).toBeEnabled();
 });
 
 test('paywall off (the default): no prices, trial or subscription anywhere, and a linked child is never locked out', async ({ browser }) => {
@@ -84,7 +85,7 @@ test('paywall off (the default): no prices, trial or subscription anywhere, and 
   await linkKid(kid, code);
   await moveClock(60); // far past any free week
   await kid.reload();
-  await expect(kid.locator('.topic-card').first()).toBeEnabled();
+  await expect(kid.locator('.world-school').first()).toBeEnabled();
   await expect(kid.getByText('בקשו מההורים להמשיך')).toHaveCount(0);
 });
 
@@ -96,12 +97,12 @@ test('when the subscription ends the topics lock; paying opens them; cancelling 
   const kid = await (await browser.newContext()).newPage();
   await createKidProfile(kid, 'עומר', 'כיתה ח׳');
   await linkKid(kid, code);
-  await expect(kid.locator('.topic-card').first()).toBeEnabled();
+  await expect(kid.locator('.world-school').first()).toBeEnabled();
 
   await moveClock(8);
   await kid.reload();
   await expect(kid.getByText('בקשו מההורים להמשיך')).toBeVisible();
-  await expect(kid.locator('.topic-card').first()).toBeDisabled();
+  await expect(kid.locator('.world-school').first()).toBeDisabled();
   await expect(kid.getByText(/₪/)).toHaveCount(0); // children never see prices
 
   await parent.goto('/learn-math/parents/');
@@ -111,14 +112,14 @@ test('when the subscription ends the topics lock; paying opens them; cancelling 
   await parent.getByRole('button', { name: /לשלם/ }).click();
   await expect(parent.getByText('שולם ✓')).toBeVisible();
 
-  await kid.getByRole('button', { name: '↻ רענון' }).click();
-  await expect(kid.locator('.topic-card').first()).toBeEnabled();
+  await kid.getByRole('button', { name: 'בדקו שוב' }).click(); // school-world: the header's ↻ is gone; the stop panel has its own
+  await expect(kid.locator('.world-school').first()).toBeEnabled();
 
   parent.once('dialog', (d) => d.accept());
   await parent.getByRole('button', { name: 'ביטול מנוי' }).click();
   await expect(parent.getByText('המנוי הסתיים. חדשו כדי לראות עדכונים')).toBeVisible();
   await kid.reload();
-  await expect(kid.locator('.topic-card').first()).toBeDisabled();
+  await expect(kid.locator('.world-school').first()).toBeDisabled();
 });
 
 test('one code serves up to three children; a fourth is refused', async ({ browser }) => {
@@ -129,13 +130,13 @@ test('one code serves up to three children; a fourth is refused', async ({ brows
     const kid = await (await browser.newContext()).newPage();
     await createKidProfile(kid, name, 'כיתה א׳');
     await linkKid(kid, code);
-    await expect(kid.locator('.topic-card').first()).toBeEnabled();
+    await expect(kid.locator('.world-school').first()).toBeEnabled();
   }
   const fourth = await (await browser.newContext()).newPage();
   await createKidProfile(fourth, 'ד', 'כיתה א׳');
   await linkKid(fourth, code);
   await expect(fourth.getByText('כבר מחוברים 3 ילדים')).toBeVisible();
-  await expect(fourth.locator('.topic-card').first()).toBeDisabled();
+  await expect(fourth.locator('.world-school').first()).toBeDisabled();
 });
 
 test('deleting a child needs confirmation, removes them, and the device is sent back to the start', async ({ browser }) => {
@@ -145,7 +146,7 @@ test('deleting a child needs confirmation, removes them, and the device is sent 
   const kid = await (await browser.newContext()).newPage();
   await createKidProfile(kid, 'מיקה', 'כיתה א׳');
   await linkKid(kid, code);
-  await expect(kid.locator('.topic-card').first()).toBeEnabled();
+  await expect(kid.locator('.world-school').first()).toBeEnabled();
 
   await parent.goto('/learn-math/parents/');
   await parent.getByRole('button', { name: /מיקה/ }).click();
@@ -186,7 +187,7 @@ test('a parent sees a child\'s progress per topic, with the share of right answe
   const kid = await (await browser.newContext()).newPage();
   await createKidProfile(kid, 'רותם');
   await linkKid(kid, code);
-  await expect(kid.locator('.topic-card').first()).toBeEnabled();
+  await expect(kid.locator('.world-school').first()).toBeEnabled();
 
   // One finished practice, driven through the same calls the app makes: every second answer right.
   const token = await kid.evaluate(() => localStorage.getItem('learn-math:cloud-child-token'));
@@ -212,7 +213,7 @@ test('a parent sees a child\'s progress per topic, with the share of right answe
 test('a child\'s profile is made with the same dialog as always: a name, a grade card, and a picture of their choice', async ({ page }) => {
   await createKidProfile(page, 'נועה', 'כיתה ב׳', '/learn-math/', 'פנדה');
   // the picture they chose is in their greeting
-  await expect(page.locator('.greeting')).toContainText('🐼');
+  await expect(page.locator('.world-hello')).toContainText('🐼'); // school-world: the greeting sits in the world's header
   // nothing else about the child is asked for
   await expect(page.getByLabel(/מייל|טלפון|תאריך/)).toHaveCount(0);
 });
@@ -246,7 +247,7 @@ test('a new phone: the parent makes a code for the child, the child types it, an
   const oldPhone = await (await browser.newContext()).newPage();
   await createKidProfile(oldPhone, 'רותם', 'כיתה ו׳', '/learn-math/', 'פנדה');
   await linkKid(oldPhone, code);
-  await expect(oldPhone.locator('.topic-card').first()).toBeEnabled();
+  await expect(oldPhone.locator('.world-school').first()).toBeEnabled();
 
   await parent.goto('/learn-math/parents/');
   await parent.getByRole('button', { name: /רותם/ }).click();
@@ -266,9 +267,9 @@ test('a new phone: the parent makes a code for the child, the child types it, an
   await expect(newPhone.getByText('הקוד לא נכון')).toBeVisible();
   await newPhone.getByLabel('הקלידו את הקוד שההורים נתנו').fill(deviceCode);
   await newPhone.getByRole('button', { name: 'חיבור', exact: true }).click();
-  await expect(newPhone.getByText(/שלום רותם!/)).toBeVisible();
-  await expect(newPhone.locator('.greeting')).toContainText('🐼'); // same profile, same picture
-  await expect(newPhone.locator('.topic-card').first()).toBeEnabled(); // still linked: nothing to type
+  await expect(newPhone.getByText(/שלום רותם!/).first()).toBeVisible(); // header + professor's bubble
+  await expect(newPhone.locator('.world-hello')).toContainText('🐼'); // same profile, same picture
+  await expect(newPhone.locator('.world-school').first()).toBeEnabled(); // still linked: nothing to type
 
   await oldPhone.reload();
   await expect(oldPhone.getByRole('button', { name: 'פרופיל חדש' })).toBeVisible();
@@ -290,5 +291,5 @@ test('a "new phone" link carries the code: opening it reconnects the child by it
 
   const newPhone = await (await browser.newContext()).newPage();
   await newPhone.goto(`/learn-math/?device=${deviceCode}`);
-  await expect(newPhone.getByText(/שלום מיקה!/)).toBeVisible();
+  await expect(newPhone.getByText(/שלום מיקה!/).first()).toBeVisible(); // header + professor's bubble
 });

@@ -18,7 +18,7 @@ async function linkedKid(browser: Browser, grade = 'כיתה ב׳') {
   const kid = await (await browser.newContext()).newPage();
   await createKidProfile(kid, 'נועם', grade);
   await linkKid(kid, code);
-  await expect(kid.locator('.topic-card').first()).toBeEnabled();
+  await expect(kid.locator('.world-school').first()).toBeEnabled();
   return { parent, kid };
 }
 
@@ -40,7 +40,13 @@ async function api(kid: Page) {
   };
 }
 
-const card = (kid: Page, title: string) => kid.locator('.topic-card', { hasText: title });
+const card = (kid: Page, title: string) => kid.locator('.world-school', { hasText: title });
+
+/** docs/features/school-world M3: a tap opens the school; the lesson starts from its button. */
+async function enter(kid: Page, title: string) {
+  await card(kid, title).click();
+  await kid.getByRole('dialog').getByRole('button', { name: /^נכנסים לשיעור/ }).click();
+}
 
 /** Plays a lesson in the app up to its last question through the calls, then answers the
  *  last one on screen (right or wrong), so the end-of-lesson screen is the real one. */
@@ -69,7 +75,7 @@ test('M1: the home screen has a grade row; choosing another grade shows its topi
   await expect(card(kid, 'שברים פשוטים')).toBeVisible();
   await expect(card(kid, 'חיבור עד 100')).toHaveCount(0);
   // a lesson in the chosen grade
-  await card(kid, 'שברים פשוטים').click();
+  await enter(kid, 'שברים פשוטים');
   await expect(kid.getByText('שאלה 1 מתוך 10')).toBeVisible();
   await kid.reload();
   await expect(kid.getByRole('group', { name: 'בחירת כיתה' }).getByRole('button', { name: 'כיתה ו׳' })).toHaveAttribute('aria-pressed', 'true');
@@ -89,14 +95,14 @@ test('M1: level and score are kept per grade and topic — another grade is unto
   await kid.reload();
   await expect(card(kid, PLUS100.title)).toContainText('רמה בינונית');
   await kid.getByRole('group', { name: 'בחירת כיתה' }).getByRole('button', { name: 'כיתה ו׳' }).click();
-  for (const c of await kid.locator('.topic-card:not([disabled])').all()) await expect(c).toContainText('עוד לא תרגלת');
+  for (const c of await kid.locator('.world-school:not([disabled])').all()) await expect(c).toContainText('עוד לא ביקרת');
 });
 
-test('M2: a topic never practised shows "רמה קלה" and "עוד לא תרגלת", no stars and no 0', async ({ browser }) => {
+test('M2: a topic never practised shows "רמה קלה" and "עוד לא ביקרת" (school-world wording), no stars and no 0', async ({ browser }) => {
   const { kid } = await linkedKid(browser);
   const c = card(kid, PLUS100.title);
   await expect(c).toContainText('רמה קלה');
-  await expect(c).toContainText('עוד לא תרגלת');
+  await expect(c).toContainText('עוד לא ביקרת');
   await expect(c).not.toContainText('⭐');
   await expect(c).not.toContainText('ציון 0');
 });
@@ -114,7 +120,7 @@ test('M2/M7: after lessons the card shows the level in words and the topic score
 
 test('M3: a lesson is 10 questions, and the screen says which level it is', async ({ browser }) => {
   const { kid } = await linkedKid(browser);
-  await card(kid, PLUS100.title).click();
+  await enter(kid, PLUS100.title);
   await expect(kid.getByText('שאלה 1 מתוך 10')).toBeVisible();
   await expect(kid.locator('.practice-title')).toContainText('רמה קלה');
 });
@@ -180,37 +186,26 @@ test('M5: staying and going down are worded gently, and "חזרה לנושאים
   await expect(kid.getByText('חוזרים לרמה קלה כדי לחזק את הבסיס.')).toBeVisible();
 });
 
-test('M6: with more than one level open, a tap opens the level choice — recommended chosen, lower ones open, higher ones locked', async ({ browser }) => {
+test('M6 (school-world M3): inside a school — recommended level chosen, lower ones open, higher ones locked', async ({ browser }) => {
   const { kid } = await linkedKid(browser);
   await (await api(kid)).play(PLUS100.id, 9); // בינונית reached
   await kid.reload();
   await card(kid, PLUS100.title).click();
   const dialog = kid.getByRole('dialog');
-  await expect(dialog.getByText('באיזו רמה מתרגלים?').first()).toBeVisible();
-  await expect(dialog.getByRole('radio', { name: /^רמה בינונית/ })).toBeChecked();
-  await expect(dialog.getByText('הרמה שלך')).toBeVisible();
+  await expect(dialog.getByRole('radio', { name: 'רמה בינונית' })).toBeChecked();
+  await expect(dialog.getByText('הרמה שלך').first()).toBeVisible();
   await expect(dialog.getByRole('radio', { name: 'רמה קלה' })).toBeEnabled();
   await expect(dialog.getByRole('radio', { name: /רמה קשה, נעולה/ })).toBeDisabled();
-  await expect(dialog.getByRole('button', { name: 'התחלה · רמה בינונית' })).toBeVisible();
-  await dialog.getByRole('radio', { name: 'רמה קלה' }).check();
-  await dialog.getByRole('button', { name: 'התחלה · רמה קלה' }).click();
+  await expect(dialog.getByRole('button', { name: 'נכנסים לשיעור · רמה בינונית' })).toBeVisible();
+  await dialog.getByText('קלה', { exact: true }).click();
+  await dialog.getByRole('button', { name: 'נכנסים לשיעור · רמה קלה' }).click();
   await expect(kid.locator('.practice-title')).toContainText('רמה קלה');
 });
 
-test('M6: "ביטול" and Esc close the level choice; only easy open → no dialog at all', async ({ browser }) => {
+test('M6 (school-world M3): ✕ and Esc close the school', async ({ browser }) => {
   const { kid } = await linkedKid(browser);
   await card(kid, PLUS100.title).click();
-  await expect(kid.getByRole('dialog')).toHaveCount(0);
-  await expect(kid.getByText('שאלה 1 מתוך 10')).toBeVisible();
-  await kid.goto('/learn-math/');
-  const a = await api(kid);
-  // finish the lesson just opened, all right → בינונית
-  const s = (await a.start(PLUS100.id)).json;
-  for (let i = 0; i < 10; i++) await a.answer(s.sessionId, true);
-  await a.finish(s.sessionId);
-  await kid.reload();
-  await card(kid, PLUS100.title).click();
-  await kid.getByRole('dialog').getByRole('button', { name: 'ביטול' }).click();
+  await kid.getByRole('dialog').getByRole('button', { name: 'סגירה' }).click();
   await expect(kid.getByRole('dialog')).toHaveCount(0);
   await card(kid, PLUS100.title).click();
   await kid.keyboard.press('Escape');

@@ -1,0 +1,75 @@
+# עולם בתי ספר — Architecture
+
+## Overview
+`src/cloud/SchoolWorld.tsx` (from the mockup) replaces `TopicPicker` on the kids' home screen in `ChildApp`. `SchoolWorld`'s school sheet replaces `LevelDialog`. The server's `childTopics` also returns each topic's newest 5 lessons. Nothing shared with the live site changes.
+
+## Affected Files / Components
+| File | Change |
+|---|---|
+| `src/cloud/server/types.ts` | `TopicLevelView.recent: { at: string; level: LevelIndex \| null; score: number }[]` holds the newest 5 lessons of that topic, newest first. |
+| `src/cloud/server/service.ts` | `childTopics` fills `recent` from the history it already lists. |
+| `src/cloud/SchoolWorld.tsx` | Props for the real app: <ul><li>`greeting` replaces `name` in the header.</li><li>`onOpenSettings?`: ⚙️ shows when it is given.</li><li>`showProfessor`.</li><li>`WorldTopic.inProgress`.</li><li>`onStart(topicId, level \| null)`: `null` means resume, or the recommended level.</li></ul> A tap on an in-progress school calls `onStart(id, null)` without opening the sheet. When `celebrate` changes, the map scrolls the school into view. |
+| `src/cloud/world.css` | The header gets a settings button. When the professor is hidden, the bottom padding goes. |
+| `src/cloud/ChildApp.tsx` | Renders `SchoolWorld` instead of `TopicPicker` and `LevelDialog`. Maps `grade.topicSets` plus `topics` (the server view) to `WorldTopic`: state `soon` when not reviewed, `locked` when `locked`, else `open`. Keeps `celebrate` state: it is set from the `FinishResult` when `played === before && after > before`, when the child goes back home from the result screen. It is cleared on a grade change or a lesson start. The professor is hidden when locked, because the code panel sits there. `LockPanel` stays as it is. |
+| `src/cloud/LevelDialog.tsx`, its CSS in `cloud.css` | Deleted, because nothing renders them any more. |
+| `src/cloud/cloud.css` | Remove the `.level-dialog*` and `.level-option*` rules. The `.grade-tabs` and `.topic-level` rules are now unused by the cloud app, so remove them too. `TopicPicker` keeps its optional props for compatibility; they are harmless. |
+| `previews/school-world/main.tsx` | Follows the new props. |
+| `tests/cloud/*` | QA phase. |
+
+## Data / State Changes
+- `TopicLevelView.recent`: new, read-only, and derived from the history. There is no new storage.
+- `ChildApp` state: `celebrate: { topicId; from: LevelIndex } | null`.
+
+## Technical Approach
+1. **Server.** In `childTopics`:
+   - Take the entries for each key.
+   - Sort them newest first and keep 5.
+   - Map each to `{ at, level: e.level ?? null, score: lessonScore(e.correct, e.total) }`.
+2. **ChildApp home render.** Call `<SchoolWorld …/>` with these props:
+   - `greeting`: `שלום ${name}!`.
+   - `avatarEmoji`.
+   - `grades` tabs.
+   - `gradeId: grade.id`.
+   - `onGrade`: `chooseGrade`, which also clears `celebrate`.
+   - `topics`: mapped as described above.
+   - `onStart`: `(id, level) => start(topic, level ?? undefined)`.
+   - `onOpenSettings`: when there are settings.
+   - `showProfessor: !locked`.
+   - `celebrate`.
+3. **Result → home.** `LevelResult`'s `onHome` sets `celebrate` when the result was an upgrade at the played level, then sets the screen to `home` and reloads the topics. The map plays the CSS upgrade animation and the professor's line #1.
+4. **Locked kid.** Every non-`soon` topic gets state `locked`, which draws the construction site, the label "נעול" and `disabled`. The existing spacer and `LockPanel` render under the world.
+
+## Edge Cases
+- **Topics view not loaded yet, or offline.** Every topic shows "רמה קלה · עוד לא ביקרת", as the cards did before.
+- **`celebrate` for a topic in another grade.** It is cleared on a grade change.
+- **In-progress lesson.** It resumes directly, the same as before.
+- **Unknown grade art.** It falls back to the hut set (`SCHOOL_ART`).
+- **Bundle size.** 12 themed images and 6 shared ones are about 750 KB of webp, loaded only by the kids' app. The live site does not import them.
+
+## Risks / Tradeoffs
+- **`LevelDialog` is deleted rather than kept.** The sheet covers its job (M3), and dead code would go stale.
+- **The cloud suite selects the new elements.** It moves from `.topic-card` to `.world-school`, and from the dialog to the sheet. This is a deliberate spec change (M3 replaces the dialog), not a regression.
+
+## Open Questions
+None.
+
+## Implementation Notes
+Built as planned:
+- `SchoolWorld` replaces `TopicPicker` and `LevelDialog` in `ChildApp`. `LevelDialog.tsx` is deleted, together with its CSS and the unused grade-row CSS.
+- `childTopics` returns `recent`.
+
+Deviations:
+- **The pictures and topic signs moved to `src/cloud/worldArt.ts`.** The reason is the lint rule that a component file only exports components.
+- **The header has two rows:**
+  - first row: profile picture and "שלום {שם}!" on one side, ⚙️ on the other;
+  - second row: the grades.
+
+  On a 390px phone, one row left no room for the greeting.
+- **The app's global button style (an offset pink shadow) is turned off inside `.world`.** It is on only for the start button and the grade buttons, which have shadows of their own.
+- **Checked at phone size in the real kids' app:**
+  - a child not linked yet;
+  - the map;
+  - the inside of a school;
+  - going back to the map after a lesson that raised the level, where the building swaps and the professor's congratulation appears.
+
+  None of these screens had any errors.
