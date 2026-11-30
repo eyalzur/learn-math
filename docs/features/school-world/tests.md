@@ -35,6 +35,17 @@ Changed because of this spec (the sheet replaced the level dialog, and the heade
 - The paywall test refreshes with the stop panel's "בדקו שוב", because the header's "↻ רענון" is gone.
 - "עוד לא תרגלת" became "עוד לא ביקרת".
 
+### Revision 2 (2026-11-29)
+- **R1, no jump sideways:** a press keeps the building's x position, and only a small dip is allowed → `R1: touching a building…`.
+  - With the old CSS, this test fails at 86px. That is the bug the user saw.
+- **R2/R5, order and path:** the first topic is the bottom building and each next one is higher. The path runs only between the first and the last building → `R2/R5: …`
+- **R3, opens at the bottom:** checked on first open and after switching grade → `R3: the map opens at the bottom…`
+- **R4, no "בית ספר" text:** checked on the map and in the topic sheet → `R4: nothing on the map…`
+- **R6, header:** after scrolling to the top and then to the bottom, the header is at y=0 and is at most 60px high → `R6: the header stays…`
+- **Copy updated in the existing tests:**
+  - M4 and M5, the professor's lines: "השיעור {נושא}…" and "יש שיעור שעוד לא ביקרת בו".
+  - M3, the sheet heading: "הבניינים של השיעור".
+
 ## How to run
 ```bash
 npm run test:cloud
