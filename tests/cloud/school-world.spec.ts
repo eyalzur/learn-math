@@ -84,7 +84,7 @@ test('M3: inside a school — level, topic score, the three buildings, the lates
   await expect(sheet.getByText('הרמה שלך').first()).toBeVisible();
   await expect(sheet.getByText('ציון בנושא')).toBeVisible();
   await expect(sheet.locator('.world-stat-big').nth(1)).toHaveText('70');
-  await expect(sheet.getByText('הבניינים של בית הספר')).toBeVisible();
+  await expect(sheet.getByText('הבניינים של השיעור')).toBeVisible();
   await expect(sheet.getByRole('radio')).toHaveCount(3);
   await expect(sheet.locator('.world-history li')).toHaveCount(2);
   await expect(sheet.locator('.world-history li').first()).toContainText('80');
@@ -114,7 +114,7 @@ test('M4: the professor points at the school closest to growing; a tap hides and
   await (await calls(kid)).play(PLUS100.id, 6);
   await kid.reload();
   const bubble = kid.locator('.world-bubble');
-  await expect(bubble).toHaveText(`שלום נועם! בית הספר של ${PLUS100.title} כמעט גדל. עוד שיעור טוב אחד — ונבנה קומה!`);
+  await expect(bubble).toHaveText(`שלום נועם! השיעור ${PLUS100.title} כמעט גדל. עוד שיעור טוב אחד — ונבנה קומה!`);
   await kid.getByRole('button', { name: 'הפרופסור' }).click();
   await expect(bubble).toHaveCount(0);
   await kid.getByRole('button', { name: 'הפרופסור' }).click();
@@ -123,7 +123,7 @@ test('M4: the professor points at the school closest to growing; a tap hides and
 
 test('M4: with nothing practised the professor suggests a school not visited yet', async ({ browser }) => {
   const kid = await linkedKid(browser);
-  await expect(kid.locator('.world-bubble')).toHaveText(/^שלום נועם! יש בית ספר שעוד לא ביקרת בו: .+\. נציץ פנימה\?$/);
+  await expect(kid.locator('.world-bubble')).toHaveText(/^שלום נועם! יש שיעור שעוד לא ביקרת בו: .+\. נציץ פנימה\?$/);
 });
 
 test('M5: after a lesson that raised the level, back on the map the school upgrades and the professor cheers', async ({ browser }) => {
@@ -138,7 +138,7 @@ test('M5: after a lesson that raised the level, back on the map the school upgra
   const up = school(kid, PLUS100.title);
   await expect(up).toHaveClass(/world-upgrading/);
   await expect(up.locator('.world-art')).toHaveAttribute('src', /greek-l2/);
-  await expect(kid.locator('.world-bubble')).toHaveText(`וואו, נועם! בית הספר של ${PLUS100.title} גדל — עלית לרמה בינונית!`);
+  await expect(kid.locator('.world-bubble')).toHaveText(`וואו, נועם! השיעור ${PLUS100.title} גדל — עלית לרמה בינונית!`);
 });
 
 test('M6: a child not linked yet sees locked construction sites, the code panel, and no professor', async ({ page }) => {
@@ -158,4 +158,48 @@ test('M8: every school is at least 44px to tap', async ({ browser }) => {
     expect(box!.width).toBeGreaterThanOrEqual(44);
     expect(box!.height).toBeGreaterThanOrEqual(44);
   }
+});
+
+// Revision 2 (product-spec.md "Revision 2 — 2026-11-29").
+
+test('R1: touching a building does not move it sideways (only the press dip)', async ({ browser }) => {
+  const kid = await linkedKid(browser);
+  const s = school(kid, PLUS100.title);
+  const before = (await s.boundingBox())!;
+  await s.hover();
+  await kid.mouse.down();
+  const pressed = (await s.boundingBox())!;
+  expect(Math.abs(pressed.x - before.x)).toBeLessThan(1);
+  expect(Math.abs(pressed.y - before.y)).toBeLessThanOrEqual(6);
+  await kid.mouse.move(0, 0);
+  await kid.mouse.up();
+});
+
+test('R2/R5: the first topic is the bottom building, the last is on top, and the path ends at both', async ({ browser }) => {
+  const kid = await linkedKid(browser);
+  const titles = gradeById('2').topicSets.map((t) => t.title);
+  const tops: number[] = [];
+  for (const t of titles) tops.push((await school(kid, t).boundingBox())!.y);
+  for (let i = 1; i < tops.length; i++) expect(tops[i]).toBeLessThan(tops[i - 1]);
+  const path = (await kid.locator('.world-path-fill').boundingBox())!;
+  const first = (await school(kid, titles[0]).boundingBox())!;
+  const last = (await school(kid, titles[titles.length - 1]).boundingBox())!;
+  expect(path.y).toBeGreaterThanOrEqual(last.y);
+  expect(path.y + path.height).toBeLessThanOrEqual(first.y + first.height);
+});
+
+test('R3: the map opens at the bottom, also after switching grade', async ({ browser }) => {
+  const kid = await linkedKid(browser);
+  const atBottom = () => kid.evaluate(() => Math.abs(window.scrollY + window.innerHeight - document.documentElement.scrollHeight) < 4);
+  await expect.poll(atBottom).toBe(true);
+  await kid.evaluate(() => window.scrollTo(0, 0));
+  await kid.getByRole('group', { name: 'בחירת כיתה' }).getByRole('button', { name: 'כיתה ו׳' }).click();
+  await expect.poll(atBottom).toBe(true);
+});
+
+test('R4: nothing on the map or inside a topic says "בית ספר"', async ({ browser }) => {
+  const kid = await linkedKid(browser);
+  await expect(kid.locator('.world')).not.toContainText(/בית ה?ספר|בתי ה?ספר/);
+  await school(kid, PLUS100.title).click();
+  await expect(kid.getByRole('dialog', { name: PLUS100.title })).not.toContainText(/בית ה?ספר|בתי ה?ספר/);
 });
