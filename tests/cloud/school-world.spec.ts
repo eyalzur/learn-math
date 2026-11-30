@@ -197,6 +197,16 @@ test('R3: the map opens at the bottom, also after switching grade', async ({ bro
   await expect.poll(atBottom).toBe(true);
 });
 
+test('R6: the header stays at the top while scrolling, in one compact row', async ({ browser }) => {
+  const kid = await linkedKid(browser);
+  const top = kid.locator('.world-top');
+  for (const y of [0, 100000]) {
+    await kid.evaluate((v) => window.scrollTo(0, v), y);
+    await expect.poll(async () => Math.round((await top.boundingBox())!.y)).toBe(0);
+  }
+  expect((await top.boundingBox())!.height).toBeLessThanOrEqual(60);
+});
+
 test('R4: nothing on the map or inside a topic says "בית ספר"', async ({ browser }) => {
   const kid = await linkedKid(browser);
   await expect(kid.locator('.world')).not.toContainText(/בית ה?ספר|בתי ה?ספר/);

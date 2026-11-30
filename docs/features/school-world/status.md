@@ -9,7 +9,7 @@
 - [x] Implementation — developer — 2026-11-29
 - [x] Tests — qa — 2026-11-29 (cloud 40/40 ×2, api 25/25, live 452/452)
 
-**Current phase:** tests (Revision 2 — סדר מלמטה, "שיעור", באג קפיצה בגלילה)
+**Current phase:** Revision 2 — ממתין לריוויו ב-PR (סדר מלמטה, "שיעור", באג קפיצה בגלילה, כותרת קבועה)
 **Branch:** `fix/school-world-map` (Revision 1: `feature/school-world`)
 **PR:** https://github.com/eyalzur/learn-math/pull/143 — מוזג 2026-11-29
 
@@ -18,7 +18,7 @@
 - [x] Design — designer — 2026-11-29
 - [x] Architecture — tech-lead — 2026-11-29
 - [x] Implementation — developer — 2026-11-29
-- [ ] Tests
+- [x] Tests — qa — 2026-11-30 (cloud 45/45 ×2, live 452/452)
 
 ## Open questions / blockers
 None.

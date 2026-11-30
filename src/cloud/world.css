@@ -16,7 +16,8 @@
   box-sizing: border-box;
   max-width: 480px;
   margin: 0 auto;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden makes .world a scroll container, and the sticky header then never sticks. */
+  overflow-x: clip;
   color: var(--w-ink);
   font-family: var(--heading);
   background:
@@ -41,26 +42,24 @@
   top: 0;
   z-index: 5;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px 8px;
-  padding: 8px 12px 10px;
+  gap: 6px;
+  padding: 6px 10px;
   background: rgba(255, 250, 243, 0.86);
   backdrop-filter: blur(6px);
-  border-radius: 0 0 22px 22px;
+  border-radius: 0 0 18px 18px;
   box-shadow: 0 4px 14px rgba(63, 42, 79, 0.15);
 }
-.world-hello { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; font-weight: 700; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.world-avatar { font-size: 1.6rem; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 2px 0 var(--w-path-edge); }
-.world-grades { display: flex; gap: 10px; order: 3; width: 100%; justify-content: center; }
+.world-hello { flex: 1; display: flex; align-items: center; gap: 6px; font-size: 0.95rem; font-weight: 700; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.world-avatar { flex: none; font-size: 1.3rem; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 2px 0 var(--w-path-edge); }
+.world-grades { display: flex; gap: 4px; flex: none; }
 .world button { box-shadow: none !important; }
-.world-settings { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; font-size: 1.3rem; cursor: pointer; box-shadow: none !important; display: grid; place-items: center; flex: none; }
+.world-settings { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; font-size: 1.3rem; cursor: pointer; box-shadow: none !important; display: grid; place-items: center; flex: none; }
 .world:has(.world-professor) { padding-bottom: 200px; }
 .world-grades button {
-  width: 44px; height: 44px; border-radius: 50%;
-  border: 3px solid #fff; background: #e9dcf7; color: var(--w-ink);
-  font: inherit; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+  width: 40px; height: 40px; padding: 0; border-radius: 50%;
+  border: 2px solid #fff; background: #e9dcf7; color: var(--w-ink);
+  font: inherit; font-size: 1rem; font-weight: 800; cursor: pointer;
   box-shadow: 0 3px 0 rgba(63, 42, 79, 0.25) !important;
 }
 .world-grades button.on { background: var(--w-accent); color: #fff; transform: translateY(-2px); }
@@ -181,7 +180,7 @@
 .world-empty { margin: 0; color: #6b5b78; font-weight: 700; }
 .world .world-start {
   margin-top: 6px; min-height: 56px; border: 0; border-radius: 18px;
-  background: var(--w-accent); color: #fff; font: inherit; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+  background: var(--w-accent); color: #fff; font: inherit; font-size: 1rem; font-weight: 800; cursor: pointer;
   box-shadow: 0 5px 0 #8c1a57 !important;
 }
 .world .world-start:active { transform: translateY(3px); box-shadow: 0 2px 0 #8c1a57 !important; }

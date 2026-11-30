@@ -103,6 +103,11 @@ Deviations:
   - A layout effect avoids a visible jump from the top.
 - **Copy (R4).** The professor's lines and the sheet's heading follow design.md Revision 2 verbatim.
 
+- **R6, sticky header:**
+  - `.world-top` was already `position: sticky`, but `.world` had `overflow-x: hidden`. That makes `.world` a scroll container, so the header never stuck to the window.
+  - Change it to `overflow-x: clip`, which hides the overflow without creating a scroll container.
+  - The header becomes one row without `flex-wrap`; the greeting gets `flex: 1` and an ellipsis.
+
 ### Edge Cases
 - **Topics load after the first render.** `topics.length` is in the deps, so the page re-scrolls when they arrive.
 - **The settings dialog and the sheet** are overlays: opening them does not change `gradeId`, so there is no re-scroll.
@@ -128,3 +133,6 @@ None.
   - The building x positions are unchanged under a forced `translateY(5px)` (the press).
   - The path ends at the top building.
 - **Version:** 1.70.1, with a changelog entry.
+- **R6:** `overflow-x: clip` on `.world`, and the header is one row.
+  - It measures 52px on both iPhone 13 and SE.
+  - Checked visually: the header stays at the top of the window when the map is scrolled to the bottom.
