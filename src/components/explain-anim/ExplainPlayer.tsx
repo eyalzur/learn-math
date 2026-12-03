@@ -3,7 +3,8 @@ import type { Scene } from "./scenes";
 import { W, H } from "./geometry";
 
 const BEAT_MS = 1150;
-const reduced = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Read at play time, not load time, so a change of the system setting is honoured. */
+const reducedMotion = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
  * Plays any Scene on a click: moves p from 0 to scene.beats and shows the caption of the
@@ -17,7 +18,7 @@ export function useScenePlayer(scene: Scene) {
   function play() {
     cancelAnimationFrame(raf.current);
     setStarted(true);
-    if (reduced) return setP(scene.beats);
+    if (reducedMotion()) return setP(scene.beats);
     const t0 = performance.now();
     const tick = (now: number) => {
       const v = Math.min(scene.beats, (now - t0) / BEAT_MS);

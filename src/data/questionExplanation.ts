@@ -14,6 +14,7 @@ import { linearGraph } from "./linearGraph";
 import { angleShape } from "./angleShape";
 import { clockFace } from "./clockFace";
 import { ballDiagram } from "./ballDiagram";
+import { explainAnimation } from "./explainAnimation";
 import { explanationToSpeechParts, speechParts } from "./speech";
 
 /**
@@ -48,17 +49,23 @@ export interface ExplanationBundle {
    *  ballDiagram.ts's own doc comment for why that bound is narrower than the style
    *  name alone would suggest. */
   balls: ReturnType<typeof ballDiagram>;
+  /** The explanation animation for a grade-1 question (docs/features/grade1-explain-
+   *  animations). When present it REPLACES the static pictures it would duplicate —
+   *  `frame`, `strip`, `line` and `balls` are null — by the user's decision of
+   *  2026-12-04. Decided here, once, so Practice and the lesson screen can't drift. */
+  anim: ReturnType<typeof explainAnimation>;
 }
 
 export function buildExplanation(question: Question): ExplanationBundle {
+  const anim = explainAnimation(question);
   return {
     method: methodSentence(question),
     explanation: explainQuestion(question),
     diagram: fractionDiagram(question),
-    frame: tenFrame(question),
-    strip: twentyStrip(question),
+    frame: anim ? null : tenFrame(question),
+    strip: anim ? null : twentyStrip(question),
     vertical: verticalSum(question),
-    line: numberLine(question),
+    line: anim ? null : numberLine(question),
     geometry: geometryShape(question),
     pythagoras: pythagorasTriangle(question),
     percent: percentStrip(question),
@@ -66,7 +73,8 @@ export function buildExplanation(question: Question): ExplanationBundle {
     linear: linearGraph(question),
     angle: angleShape(question),
     clock: clockFace(question),
-    balls: ballDiagram(question),
+    balls: anim ? null : ballDiagram(question),
+    anim,
   };
 }
 

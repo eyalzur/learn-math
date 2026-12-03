@@ -7,10 +7,10 @@
 - [x] Product spec — product-manager — 2026-12-04
 - [x] Design — designer — 2026-12-04
 - [x] Architecture — tech-lead — 2026-12-04
-- [ ] Implementation
+- [x] Implementation — developer — 2026-12-04 (src/data/explainAnimation.ts, src/data/cubes.ts, src/components/explain-anim/; wired in questionExplanation.ts + QuestionExplanation.tsx; preview now imports src; build clean, lint warnings only; 1.70.1 → 1.71.0)
 - [ ] Tests
 
-**Current phase:** developer
+**Current phase:** qa
 **Branch:** `feature/grade1-explain-animations`
 **PR:** —
 

@@ -1,4 +1,4 @@
-import { layoutCubes, type CubeRowSpec, type CubeLook } from "./cubes";
+import { layoutCubes, type CubeRowSpec, type CubeLook } from "../../data/cubes";
 import type { Scale } from "./geometry";
 
 export type Tone = "pink" | "purple";

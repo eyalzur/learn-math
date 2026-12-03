@@ -4,6 +4,7 @@ import { NumberAxis } from "./NumberAxis";
 import { CubeRow } from "./CubeRow";
 import { Ball, ballOnHop, Hop, Flag, Ring, chainState, HopChain, type HopSpec } from "./marks";
 import { Brace, NumberCard } from "./PlaceMarks";
+import type { ExplainAnimation } from "../../data/explainAnimation";
 
 /**
  * A scene is an explanation animation as data: a number of beats, one caption per beat,
@@ -315,4 +316,18 @@ export function digitGapScene(n: number): Scene {
     `משווים את שתי השורות.`,
     thenMath(`לשורה של ${u} יש עוד ${u - t}.`, `${u} − ${t} = ${u - t}`),
   ]);
+}
+
+/** The scene for an animation spec (src/data/explainAnimation.ts). */
+export function sceneFor(a: ExplainAnimation): Scene {
+  switch (a.kind) {
+    case "step": return stepScene(a.start, a.dir);
+    case "compare": return compareScene(a.a, a.b, a.want);
+    case "between": return betweenScene(a.lo, a.hi);
+    case "add": return addScene(a.a, a.b);
+    case "sub": return subScene(a.a, a.b);
+    case "place": return placeScene(a.n, a.focus);
+    case "digitGap": return digitGapScene(a.n);
+    case "toTarget": return toTargetScene(a.start, a.target);
+  }
 }

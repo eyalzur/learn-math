@@ -1,7 +1,7 @@
-// Run: node previews/numbers-anim/explain/cubes.test.ts
+// Run: npm run test:unit
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { layoutCubes } from "./cubes.ts";
+import { layoutCubes } from "../../src/data/cubes.ts";
 
 const count = (l: ReturnType<typeof layoutCubes>, look: string) => l.cubes.filter((c) => c.look === look).length;
 

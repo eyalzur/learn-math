@@ -4,15 +4,16 @@ import "../../src/index.css";
 import "./style.css";
 import { grade1Topics } from "../../src/data/grade1";
 import type { Question } from "../../src/data/curriculum";
-import {
-  stepScene, compareScene, betweenScene, addScene, subScene, toTargetScene, placeScene, digitGapScene, type Scene,
-} from "./explain/scenes";
-import { useScenePlayer, SceneSvg } from "./explain/ExplainPlayer";
+import { explainAnimation } from "../../src/data/explainAnimation";
+import { sceneFor as sceneForAnim } from "../../src/components/explain-anim/scenes";
+import { useScenePlayer, SceneSvg } from "../../src/components/explain-anim/ExplainPlayer";
+import type { Scene } from "../../src/components/explain-anim/scenes";
+import "../../src/components/explain-anim/explainAnim.css";
 
 /**
- * Mock-first preview: explanation animations for every grade-1 topic.
- * Questions, steps and levels are the app's real grade-1 data; the animated scenes are a
- * prototype that lives only here until the user approves a direction.
+ * Preview of the explanation animations for every grade-1 topic: the app's real questions,
+ * drawn by the app's real components (src/components/explain-anim). The app shows them in
+ * the "איך פותרים?" panel; this page lays all of them out side by side for review.
  *
  * One idea runs through every scene: a number line (left to right, ascending, as on the
  * classroom board) with a row of cubes under it that ends exactly on the number. A full
@@ -64,24 +65,11 @@ const TOPICS: { id: string; styles: { id: string; title: string; idea: string }[
 
 const isBareMath = (s: string) => /^[\d\s+−-]+$/.test(s);
 
-/** Question → scene. The only place that reads a prompt; every scene takes plain numbers. */
+/** Question → scene: the app's own choice (src/data/explainAnimation.ts), so the preview shows exactly what the app shows. */
 function sceneFor(q: Q): Scene {
-  const n = (q.prompt.match(/\d+/g) ?? []).map(Number);
-  switch (q.style) {
-    case "after": return stepScene(n[0], 1);
-    case "before": return stepScene(n[0], -1);
-    case "bigger": return compareScene(n[0], n[1], "bigger");
-    case "smaller": return compareScene(n[0], n[1], "smaller");
-    case "between": return betweenScene(n[0], n[1]);
-    case "add10": case "add20": return addScene(n[0], n[1]);
-    case "sub10": case "sub20": return subScene(n[0], n[1]);
-    case "tens": return placeScene(n[0], "tens");
-    case "units": return placeScene(n[0], "units");
-    case "tenPlusUnits": case "tenPlus": return placeScene(Number(q.answer), "build");
-    case "digitGap": return digitGapScene(n[0]);
-    case "toTwenty": return toTargetScene(n[0], n[1]);
-    default: throw new Error(`no scene for style ${q.style}`);
-  }
+  const anim = explainAnimation(q);
+  if (!anim) throw new Error(`no animation for ${q.id}`);
+  return sceneForAnim(anim);
 }
 
 function Card({ item }: { item: Item }) {
