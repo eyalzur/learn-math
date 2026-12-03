@@ -6,6 +6,7 @@ architecture, implementation notes, and tests.
 
 | Feature | Status | Details |
 |---|---|---|
+| אנימציות הסבר לכיתה א׳ | 🟡 architecture | [status](./grade1-explain-animations/status.md) |
 | עולם בתי ספר — מסך הבית של אפליקציית הילדים | 🟢 done — מוזג ל-main (Revision 2: #144) | [status](./school-world/status.md) |
 | רמות, ציונים ובחירת כיתה — באפליקציות החדשות | 🟢 done — מוזג ל-main | [status](./cloud-levels-and-grades/status.md) |
 | שיפור UI לשתי האפליקציות החדשות — משוב, ניגודיות, נגישות | 🟢 done — מוזג ל-main (2026-11-28); בדיקה במכשיר פתוחה | [status](./ui-polish-two-apps/status.md) |
