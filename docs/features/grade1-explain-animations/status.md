@@ -6,11 +6,11 @@
 ## Progress
 - [x] Product spec — product-manager — 2026-12-04
 - [x] Design — designer — 2026-12-04
-- [ ] Architecture
+- [x] Architecture — tech-lead — 2026-12-04
 - [ ] Implementation
 - [ ] Tests
 
-**Current phase:** tech-lead
+**Current phase:** developer
 **Branch:** `feature/grade1-explain-animations`
 **PR:** —
 
