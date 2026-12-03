@@ -1,0 +1,73 @@
+/* VOICE: warm classroom, one child at a time.
+   IDEA: the board's number line with a row of cubes under it.
+   PICTURE: each card's animated scene.
+   COLOUR/TYPE: the app's own tokens (candy pink), Rubik + Varela Round.
+   LAYOUT: one column of cards per question type, sticky type chips. */
+#root { width: 760px; text-align: start; }
+.na-page { direction: rtl; padding: 20px 16px 48px; color: var(--text); font-family: var(--sans); }
+.na-page h1 { font-size: clamp(26px, 5vw, 36px); line-height: 1.1; color: var(--text-h); margin: 8px 0 10px; text-wrap: balance; }
+.na-intro { font-size: 16px; line-height: 1.6; margin: 0 0 16px; }
+.na-nav { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 8px; padding: 10px 0; background: var(--bg); }
+.na-nav a { flex: none; padding: 8px 14px; border-radius: 999px; background: #fff; border: 1.5px solid var(--border); color: var(--text-h); text-decoration: none; font-weight: 600; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; }
+.na-section { padding-top: 18px; scroll-margin-top: 70px; }
+.na-section h2 { font-size: 26px; color: var(--text-h); margin: 10px 0 4px; }
+.na-section h2 small { font-size: 15px; font-weight: 400; color: var(--text); }
+.na-idea { margin: 0 0 14px; font-size: 16px; }
+.na-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px; }
+.na-card { background: #fff; border: 1.5px solid var(--border); border-radius: 20px; padding: 14px 14px 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 6px 18px rgba(255, 111, 174, 0.12); }
+.na-card-head { display: flex; align-items: center; gap: 10px; }
+.na-prompt { font-family: var(--heading); font-size: 22px; color: var(--text-h); margin: 0; }
+.na-level { font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: #e8f7ef; color: #23704a; flex: none; }
+.na-level[data-l="בינוני"] { background: #fff4dc; color: #8a5a00; }
+.na-level[data-l="מתקדם"] { background: #f1e6ff; color: #6a3aa8; }
+.na-svg { width: 100%; height: auto; direction: ltr; background: var(--bg); border-radius: 14px; }
+.na-caption { white-space: pre-line; min-height: 3em; margin: 0; font-size: 17px; line-height: 1.45; color: var(--text-h); }
+.na-answer { display: flex; align-items: center; gap: 12px; opacity: 0; transform: translateY(6px); transition: opacity .35s, transform .35s; }
+.na-answer.on { opacity: 1; transform: none; }
+.na-answer-num { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #fff; font: 700 26px/52px var(--heading); text-align: center; }
+.na-steps { display: flex; flex-direction: column; font-size: 15px; line-height: 1.45; }
+.na-math { font-weight: 700; direction: ltr; unicode-bidi: isolate; }
+.na-play { align-self: flex-start; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 0; background: var(--accent); color: #fff; font: 600 17px var(--sans); cursor: pointer; }
+.na-play:focus-visible { outline: 3px solid var(--text-h); outline-offset: 2px; }
+.na-foot { margin-top: 32px; font-size: 13px; }
+
+/* SVG */
+.na-axis { stroke: var(--text-h); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+.na-arrow { fill: var(--text-h); }
+.na-tick { stroke: var(--text-h); stroke-width: 1.6; }
+.na-tick.ten { stroke-width: 3; }
+.na-num { font: 600 10px var(--sans); fill: var(--text); text-anchor: middle; }
+.na-num.big { font-size: 15px; font-weight: 700; fill: var(--text-h); }
+.na-cube { transition: fill .4s; stroke: rgba(0,0,0,.08); }
+.na-cube.hl { stroke: #e0a000; stroke-width: 1.2; }
+.na-tenlabel { font: 700 10px var(--sans); fill: #fff; text-anchor: middle; pointer-events: none; }
+.na-ball { fill: var(--accent); stroke: #fff; stroke-width: 2; }
+.na-eye { fill: #fff; }
+.na-smile { stroke: #fff; stroke-width: 1.4; fill: none; stroke-linecap: round; }
+.na-shadow { fill: rgba(92, 42, 82, .18); }
+.na-hop { stroke: var(--accent); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+.na-hop.dashed { stroke-dasharray: 4 4; stroke: #8b6fe8; }
+.na-hoplabel { font: 700 13px var(--sans); fill: var(--text-h); text-anchor: middle; }
+.na-land { fill: none; stroke: #ffc93c; stroke-width: 3; }
+.na-pin { stroke-width: 2; }
+.na-pin.pink { stroke: #ff6fae; } .na-pin.purple { stroke: #8b6fe8; }
+.na-flag.pink { fill: #ff6fae; } .na-flag.purple { fill: #8b6fe8; }
+.na-flagtext { font: 700 13px var(--sans); fill: #fff; text-anchor: middle; }
+.na-guide { stroke: var(--text-h); stroke-width: 1.2; stroke-dasharray: 3 3; opacity: .6; }
+.na-q { font: 700 22px var(--heading); fill: #8b6fe8; text-anchor: middle; }
+@media (prefers-reduced-motion: reduce) { .na-answer, .na-cube { transition: none; } }
+.na-break { stroke: var(--text-h); stroke-width: 2; }
+.na-cube.gone { stroke: #c9a7bb; stroke-dasharray: 3 2; stroke-width: 1.2; }
+.na-brace { fill: none; stroke: var(--text-h); stroke-width: 1.6; stroke-linecap: round; }
+.na-bracelabel { font: 700 13px var(--sans); fill: var(--text-h); text-anchor: middle; direction: rtl; }
+.na-card-digit { font: 700 32px var(--heading); text-anchor: middle; }
+.na-card-digit.tens { fill: #ff6fae; }
+.na-card-digit.units { fill: #8b6fe8; }
+.na-digit-ring { fill: none; stroke: #ffc93c; stroke-width: 3; }
+.na-card-tag { font: 600 10px var(--sans); fill: var(--text); text-anchor: middle; direction: rtl; }
+.na-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 6px; }
+.na-tabs a { min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 14px; background: #fff; border: 1.5px solid var(--border); color: var(--text-h); font-weight: 700; text-decoration: none; }
+.na-tabs a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* WebKit (Safari, every iPhone browser) lays Hebrew in SVG <text> out backwards when
+   letter-spacing is not 0 — and :root sets 0.18px. Reset it for every drawing. */
+.na-svg text { letter-spacing: 0; }
