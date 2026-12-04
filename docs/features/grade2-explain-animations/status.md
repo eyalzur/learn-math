@@ -5,12 +5,12 @@
 
 ## Progress
 - [x] Product spec — product-manager — 2026-12-04
-- [ ] Design
+- [x] Design — designer — 2026-12-04
 - [ ] Architecture
 - [ ] Implementation
 - [ ] Tests
 
-**Current phase:** design
+**Current phase:** architecture
 **Branch:** `feature/grade2-explain-animations`
 **PR:** —
 
@@ -19,3 +19,4 @@ None.
 
 ## Docs
 - [Product spec](./product-spec.md)
+- [Design](./design.md)
