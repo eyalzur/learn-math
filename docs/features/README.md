@@ -7,6 +7,7 @@ architecture, implementation notes, and tests.
 | Feature | Status | Details |
 |---|---|---|
 | אנימציות הסבר לכיתה א׳ | 🟢 done — מוזג ל-main (#145) | [status](./grade1-explain-animations/status.md) |
+| ניקוד לטקסט הלימוד | 🟡 implementation | [status](./nikud/status.md) |
 | ארבעה נושאים חדשים לכיתה ב׳ | 🟢 done — מוזג ל-main (#147) | [status](./grade2-new-topics/status.md) |
 | אנימציות הסבר לכיתה ב׳ | 🟢 done — מוזג ל-main (#146) | [status](./grade2-explain-animations/status.md) |
 | עולם בתי ספר — מסך הבית של אפליקציית הילדים | 🟢 done — מוזג ל-main (Revision 2: #144) | [status](./school-world/status.md) |
