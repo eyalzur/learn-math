@@ -55,3 +55,15 @@
 
 ## Open Questions
 None.
+
+## Implementation Notes
+- `grade2.ts`: four new topics (`measure`, `halves`, `word100`, `parity`), each with the
+  generator's `adaptive` config and 30 written questions (`g2-<id>-e1..h10`). The written
+  questions were frozen by a one-off seeded script that ran each generator 400 times per
+  tier and picked 10 round-robin across animation kinds (no repeated prompt, an answer at
+  most twice), so each level mixes question types. Every frozen question was checked to
+  get a valid animation from `explainAnimation()`.
+- `GRADE_2_TOPICS` lists the four names after the existing five; `style.ts` registers the
+  four styles. No topic name collides with another grade.
+- Version 1.72.0 → 1.73.0, changelog entry "🪙".
+- No deviation from the plan.

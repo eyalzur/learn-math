@@ -66,6 +66,12 @@ export const STYLE_META: Record<string, { title: string }> = {
   muldiv: { title: "כפל וחילוק" },
   shapes: { title: "צורות וגופים" },
   clock: { title: "שעון וזמן" },
+
+  // מדידות וכסף · חצי ורבע · בעיות מילוליות עד 100 · זוגי, אי-זוגי וסדרות — one style each
+  measure: { title: "מדידות וכסף" },
+  halves: { title: "חצי ורבע" },
+  word100: { title: "בעיות מילוליות עד 100" },
+  parity: { title: "זוגי, אי-זוגי וסדרות" },
 };
 
 /**

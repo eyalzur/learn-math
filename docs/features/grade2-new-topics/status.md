@@ -7,10 +7,10 @@
 - [x] Product spec — product-manager — 2026-12-04
 - [x] Design — designer — 2026-12-04
 - [x] Architecture — tech-lead — 2026-12-04
-- [ ] Implementation — developer
+- [x] Implementation — developer — 2026-12-04 (4 topics + 120 written questions in grade2.ts; 1.72.0 → 1.73.0; build/lint clean)
 - [ ] Tests — qa
 
-**Current phase:** implementation
+**Current phase:** qa
 **Branch:** `feature/grade2-new-topics`
 **PR:** not opened yet
 
