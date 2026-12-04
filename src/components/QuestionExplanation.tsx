@@ -10,6 +10,7 @@ import { PercentStrip } from "./PercentStrip";
 import { RatioStrips } from "./RatioStrips";
 import { LinearGraph } from "./LinearGraph";
 import { BallDiagram } from "./BallDiagram";
+import { ExplainAnimation } from "./explain-anim/ExplainAnimation";
 
 interface QuestionExplanationProps {
   bundle: ExplanationBundle;
@@ -40,6 +41,7 @@ export function QuestionExplanation({ bundle, speak }: QuestionExplanationProps)
     linear,
     angle,
     balls,
+    anim,
   } = bundle;
   if (explanation === null) return null;
 
@@ -59,6 +61,10 @@ export function QuestionExplanation({ bundle, speak }: QuestionExplanationProps)
         )}
       </div>
       {method && <p className="explanation-method">{segmented(method)}</p>}
+      {/* Grade-1 questions: the animation stands in for the static pictures below, which
+          buildExplanation already left out for them. Keyed by the question so a new
+          question starts from the first frame. */}
+      {anim && <ExplainAnimation key={JSON.stringify(anim)} anim={anim} />}
       {diagram && (
         <figure className="fraction-figure">
           <FractionCircle diagram={diagram} label={diagram.caption.replace(/`/g, "")} />

@@ -1,0 +1,46 @@
+/* Explanation animations (docs/features/grade1-explain-animations). Drawing styles first,
+   then the block that holds a drawing inside the "איך פותרים?" panel. */
+.na-svg { width: 100%; height: auto; direction: ltr; background: var(--bg); border-radius: 14px; }
+.na-caption { white-space: pre-line; min-height: 3em; margin: 0; font-size: 17px; line-height: 1.45; color: var(--text-h); }
+.na-play { align-self: flex-start; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 0; background: var(--accent); color: #fff; font: 600 17px var(--sans); cursor: pointer; }
+.na-play:focus-visible { outline: 3px solid var(--text-h); outline-offset: 2px; }
+
+/* SVG */
+.na-axis { stroke: var(--text-h); stroke-width: 2.5; stroke-linecap: round; fill: none; }
+.na-arrow { fill: var(--text-h); }
+.na-tick { stroke: var(--text-h); stroke-width: 1.6; }
+.na-tick.ten { stroke-width: 3; }
+.na-num { font: 600 10px var(--sans); fill: var(--text); text-anchor: middle; }
+.na-num.big { font-size: 15px; font-weight: 700; fill: var(--text-h); }
+.na-cube { transition: fill .4s; stroke: rgba(0,0,0,.08); }
+.na-cube.hl { stroke: #e0a000; stroke-width: 1.2; }
+.na-tenlabel { font: 700 10px var(--sans); fill: #fff; text-anchor: middle; pointer-events: none; }
+.na-ball { fill: var(--accent); stroke: #fff; stroke-width: 2; }
+.na-eye { fill: #fff; }
+.na-smile { stroke: #fff; stroke-width: 1.4; fill: none; stroke-linecap: round; }
+.na-shadow { fill: rgba(92, 42, 82, .18); }
+.na-hop { stroke: var(--accent); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+.na-hop.dashed { stroke-dasharray: 4 4; stroke: #8b6fe8; }
+.na-hoplabel { font: 700 13px var(--sans); fill: var(--text-h); text-anchor: middle; }
+.na-land { fill: none; stroke: #ffc93c; stroke-width: 3; }
+.na-pin { stroke-width: 2; }
+.na-pin.pink { stroke: #ff6fae; } .na-pin.purple { stroke: #8b6fe8; }
+.na-flag.pink { fill: #ff6fae; } .na-flag.purple { fill: #8b6fe8; }
+.na-flagtext { font: 700 13px var(--sans); fill: #fff; text-anchor: middle; }
+.na-guide { stroke: var(--text-h); stroke-width: 1.2; stroke-dasharray: 3 3; opacity: .6; }
+.na-q { font: 700 22px var(--heading); fill: #8b6fe8; text-anchor: middle; }
+@media (prefers-reduced-motion: reduce) { .na-cube { transition: none; } }
+.na-break { stroke: var(--text-h); stroke-width: 2; }
+.na-cube.gone { stroke: #c9a7bb; stroke-dasharray: 3 2; stroke-width: 1.2; }
+.na-brace { fill: none; stroke: var(--text-h); stroke-width: 1.6; stroke-linecap: round; }
+.na-bracelabel { font: 700 13px var(--sans); fill: var(--text-h); text-anchor: middle; direction: rtl; }
+.na-card-digit { font: 700 32px var(--heading); text-anchor: middle; }
+.na-card-digit.tens { fill: #ff6fae; }
+.na-card-digit.units { fill: #8b6fe8; }
+.na-digit-ring { fill: none; stroke: #ffc93c; stroke-width: 3; }
+.na-card-tag { font: 600 10px var(--sans); fill: var(--text); text-anchor: middle; direction: rtl; }
+/* WebKit (Safari, every iPhone browser) lays Hebrew in SVG <text> out backwards when
+   letter-spacing is not 0 — and :root sets 0.18px. Reset it for every drawing. */
+.na-svg text { letter-spacing: 0; }
+.na-block { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; text-align: start; }
+.na-block .na-caption { min-height: 2.9em; }
