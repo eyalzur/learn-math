@@ -7,10 +7,10 @@
 - [x] Product spec — product-manager — 2026-12-05
 - [x] Design — designer — 2026-12-05
 - [x] Architecture — tech-lead — 2026-12-05
-- [ ] Implementation — developer
-- [ ] Tests — qa
+- [x] Implementation — developer — 2026-12-05 (withNikud + context + setting; 1.73.0 → 1.74.0; build/lint clean)
+- [x] Tests — qa — 2026-12-05 (nikud.spec 7/7; full suite green)
 
-**Current phase:** implementation
+**Current phase:** done — PR open
 **Branch:** `feature/nikud`
 **PR:** not opened yet
 
@@ -21,3 +21,4 @@ None.
 - [Product spec](./product-spec.md)
 - [Design](./design.md)
 - [Architecture](./architecture.md)
+- [Tests](./tests.md)

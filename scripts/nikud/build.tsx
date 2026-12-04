@@ -62,6 +62,8 @@ export function learningTexts(): Set<string> {
       }
     }
   }
+  // Text the animation block shows before it is played.
+  add("לחצו על ״הראו לי״ ונראה איך פותרים.");
   return texts;
 }
 

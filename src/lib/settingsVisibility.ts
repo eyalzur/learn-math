@@ -12,6 +12,8 @@ export interface SettingsValues {
   onReadAloudChange?: (value: boolean) => void;
   paceLevel?: string;
   onPaceLevelChange?: (levelId: string) => void;
+  nikudMode?: string;
+  onNikudModeChange?: (mode: string) => void;
 }
 
 /**
@@ -23,5 +25,6 @@ export interface SettingsValues {
 export function hasAnySettings(props: SettingsValues): boolean {
   const showReadAloud = props.readAloud !== undefined && props.onReadAloudChange !== undefined && speechSupported();
   const showPaceLevel = props.paceLevel !== undefined && props.onPaceLevelChange !== undefined;
-  return showReadAloud || showPaceLevel;
+  const showNikud = props.nikudMode !== undefined && props.onNikudModeChange !== undefined;
+  return showReadAloud || showPaceLevel || showNikud;
 }

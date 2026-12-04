@@ -2037,7 +2037,10 @@ body:has(
   gap: 6px;
 }
 
-.pace-option {
+/* The nikud choice (docs/features/nikud) looks exactly like the pace choice, but has its
+   own class so each setting's buttons can be told apart. */
+.pace-option,
+.nikud-option {
   padding: 6px 12px;
   font-size: 14px;
   color: var(--text);
@@ -2046,7 +2049,8 @@ body:has(
   border-radius: 999px;
 }
 
-.pace-option[aria-pressed="true"] {
+.pace-option[aria-pressed="true"],
+.nikud-option[aria-pressed="true"] {
   background: var(--accent-bg);
   border-color: var(--accent-border);
   color: var(--text-h);

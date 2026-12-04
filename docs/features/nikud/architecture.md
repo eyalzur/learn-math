@@ -47,3 +47,14 @@
 
 ## Open Questions
 None.
+
+## Implementation Notes
+- Built as planned. `segmented()` now returns `<SegmentedText>` (its own file, for fast refresh),
+  which reads `NikudContext`; "כמו ב…" and the animation caption (line by line) go through it too.
+- The nikud choice reuses the pace choice's look but has its own class (`nikud-option`) — the pace
+  tests select `.pace-option[aria-pressed]` and must not see two.
+- **Test default:** the Playwright dev server sets `VITE_NIKUD_DEFAULT=never`, so the ~40 existing
+  specs that look for Hebrew words on screen ("בא אחרי 12") keep testing what they test.
+  `nikud.spec.ts` seeds the real default ("auto") through `learn-math:nikud-default-override` —
+  the same pattern as the weekly lesson cap. Production has neither, so the default is "auto".
+- Version 1.73.0 → 1.74.0, changelog "✏️".

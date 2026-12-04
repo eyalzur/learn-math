@@ -1,5 +1,6 @@
 import { PACE_LEVELS } from "../data/adaptivePace";
 import { speechSupported } from "../data/speech";
+import { NIKUD_MODES } from "../data/preferences";
 import type { SettingsValues } from "../lib/settingsVisibility";
 
 /**
@@ -20,14 +21,17 @@ export function SettingsDialog({
   onReadAloudChange,
   paceLevel,
   onPaceLevelChange,
+  nikudMode,
+  onNikudModeChange,
   open,
   onClose,
 }: SettingsDialogProps) {
   const showReadAloud = readAloud !== undefined && onReadAloudChange !== undefined && speechSupported();
   const showPaceLevel = paceLevel !== undefined && onPaceLevelChange !== undefined;
+  const showNikud = nikudMode !== undefined && onNikudModeChange !== undefined;
 
   if (!open) return null;
-  if (!showReadAloud && !showPaceLevel) return null;
+  if (!showReadAloud && !showPaceLevel && !showNikud) return null;
 
   return (
     /* Same anatomy as the notebook's confirm dialog, but `dialog` rather than `alertdialog`
@@ -90,6 +94,35 @@ export function SettingsDialog({
                     onClick={() => onPaceLevelChange!(level.id)}
                   >
                     {level.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {showNikud && (
+            <div className="pace-setting nikud-setting">
+              <div className="pace-header">
+                <span className="pace-icon" aria-hidden="true">
+                  ✏️
+                </span>
+                <span className="read-aloud-text">
+                  <span className="read-aloud-title">ניקוד</span>
+                  <span className="read-aloud-note">
+                    ניקוד לשאלות, לרמזים ולהסברים{nikudMode === "auto" ? " · עם ניקוד בכיתות א׳ ו-ב׳" : ""}
+                  </span>
+                </span>
+              </div>
+              <div className="pace-options" role="group" aria-label="ניקוד">
+                {NIKUD_MODES.map((mode) => (
+                  <button
+                    key={mode.id}
+                    type="button"
+                    className="nikud-option"
+                    aria-pressed={mode.id === nikudMode}
+                    onClick={() => onNikudModeChange!(mode.id)}
+                  >
+                    {mode.label}
                   </button>
                 ))}
               </div>
