@@ -1,0 +1,11 @@
+.nk { max-width: 720px; margin: 0 auto; padding: 16px 14px 60px; }
+.nk h1 { font-size: 1.5rem; margin: 0 0 6px; }
+.nk h2 { margin: 28px 0 10px; font-size: 1.2rem; }
+.nk-bar { display: flex; gap: 8px; flex-wrap: wrap; position: sticky; top: 0; background: var(--bg, #fff); padding: 8px 0; z-index: 2; }
+.nk-bar button { font: inherit; padding: 8px 14px; border-radius: 999px; border: 1px solid #c9c2ef; background: #fff; cursor: pointer; }
+.nk-bar button.on, .nk-toggle { background: #6b4fd8 !important; color: #fff; border-color: #6b4fd8 !important; }
+.nk-card { background: #fff; border: 1px solid #e6e2f7; border-radius: 14px; padding: 12px 14px; margin: 10px 0; }
+.nk-card h4 { margin: 8px 0 2px; font-size: .8rem; color: #6b6f80; font-weight: 600; }
+.nk-card p { margin: 2px 0; font-size: 1.15rem; line-height: 1.9; }
+.nk-card .nk-prompt { font-size: 1.35rem; font-weight: 600; }
+.nk-fixes { font-size: 1.2rem; line-height: 2; }

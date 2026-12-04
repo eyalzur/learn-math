@@ -37,6 +37,9 @@ export default defineConfig({
       // run many practices in a row. Raised here only; weekly-lesson-cap.spec.ts seeds the
       // real default back through the localStorage override key.
       VITE_FREE_LESSONS_PER_WEEK: '9999',
+      // Nikud (docs/features/nikud/) is on by default in grades א׳–ב׳; specs that look for
+      // Hebrew words on screen are not about it. nikud.spec.ts seeds the real default back.
+      VITE_NIKUD_DEFAULT: 'never',
     },
   },
   projects: [

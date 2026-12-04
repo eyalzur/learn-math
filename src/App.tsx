@@ -38,7 +38,12 @@ import {
   setReadAloud,
   paceLevel as paceLevelFor,
   setPaceLevel,
+  nikudMode as nikudModeFor,
+  setNikudMode,
+  nikudOn,
+  type NikudMode,
 } from "./data/preferences";
+import { NikudContext } from "./components/nikudContext";
 import type { PaceLevel } from "./data/adaptivePace";
 import "./App.css";
 
@@ -617,7 +622,14 @@ function App() {
       setPaceLevel(student.id, levelId as PaceLevel);
       setPreferencesTick((n) => n + 1);
     },
+    nikudMode: nikudModeFor(student.id),
+    onNikudModeChange: (mode: string) => {
+      setNikudMode(student.id, mode as NikudMode);
+      setPreferencesTick((n) => n + 1);
+    },
   };
+  // Learning text is vowelled on the lesson and practice screens only (docs/features/nikud).
+  const nikud = nikudOn(nikudModeFor(student.id), gradeId);
 
   if (screen.name === "home") {
     return (
@@ -652,13 +664,15 @@ function App() {
     // data changing under an already-open tab, not something a real session hits.
     if (questions.length === 0) return null;
     return (
-      <TopicLesson
-        topicTitle={topic.title}
-        gradeLabel={grade.label}
-        questions={questions}
-        onBack={() => setScreen({ name: "home" })}
-        onPractice={() => enterTopic(topic)}
-      />
+      <NikudContext.Provider value={nikud}>
+        <TopicLesson
+          topicTitle={topic.title}
+          gradeLabel={grade.label}
+          questions={questions}
+          onBack={() => setScreen({ name: "home" })}
+          onPractice={() => enterTopic(topic)}
+        />
+      </NikudContext.Provider>
     );
   }
 
@@ -729,7 +743,7 @@ function App() {
         ? { title: topic.title, questions: adaptiveSession.questions }
         : screen.lesson;
     return (
-      <>
+      <NikudContext.Provider value={nikud}>
         <Practice
           lesson={lesson}
           onFinish={(correctCount) => finish(topic, lesson, correctCount, screen.lessonKey)}
@@ -745,7 +759,7 @@ function App() {
           initialCorrectCount={screen.resume?.correctCount}
         />
         {settingsOpen && <SettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} {...settingsProps} />}
-      </>
+      </NikudContext.Provider>
     );
   }
 

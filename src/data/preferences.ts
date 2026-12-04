@@ -23,6 +23,9 @@ interface Preferences {
    *  ask-before-disabling-autoread/. Not a plain boolean "don't ask again": the whole
    *  point is that it expires, so the student is asked again if their situation changes. */
   autoReadPromptUntil?: Record<string, number>;
+  /** Student id → nikud on learning text (docs/features/nikud): "auto" (grades א׳–ב׳),
+   *  "always" or "never". Missing or unknown = "auto". */
+  nikudMode?: Record<string, string>;
 }
 
 /** How long a "stop auto-read-aloud?" answer (yes or no, with or without the "don't ask
@@ -104,4 +107,54 @@ export function suppressAutoReadPrompt(studentId: string): void {
   } catch {
     // ignore
   }
+}
+
+export const NIKUD_MODES = [
+  { id: "auto", label: "אוטומטי" },
+  { id: "always", label: "תמיד" },
+  { id: "never", label: "אף פעם" },
+] as const;
+export type NikudMode = (typeof NIKUD_MODES)[number]["id"];
+
+const isNikudMode = (v: unknown): v is NikudMode => NIKUD_MODES.some((m) => m.id === v);
+
+/** Test hook: a localStorage value here replaces the default for students who never chose
+ *  (nikud.spec.ts seeds the real default, "auto"). `VITE_NIKUD_DEFAULT` does the same at
+ *  dev-server level: the Playwright server sets "never" so specs that read Hebrew text on
+ *  screen are not about nikud. Unset in production, where the default is "auto". Same
+ *  pattern as FREE_LESSONS_OVERRIDE_KEY in lessonAllowance.ts. */
+export const NIKUD_DEFAULT_OVERRIDE_KEY = "learn-math:nikud-default-override";
+
+function defaultNikudMode(): NikudMode {
+  try {
+    const stored = localStorage.getItem(NIKUD_DEFAULT_OVERRIDE_KEY);
+    if (isNikudMode(stored)) return stored;
+  } catch {
+    // ignore
+  }
+  const fromEnv = import.meta.env.VITE_NIKUD_DEFAULT;
+  return isNikudMode(fromEnv) ? fromEnv : "auto";
+}
+
+/** This student's nikud setting; the default ("auto") unless they chose otherwise. */
+export function nikudMode(studentId: string): NikudMode {
+  const stored = readAll().nikudMode?.[studentId];
+  return isNikudMode(stored) ? stored : defaultNikudMode();
+}
+
+export function setNikudMode(studentId: string, mode: NikudMode): void {
+  try {
+    const all = readAll();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...all, nikudMode: { ...all.nikudMode, [studentId]: mode } }));
+  } catch {
+    // ignore
+  }
+}
+
+/** Grades whose learning text is vowelled when the setting is "auto" (user decision,
+ *  2026-12-04: "כיתה א' וב' תהיה בדיפולט עם ניקוד"). */
+const NIKUD_GRADES = ["1", "2"];
+
+export function nikudOn(mode: NikudMode, gradeId: string | null): boolean {
+  return mode === "always" || (mode === "auto" && gradeId !== null && NIKUD_GRADES.includes(gradeId));
 }

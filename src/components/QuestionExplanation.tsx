@@ -180,7 +180,7 @@ export function QuestionExplanation({ bundle, speak }: QuestionExplanationProps)
           {step.math && <span className="explanation-math">{step.math}</span>}
         </p>
       ))}
-      <p className="explanation-analogy">💡 {explanation.analogy}</p>
+      <p className="explanation-analogy">💡 {segmented(explanation.analogy)}</p>
     </div>
   );
 }
