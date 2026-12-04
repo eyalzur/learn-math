@@ -1,4 +1,5 @@
 import type { PaceLevel } from "./adaptivePace";
+import type { ExplainAnimation } from "./explainAnimation";
 import { grade1Topics } from "./grade1";
 import { grade2Topics } from "./grade2";
 import { grade6Topics } from "./grade6";
@@ -54,6 +55,13 @@ export interface Question {
    * and 8 are classified this moves onto `Question` and `StyledQuestion` goes away.
    */
   style?: string;
+  /**
+   * The explanation animation this question gets, set by the generator that wrote it — for
+   * word problems and other prompts whose numbers can't be read back reliably. Absent means
+   * explainAnimation.ts works it out from `style` and the prompt, as before. Still checked
+   * against `answer` there: a wrong picture is dropped, never shown.
+   */
+  anim?: ExplainAnimation;
   /**
    * Marks a two-answer question ("מה גדול יותר, 6 או 2?"): the two numbers offered, in the
    * order the prompt names them. Present means the practice screen shows two buttons instead
