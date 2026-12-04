@@ -87,7 +87,7 @@ const BOXES: [string, string, string][] = [
 ];
 
 function groupsStory(rng: Rng): Question {
-  const a = randInt(2, 6, rng), b = randInt(2, 9, rng);
+  const a = randInt(2, 9, rng), b = randInt(2, 9, rng);
   const [one, many, what] = pick(BOXES, rng);
   return makeQuestion(
     `יש ${a} ${many}, ובכל ${one} יש ${b} ${what}. כמה ${what} יש בסך הכל?`,

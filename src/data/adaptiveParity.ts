@@ -5,7 +5,7 @@ import { nextAdaptiveDifficulty, type PaceLevel } from "./adaptivePace";
 /**
  * "זוגי, אי-זוגי וסדרות" (כיתה ב׳), built at runtime, every number at 100 or below.
  *
- * Tier 1: the next even or odd number after a number up to 29 — cubes put in pairs.
+ * Tier 1: the next even or odd number after a number up to 18 (answers up to 20) — cubes put in pairs.
  * Tier 2: the next number of a sequence going up in jumps of 2, 5 or 10.
  * Tier 3: a missing number inside a sequence, or a sequence going down.
  *
@@ -26,7 +26,7 @@ function makeQuestion(prompt: string, answer: number, hints: [string, string], s
 const parityWord = (n: number) => (n % 2 === 0 ? "זוגי" : "אי-זוגי");
 
 function nextOfParity(rng: Rng): Question {
-  const n = randInt(3, 29, rng);
+  const n = randInt(3, 18, rng);
   const want: "even" | "odd" = rng() < 0.5 ? "even" : "odd";
   const answer = (n + 1) % 2 === (want === "even" ? 0 : 1) ? n + 1 : n + 2;
   const word = want === "even" ? "הזוגי" : "האי-זוגי";
@@ -46,7 +46,7 @@ function nextOfParity(rng: Rng): Question {
 
 function sequence(rng: Rng, down: boolean, gapAt: number): Question {
   const step = pick([2, 5, 10], rng);
-  const start = step === 5 ? 5 * randInt(1, 8, rng) : randInt(1, step === 2 ? 40 : 39, rng);
+  const start = step === 5 ? 5 * randInt(1, 16, rng) : randInt(1, step === 2 ? 80 : 60, rng);
   let terms = Array.from({ length: 5 }, (_, i) => start + i * step);
   if (terms[4] > 100) terms = terms.map((t) => t - (terms[4] - 100 + step * randInt(0, 2, rng)));
   if (terms[0] < 1) return sequence(rng, down, gapAt);

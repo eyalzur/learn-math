@@ -11,7 +11,7 @@ import { groupsScene, shareScene } from "./groupScenes";
 import { shapesScene } from "./shapeScenes";
 import { hourScene, halfHourScene, elapsedScene } from "./clockScenes";
 import { rulerScene, coinsScene, countUpScene } from "./measureScenes";
-import { fractionOfScene, pieScene } from "./fractionScenes";
+import { fractionOfScene, pieScene, halfTensScene } from "./fractionScenes";
 import { pairsScene, sequenceScene } from "./parityScenes";
 
 export { ltr, thenMath, type Scene } from "./sceneKit";
@@ -330,6 +330,7 @@ export function sceneFor(a: ExplainAnimation): Scene {
     case "countUp": return countUpScene(a.from, a.to, a.unit);
     case "fractionOf": return fractionOfScene(a.n, a.k, a.take);
     case "pie": return pieScene(a.parts, a.wholes);
+    case "halfTens": return halfTensScene(a.n);
     case "pairs": return pairsScene(a.n, a.want);
     case "sequence": return sequenceScene(a.terms, a.gap);
   }

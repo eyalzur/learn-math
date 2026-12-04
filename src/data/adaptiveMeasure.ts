@@ -7,8 +7,8 @@ import { countUpSteps } from "./countUp";
  * "מדידות וכסף" (כיתה ב׳), built at runtime. Every number stays at 100 or below — the
  * user's rule for grade 2 (docs/features/grade2-addsub-to-100).
  *
- * Tier 1: coins of one kind (counting in jumps), and a length on a ruler that does not
- *         start at 0 — so the length is not just the number at the end.
+ * Tier 1 (up to 20): coins of one kind (counting in jumps), and a length on a ruler that
+ *         does not start at 0 — so the length is not just the number at the end.
  * Tier 2: a purse of mixed coins, and longer rulers.
  * Tier 3: change from a coin or a note, centimetres missing to a metre, and how much
  *         heavier — all solved by counting up, the method the steps and animation show.
@@ -53,14 +53,15 @@ function ruler(rng: Rng, maxStart: number, minLen: number, maxLen: number, maxEn
 }
 
 function oneKindCoins(rng: Rng): Question {
+  // Level 1 stays at 20 or below, like every level 1 of grade 2.
   const value = pick([2, 5, 10], rng);
-  const count = randInt(3, value === 10 ? 9 : 9, rng);
+  const count = randInt(2, Math.floor(20 / value), rng);
   const total = value * count;
   const jumps = Array.from({ length: count }, (_, i) => (i + 1) * value);
   return makeQuestion(
     `בארנק יש ${coinPhrase(count, value)}. כמה שקלים יש בארנק?`,
     total,
-    ["סופרים בקפיצות של הערך של המטבע", `סופרים בקפיצות של \`${value}\`: \`${value}\`, \`${2 * value}\`, …`],
+    ["סופרים בקפיצות של הערך של המטבע", `סופרים בקפיצות של \`${value}\`, מטבע אחרי מטבע`],
     [
       { label: `סופרים בקפיצות של ${value}:`, math: jumps.join(", ") },
       { label: "בסך הכל:", math: `${count} × ${value} = ${total}` },

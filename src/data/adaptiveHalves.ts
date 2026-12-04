@@ -7,8 +7,9 @@ import { nextAdaptiveDifficulty, type PaceLevel } from "./adaptivePace";
  *
  * Tier 1: half of an even number up to 18 — share into two equal groups.
  * Tier 2: a quarter of a number up to 36 — share into four.
- * Tier 3: three quarters of a number (a quarter, then three of them), and how many halves
- *         or quarters fit in a whole, in a half, or in a few wholes (a cut-up circle).
+ * Tier 3: up to 100 — half of a whole number of tens (rods shared in two; an odd number of
+ *         tens breaks one rod into two fives), three quarters of a number, and how many
+ *         halves or quarters fit in a whole, in a half, or in a few wholes (a cut-up circle).
  */
 
 const freshId = makeFreshId("g2-halves");
@@ -82,6 +83,29 @@ const PIECES: { prompt: string; parts: 2 | 4; wholes: number }[] = [
   { prompt: "כמה רבעים יש בשני שלמים?", parts: 4, wholes: 2 },
 ];
 
+function halfOfTens(rng: Rng): Question {
+  const tens = randInt(2, 10, rng);
+  const n = tens * 10, h = n / 2;
+  const odd = tens % 2 === 1;
+  return makeQuestion(
+    `כמה זה חצי מ-${n}?`,
+    h,
+    ["חצי זה לחלק לשתי קבוצות שוות. מחלקים את העשרות", odd ? `\`${tens}\` עשרות לא מתחלקות שווה: עשרת אחת נחצית לשתי חמישיות` : `מחלקים \`${tens}\` עשרות לשתי קבוצות`],
+    odd
+      ? [
+          { label: `${tens - 1} עשרות לשתי קבוצות:`, math: `${(tens - 1) * 10} ÷ 2 = ${((tens - 1) * 10) / 2}` },
+          { label: "ועוד 5 מהעשרת שנחצתה:", math: `${((tens - 1) * 10) / 2} + 5 = ${h}` },
+        ]
+      : [
+          { label: `${tens / 2} עשרות בכל צד:`, math: `${n} ÷ 2 = ${h}` },
+          { label: "בודקים:", math: `${h} + ${h} = ${n}` },
+        ],
+    pick(["חצי מ-100 שקלים הוא שטר של 50", "חצי שעה הוא 30 דקות — חצי מ-60"], rng),
+    { kind: "halfTens", n },
+    rng,
+  );
+}
+
 function pieces(rng: Rng): Question {
   const p = pick(PIECES, rng);
   const answer = p.parts * p.wholes;
@@ -105,7 +129,10 @@ export function generateHalvesQuestion(difficulty: number, rng: Rng = Math.rando
     switch (Math.min(3, Math.max(1, Math.round(difficulty)))) {
       case 1: return half(rng);
       case 2: return rng() < 0.7 ? quarter(rng) : half(rng);
-      default: return rng() < 0.5 ? threeQuarters(rng) : pieces(rng);
+      default: {
+        const r = rng();
+        return r < 0.4 ? halfOfTens(rng) : r < 0.7 ? threeQuarters(rng) : pieces(rng);
+      }
     }
   });
 }

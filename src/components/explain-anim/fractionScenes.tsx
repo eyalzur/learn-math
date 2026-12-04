@@ -96,3 +96,66 @@ export function pieScene(parts: 2 | 4, wholes: number): Scene {
     },
   };
 }
+
+/** One rod of ten (or a half rod of five), standing up, drawn as joined cubes. */
+function Rod({ x, y, cells, tone }: { x: number; y: number; cells: number; tone: "pink" | "purple" }) {
+  const c = 8.5, fill = tone === "pink" ? "#ff6fae" : "#8b6fe8";
+  return (
+    <g>
+      <rect className="na-cube" x={x} y={y + (10 - cells) * c} width={14} height={cells * c} rx={2} fill={fill} />
+      {Array.from({ length: cells - 1 }, (_, i) => (
+        <path key={i} className="na-rod-line" d={`M ${x} ${y + (10 - cells + i + 1) * c} h 14`} />
+      ))}
+    </g>
+  );
+}
+
+/**
+ * Half of a whole number of tens: the rods are shared into two groups, one to each side in
+ * turn. With an odd number of tens one rod is left in the middle; it breaks into two fives,
+ * one to each side.
+ */
+export function halfTensScene(n: number): Scene {
+  const tens = n / 10, odd = tens % 2 === 1, per = Math.floor(tens / 2), h = n / 2;
+  const top = 14, pitch = 18;
+  const groupX = (side: 0 | 1, j: number, count: number) => (side === 0 ? 92 : 268) + (j - (count - 1) / 2) * pitch - 7;
+  const startX = (i: number) => 180 + (i - (tens - 1) / 2) * pitch - 7;
+  const captions = [
+    `${n} הם ${tens} עשרות.`,
+    `מחלקים את העשרות לשתי קבוצות: אחת לכל צד.`,
+    ...(odd ? [`עשרת אחת נשארה. מפרקים אותה לשתי חמישיות: חמש לכל צד.`] : []),
+    odd ? thenMath(`בכל צד ${per} עשרות וחמש:`, `${per * 10} + 5 = ${h}`) : thenMath(`בכל צד ${per} עשרות:`, `${n} ÷ 2 = ${h}`),
+  ];
+  const end = captions.length - 1;
+  return {
+    beats: end + 1,
+    h: 128,
+    captions,
+    draw: (p) => {
+      const move = ease((p - 1) / 0.8);
+      const split = odd ? ease((p - 2) / 0.8) : 0;
+      return (
+        <>
+          {Array.from({ length: tens }, (_, i) => {
+            const isLast = odd && i === tens - 1;
+            if (isLast) {
+              const x = startX(i) + (180 - 7 - startX(i)) * move;
+              if (split <= 0) return <Rod key={i} x={x} y={top} cells={10} tone="pink" />;
+              return (
+                <g key={i}>
+                  <Rod x={x + (groupX(0, per, per + 1) - x) * split} y={top + 5 * 8.5 * (1 - split)} cells={5} tone="purple" />
+                  <Rod x={x + (groupX(1, per, per + 1) - x) * split} y={top} cells={5} tone="purple" />
+                </g>
+              );
+            }
+            const side = (i % 2) as 0 | 1, j = Math.floor(i / 2), count = odd ? per + 1 : per;
+            const x = startX(i) + (groupX(side, j, count) - startX(i)) * move;
+            return <Rod key={i} x={x} y={top} cells={10} tone="pink" />;
+          })}
+          {p >= 1 && <path className="na-divide" d={`M 180 ${top - 4} V ${top + 92}`} opacity={move} />}
+          {p >= end && [92, 268].map((cx) => <text key={cx} className="na-total last" x={cx} y={top + 112}>{h}</text>)}
+        </>
+      );
+    },
+  };
+}

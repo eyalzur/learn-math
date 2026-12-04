@@ -122,3 +122,5 @@
 .na-piece { fill: #ffe3ef; stroke: #e0559a; stroke-width: 1.6; }
 .na-piece.on { fill: #ffc93c; }
 .na-piece.out { fill: #f3f3f6; stroke-dasharray: 3 3; }
+.na-rod-line { stroke: rgba(255,255,255,.55); stroke-width: 1; }
+.na-divide { stroke: #c9b8d6; stroke-width: 1.5; stroke-dasharray: 4 4; }

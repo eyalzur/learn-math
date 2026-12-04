@@ -42,6 +42,7 @@ export type ExplainAnimation =
   | { kind: "countUp"; from: number; to: number; unit: string }
   | { kind: "fractionOf"; n: number; k: 2 | 4; take: number }
   | { kind: "pie"; parts: 2 | 4; wholes: number }
+  | { kind: "halfTens"; n: number }
   | { kind: "pairs"; n: number; want: "even" | "odd" }
   | { kind: "sequence"; terms: number[]; gap: number };
 
@@ -126,6 +127,7 @@ function valid(a: ExplainAnimation, answer: number): boolean {
     case "coins": return a.coins.length >= 1 && a.coins.length <= 16 && a.coins.every((c) => [1, 2, 5, 10].includes(c)) && answer === a.coins.reduce((s, c) => s + c, 0) && answer <= 100;
     case "countUp": return inRange(0, 100, a.from, a.to) && a.from < a.to && answer === a.to - a.from;
     case "fractionOf": return inRange(1, a.k, a.take) && inRange(1, 9, a.n / a.k) && answer === (a.n / a.k) * a.take;
+    case "halfTens": return inRange(20, 100, a.n) && a.n % 10 === 0 && answer === a.n / 2;
     case "pie": return [0.5, 1, 2, 3].includes(a.wholes) && answer === a.parts * a.wholes;
     case "pairs": {
       const next = a.n + 1 + ((a.n + 1) % 2 === (a.want === "even" ? 0 : 1) ? 0 : 1);

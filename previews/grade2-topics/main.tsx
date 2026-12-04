@@ -41,18 +41,19 @@ const TOPICS: { id: string; title: string; sections: Section[] }[] = [
   {
     id: "measure", title: "מדידות וכסף",
     sections: [
-      { id: "m-coins1", title: "רמה 1: מטבעות מסוג אחד", idea: "סופרים בקפיצות של ערך המטבע. כל מטבע נדלק, ומתחתיו כמה יש עד עכשיו.", questions: generated(generateMeasureQuestion, 1, 3, 101, kind("coins")) },
+      { id: "m-coins1", title: "רמה 1: מטבעות מסוג אחד (עד 20)", idea: "סופרים בקפיצות של ערך המטבע. כל מטבע נדלק, ומתחתיו כמה יש עד עכשיו.", questions: generated(generateMeasureQuestion, 1, 3, 101, kind("coins")) },
       { id: "m-ruler1", title: "רמה 1: סרגל קצר", idea: "הדבר לא מתחיל ב-0, אז המספר בסוף הוא לא האורך. סופרים את הסנטימטרים אחד-אחד.", questions: generated(generateMeasureQuestion, 1, 2, 102, kind("ruler")) },
       { id: "m-coins2", title: "רמה 2: ארנק עם מטבעות שונים (עד 50)", idea: "מסדרים מהגדול לקטן וסופרים.", questions: generated(generateMeasureQuestion, 2, 3, 103, kind("coins")) },
       { id: "m-ruler2", title: "רמה 2: סרגל עד 20", idea: "אותו דבר, מספרים גדולים יותר.", questions: generated(generateMeasureQuestion, 2, 2, 104, kind("ruler")) },
-      { id: "m-count", title: "רמה 3: עודף, עד מטר, כמה כבד יותר", idea: "סופרים מהמספר הקטן לגדול: קודם עד העשרת, אחר כך עשרות שלמות, ואז מה שנשאר. הקפיצות מתחברות לתשובה.", questions: [...generated(generateMeasureQuestion, 3, 6, 105, kind("countUp"))] },
+      { id: "m-count", title: "רמה 3: עודף, עד מטר, כמה כבד יותר (עד 100)", idea: "סופרים מהמספר הקטן לגדול: קודם עד העשרת, אחר כך עשרות שלמות, ואז מה שנשאר. הקפיצות מתחברות לתשובה.", questions: [...generated(generateMeasureQuestion, 3, 6, 105, kind("countUp"))] },
     ],
   },
   {
     id: "halves", title: "חצי ורבע",
     sections: [
-      { id: "h-half", title: "רמה 1: חצי", idea: "מחלקים לשתי קבוצות שוות, סיבוב אחרי סיבוב (כמו בחילוק).", questions: generated(generateHalvesQuestion, 1, 3, 201) },
+      { id: "h-half", title: "רמה 1: חצי (עד 20)", idea: "מחלקים לשתי קבוצות שוות, סיבוב אחרי סיבוב (כמו בחילוק).", questions: generated(generateHalvesQuestion, 1, 3, 201) },
       { id: "h-quarter", title: "רמה 2: רבע", idea: "מחלקים לארבע קבוצות שוות.", questions: generated(generateHalvesQuestion, 2, 3, 202, kind("share")) },
+      { id: "h-tens", title: "רמה 3: חצי של עשרות שלמות (עד 100)", idea: "המוטות מתחלקים לשני צדדים, אחד לכל צד. אם נשאר מוט אחד באמצע, הוא נשבר לשתי חמישיות.", questions: generated(generateHalvesQuestion, 3, 4, 205, kind("halfTens")) },
       { id: "h-three", title: "רמה 3: שלושה רבעים", idea: "קודם רבע (ארבע קבוצות), ואז מסמנים שלוש קבוצות ומחברים.", questions: generated(generateHalvesQuestion, 3, 2, 203, kind("fractionOf")) },
       { id: "h-pie", title: "רמה 3: כמה חלקים בשלם", idea: "עיגול נחתך לחלקים שווים, והחלקים נספרים.", questions: generated(generateHalvesQuestion, 3, 4, 204, kind("pie")) },
     ],
@@ -68,8 +69,8 @@ const TOPICS: { id: string; title: string; sections: Section[] }[] = [
   {
     id: "parity", title: "זוגי, אי-זוגי וסדרות",
     sections: [
-      { id: "p-pairs", title: "רמה 1: הזוגי / האי-זוגי הבא", idea: "מסדרים את הקוביות בזוגות. אם נשארה אחת לבד (צהובה) — אי-זוגי. מוסיפים קוביות עד המספר המבוקש.", questions: generated(generateParityQuestion, 1, 4, 401) },
-      { id: "p-next", title: "רמה 2: המספר הבא בסדרה", idea: "המספרים על הקו, קפיצות שוות ביניהם, והקפיצה האחרונה נוחתת על התשובה.", questions: generated(generateParityQuestion, 2, 4, 402) },
+      { id: "p-pairs", title: "רמה 1: הזוגי / האי-זוגי הבא (עד 20)", idea: "מסדרים את הקוביות בזוגות. אם נשארה אחת לבד (צהובה) — אי-זוגי. מוסיפים קוביות עד המספר המבוקש.", questions: generated(generateParityQuestion, 1, 4, 401) },
+      { id: "p-next", title: "רמה 2: המספר הבא בסדרה (עד 100)", idea: "המספרים על הקו, קפיצות שוות ביניהם, והקפיצה האחרונה נוחתת על התשובה.", questions: generated(generateParityQuestion, 2, 4, 402) },
       { id: "p-gap", title: "רמה 3: מספר חסר, וסדרות יורדות", idea: "אותו דבר, והחסר יכול להיות באמצע. בסדרה יורדת הקפיצות הן מינוס.", questions: generated(generateParityQuestion, 3, 4, 403) },
     ],
   },
@@ -128,7 +129,7 @@ function Demo() {
       <p className="na-intro">
         שאלות לדוגמה מכל רמה בכל נושא חדש, עם הרמזים, השלבים והאנימציה של "איך פותרים?". האנימציה מתחילה רק בלחיצה.
         <br />
-        כל המספרים עד 100. כל נושא מתחיל ברמה 1 ועולה לבד אחרי תשובות נכונות, כמו הנושאים הקיימים.
+        בכל נושא רמה 1 היא עד 20 והרמה העליונה עד 100. הנושא מתחיל ברמה 1 ועולה לבד אחרי תשובות נכונות, כמו הנושאים הקיימים.
       </p>
       <nav className="na-tabs" aria-label="נושא">
         {TOPICS.map((t) => (
