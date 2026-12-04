@@ -119,7 +119,8 @@ function marks(prompt: string): { from: number[]; to: number; sentence: string }
   // The three counting forms show a run into the answer rather than pointing at it. A
   // child stuck on "what comes before 14" does not need to be told 13 is there; she
   // needs to see that you count.
-  if (/בא אחרי/.test(prompt) && nums.length === 1) {
+  // "המספר הזוגי הבא אחרי" is a parity question with its own animation, not counting.
+  if (/בא אחרי/.test(prompt) && !/זוגי/.test(prompt) && nums.length === 1) {
     const n = nums[0];
     const run = countingRun(n, -1);
     return {

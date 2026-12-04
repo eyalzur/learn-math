@@ -36,15 +36,24 @@ export type ExplainAnimation =
   | { kind: "share"; n: number; k: number }
   | { kind: "shapes"; q: ShapeQuestion }
   | { kind: "clock"; hour: number; minute: 0 | 30 }
-  | { kind: "elapsed"; start: { hour: number; minute: number }; end: { hour: number; minute: number } };
+  | { kind: "elapsed"; start: { hour: number; minute: number }; end: { hour: number; minute: number } }
+  | { kind: "ruler"; from: number; to: number }
+  | { kind: "coins"; coins: number[] }
+  | { kind: "countUp"; from: number; to: number; unit: string }
+  | { kind: "fractionOf"; n: number; k: 2 | 4; take: number }
+  | { kind: "pie"; parts: 2 | 4; wholes: number }
+  | { kind: "halfTens"; n: number }
+  | { kind: "pairs"; n: number; want: "even" | "odd" }
+  | { kind: "sequence"; terms: number[]; gap: number };
 
 const inRange = (lo: number, hi: number, ...ns: number[]) => ns.every((n) => Number.isInteger(n) && n >= lo && n <= hi);
 
 export function explainAnimation(question: Question): ExplainAnimation | null {
   const style = (question as { style?: string }).style;
-  if (!style) return null;
+  if (!style && !question.anim) return null;
   const n = (question.prompt.match(/\d+/g) ?? []).map(Number);
-  const anim = pick(style, n, question.answer) ?? pickGrade2(style, question, n);
+  // A generator that knows its picture says so (word problems, money, sequences).
+  const anim = question.anim ?? (style ? pick(style, n, question.answer) ?? pickGrade2(style, question, n) : null);
   return anim && valid(anim, question.answer) ? anim : null;
 }
 
@@ -113,6 +122,20 @@ function valid(a: ExplainAnimation, answer: number): boolean {
     case "elapsed": {
       const m = elapsedMinutes(a.start, a.end);
       return m > 0 && m <= 240 && m % 30 === 0 && answer === m;
+    }
+    case "ruler": return inRange(0, 20, a.from, a.to) && a.from < a.to && answer === a.to - a.from;
+    case "coins": return a.coins.length >= 1 && a.coins.length <= 16 && a.coins.every((c) => [1, 2, 5, 10].includes(c)) && answer === a.coins.reduce((s, c) => s + c, 0) && answer <= 100;
+    case "countUp": return inRange(0, 100, a.from, a.to) && a.from < a.to && answer === a.to - a.from;
+    case "fractionOf": return inRange(1, a.k, a.take) && inRange(1, 9, a.n / a.k) && answer === (a.n / a.k) * a.take;
+    case "halfTens": return inRange(20, 100, a.n) && a.n % 10 === 0 && answer === a.n / 2;
+    case "pie": return [0.5, 1, 2, 3].includes(a.wholes) && answer === a.parts * a.wholes;
+    case "pairs": {
+      const next = a.n + 1 + ((a.n + 1) % 2 === (a.want === "even" ? 0 : 1) ? 0 : 1);
+      return inRange(1, 30, a.n) && answer === next;
+    }
+    case "sequence": {
+      const t = a.terms, step = t[1] - t[0];
+      return t.length === 5 && inRange(0, 100, ...t) && step !== 0 && t.every((v, i) => i === 0 || v - t[i - 1] === step) && inRange(0, 4, a.gap) && answer === t[a.gap];
     }
   }
 }

@@ -101,3 +101,26 @@
 .na-chip.pink { fill: #ff6fae; }
 .na-chip.purple { fill: #8b6fe8; }
 .na-chiptext { font: 700 13px var(--sans); fill: #fff; text-anchor: middle; }
+
+/* ---------- grade 2, new topics: ruler, coins, fractions ---------- */
+.na-ruler { fill: #fff6d6; stroke: #d9b65c; stroke-width: 1.2; }
+.na-ruler-tick { stroke: #8a6d1f; stroke-width: 1.2; }
+.na-ruler-num { font: 600 9px var(--sans); fill: #6b5418; text-anchor: middle; }
+.na-ruler-num.strong { font-size: 12px; font-weight: 800; fill: var(--text-h); }
+.na-object { fill: #ff9fca; stroke: #e0559a; stroke-width: 1.2; }
+.na-object-tip { fill: #ffd3a3; stroke: #e0559a; stroke-width: 1.2; }
+.na-cm { fill: #b7a4f5; opacity: .85; }
+.na-cm-num { font: 700 11px var(--sans); fill: #8b6fe8; text-anchor: middle; }
+.na-cross { stroke: #e0559a; stroke-width: 2.4; stroke-linecap: round; }
+.na-coin { stroke-width: 2; }
+.na-coin.v10 { fill: #f6d36b; stroke: #c99a1e; }
+.na-coin.v5, .na-coin.v2, .na-coin.v1 { fill: #e4e7ee; stroke: #9aa2b4; }
+.na-coin.on { stroke: #e0a000; stroke-width: 3; }
+.na-coin-v { font: 800 13px var(--sans); fill: #3c3f4a; text-anchor: middle; }
+.na-take { fill: none; stroke: #e0a000; stroke-width: 2.5; stroke-dasharray: 5 4; }
+.na-pie { fill: #fff; stroke: #e0559a; stroke-width: 2; }
+.na-piece { fill: #ffe3ef; stroke: #e0559a; stroke-width: 1.6; }
+.na-piece.on { fill: #ffc93c; }
+.na-piece.out { fill: #f3f3f6; stroke-dasharray: 3 3; }
+.na-rod-line { stroke: rgba(255,255,255,.55); stroke-width: 1; }
+.na-divide { stroke: #c9b8d6; stroke-width: 1.5; stroke-dasharray: 4 4; }

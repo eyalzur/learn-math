@@ -53,7 +53,7 @@ test("both grades stay reachable in the same visit — picking one does not lose
 
   // The other grade is right there, still offering its own topics.
   await page.locator(".grade-card").nth(1).click(); // כיתה ב׳
-  await expect(page.locator(".topic-card")).toHaveCount(5);
+  await expect(page.locator(".topic-card")).toHaveCount(9); // grade ב׳: 5 + 4 (grade2-new-topics)
   await expect(page.locator(".topic-card", { hasText: "חיבור עד 100" })).toHaveCount(1);
   await expect(page.locator(".topic-card", { hasText: "חיסור עד 100" })).toHaveCount(1);
 });
@@ -111,7 +111,7 @@ test("you can walk back from the topics screen to the grade choice, and from the
 }) => {
   await createAndSelectStudent(page);
   await page.locator(".grade-card").nth(1).click();
-  await expect(page.locator(".topic-card")).toHaveCount(5);
+  await expect(page.locator(".topic-card")).toHaveCount(9); // grade ב׳: 5 + 4 (grade2-new-topics)
 
   await page.locator(".link-button").first().click();
   await expect(page.locator(".grade-card")).toHaveCount(4);

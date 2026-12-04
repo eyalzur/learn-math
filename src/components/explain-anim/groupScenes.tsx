@@ -56,12 +56,18 @@ export function groupsScene(a: number, b: number): Scene {
   };
 }
 
-export function shareScene(n: number, k: number): Scene {
+/** Where shareScene puts its groups — for scenes that build on it (three quarters of n). */
+export function shareLayout(n: number, k: number) {
   const ans = n / k;
   const pileCell = 16, perRow = 18, pileTop = 10, pileRows = Math.ceil(n / perRow);
   const pileX0 = (360 - Math.min(n, perRow) * pileCell) / 2;
   const groupTop = pileTop + pileRows * 19 + 22, pitch = 22, cell = 20;
   const gx0 = (360 - ans * cell - 40) / 2;
+  return { ans, pileCell, perRow, pileTop, pileRows, pileX0, groupTop, pitch, cell, gx0 };
+}
+
+export function shareScene(n: number, k: number): Scene {
+  const { ans, pileCell, perRow, pileTop, pileRows, pileX0, groupTop, pitch, cell, gx0 } = shareLayout(n, k);
   const each = ans > 6 ? 0.55 : 0.8;
   const startOf = (r: number) => 1 + r * each;
   const end = startOf(ans);
