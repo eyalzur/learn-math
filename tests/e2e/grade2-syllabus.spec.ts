@@ -56,13 +56,13 @@ test.beforeEach(async ({ page }) => {
   await open(page);
 });
 
-test("grade ב׳ shows five topics, including כפל וחילוק and צורות וגופים", async ({ page }) => {
-  // Five, not the four this feature originally shipped with — grade2-clock added a fifth
-  // topic (שעון וזמן) afterwards. This assertion tracks the current syllabus, not the
-  // count at the time this test was written.
+test("grade ב׳ shows nine topics, including כפל וחילוק and צורות וגופים", async ({ page }) => {
+  // Nine, not the four this feature originally shipped with — grade2-clock added a fifth
+  // topic (שעון וזמן), and grade2-new-topics four more. This assertion tracks the current
+  // syllabus, not the count at the time this test was written.
   await toGradeB(page);
   const topics = page.locator(".topic-card");
-  await expect(topics).toHaveCount(5);
+  await expect(topics).toHaveCount(9);
   for (const title of ["חיבור עד 100", "חיסור עד 100", "כפל וחילוק", "צורות וגופים", "שעון וזמן"]) {
     await expect(page.locator(".topic-card", { hasText: title })).toHaveCount(1);
   }

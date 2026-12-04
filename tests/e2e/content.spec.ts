@@ -518,7 +518,7 @@ test("all thirty counting questions draw their line", () => {
   // the same way the fraction count fails.
   const expected = (q: Question): number | null => {
     const nums = q.prompt.match(/\d+/g)?.map(Number) ?? [];
-    if (/בא אחרי/.test(q.prompt) && nums.length === 1) return nums[0] + 1;
+    if (/בא אחרי/.test(q.prompt) && !/זוגי/.test(q.prompt) && nums.length === 1) return nums[0] + 1;
     if (/בא לפני/.test(q.prompt) && nums.length === 1) return nums[0] - 1;
     if (/נמצא בין/.test(q.prompt) && nums.length === 2) return Math.min(...nums) + 1;
     if (/גדול יותר/.test(q.prompt) && nums.length === 2) return Math.max(...nums);

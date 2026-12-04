@@ -50,19 +50,13 @@ async function seedFinishedPractices(page: Page, count: number) {
   await page.reload();
 }
 
-async function noPageScroll(page: Page) {
-  const { h, v } = await page.evaluate(() => ({
-    h: document.documentElement.scrollHeight,
-    v: window.innerHeight,
-  }));
-  expect(h).toBeLessThanOrEqual(v);
-}
-
 test("the topics screen shows how many lessons are left, without scrolling", async ({ page }) => {
   await openWithAllowance(page, 3);
   await toGradeB(page);
   await expect(page.locator(".lessons-chip")).toHaveText("נשארו 3 שיעורים");
-  await noPageScroll(page);
+  // The counter itself is on screen without scrolling (AC 7). Not the whole page: grade ב׳
+  // has nine topics since grade2-new-topics, and a long list may scroll below the counter.
+  await expect(page.locator(".lessons-chip")).toBeInViewport({ ratio: 1 });
 });
 
 test("production default is 5 free lessons a week", async ({ page }) => {
