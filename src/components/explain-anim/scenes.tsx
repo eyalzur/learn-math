@@ -6,6 +6,7 @@ import { Ball, ballOnHop, Hop, Flag, Ring, chainState, HopChain, type HopSpec } 
 import { Brace, NumberCard } from "./PlaceMarks";
 import type { ExplainAnimation } from "../../data/explainAnimation";
 import { columnScene } from "./columnScene";
+import { tensMatScene } from "./tensMatScene";
 import { groupsScene, shareScene } from "./groupScenes";
 import { shapesScene } from "./shapeScenes";
 import { hourScene, halfHourScene, elapsedScene } from "./clockScenes";
@@ -314,6 +315,7 @@ export function sceneFor(a: ExplainAnimation): Scene {
     case "place": return placeScene(a.n, a.focus);
     case "digitGap": return digitGapScene(a.n);
     case "toTarget": return toTargetScene(a.start, a.target);
+    case "tensMat": return tensMatScene(a.n);
     case "column": return columnScene(a.op, a.a, a.b);
     case "groups": return groupsScene(a.a, a.b);
     case "share": return shareScene(a.n, a.k);

@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "../../src/index.css";
 import "../numbers-anim/style.css";
 import { grade2Topics } from "../../src/data/grade2";
+import { grade1Topics } from "../../src/data/grade1";
 import type { Question } from "../../src/data/curriculum";
 import { explainAnimation } from "../../src/data/explainAnimation";
 import { sceneFor } from "../../src/components/explain-anim/scenes";
@@ -34,7 +35,18 @@ function generated(id: string, difficulty: number, count: number, seed: number, 
   return out;
 }
 
-const TOPICS: { id: string; sections: Section[] }[] = [
+const g1 = (topicId: string, style: string) => grade1Topics.find((t) => t.id === topicId)!.levels.flatMap((l) => l.questions as Q[]).filter((q) => q.style === style);
+const crossesTen = (q: Q) => { const [a, b] = (q.prompt.match(/\d+/g) ?? []).map(Number); return a < 10 && a + b > 10; };
+
+const TOPICS: { id: string; title?: string; sections: Section[] }[] = [
+  {
+    id: "g1",
+    title: "תיקונים בכיתה א׳",
+    sections: [
+      { id: "g1-tens", title: "כמה עשרות (חדש: מספרים עד 50)", idea: "במקום 11 עד 19 (תמיד 1), עכשיו 17, 23, 35, 41, 50. המספר נבנה ממוטות של 10 וקוביות בודדות, סופרים את המוטות, ובסוף ספרת העשרות מוקפת.", questions: g1("place", "tens") },
+      { id: "g1-cross", title: "חיבור עם מעבר עשרת (שלבים חדשים)", idea: "השלבים הכתובים אומרים עכשיו מה שהרמז והאנימציה אומרים: קודם משלימים לעשר, ואז מוסיפים את מה שנשאר.", questions: g1("addsub20", "add20").filter(crossesTen).slice(0, 4) },
+    ],
+  },
   {
     id: "add100",
     sections: [
@@ -134,7 +146,7 @@ function Demo() {
       </p>
       <nav className="na-tabs" aria-label="נושא">
         {TOPICS.map((t) => (
-          <a key={t.id} href={`#${t.id}`} aria-current={t.id === id ? "page" : undefined}>{topic(t.id).title}</a>
+          <a key={t.id} href={`#${t.id}`} aria-current={t.id === id ? "page" : undefined}>{t.title ?? topic(t.id).title}</a>
         ))}
       </nav>
       {config.sections.length > 1 && (

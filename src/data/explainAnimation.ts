@@ -30,6 +30,7 @@ export type ExplainAnimation =
   | { kind: "place"; n: number; focus: "tens" | "units" | "build" }
   | { kind: "digitGap"; n: number }
   | { kind: "toTarget"; start: number; target: number }
+  | { kind: "tensMat"; n: number }
   | { kind: "column"; op: "add" | "sub"; a: number; b: number }
   | { kind: "groups"; a: number; b: number }
   | { kind: "share"; n: number; k: number }
@@ -81,7 +82,7 @@ function pick(style: string, n: number[], answer: number): ExplainAnimation | nu
     case "between": return { kind: "between", lo: n[0], hi: n[1] };
     case "add10": case "add20": return { kind: "add", a: n[0], b: n[1] };
     case "sub10": case "sub20": return { kind: "sub", a: n[0], b: n[1] };
-    case "tens": return { kind: "place", n: n[0], focus: "tens" };
+    case "tens": return { kind: "tensMat", n: n[0] };
     case "units": return { kind: "place", n: n[0], focus: "units" };
     case "tenPlusUnits": case "tenPlus": return { kind: "place", n: answer, focus: "build" };
     case "digitGap": return { kind: "digitGap", n: n[0] };
@@ -100,6 +101,7 @@ function valid(a: ExplainAnimation, answer: number): boolean {
     case "place": return inRange(11, 19, a.n) || (a.focus === "build" && a.n === 10);
     case "digitGap": return inRange(11, 19, a.n) && a.n % 10 > Math.floor(a.n / 10);
     case "toTarget": return inRange(0, 20, a.start, a.target) && a.start < a.target;
+    case "tensMat": return inRange(10, 50, a.n) && answer === Math.floor(a.n / 10);
     case "column":
       return a.op === "add"
         ? inRange(1, 99, a.a, a.b, a.a + a.b) && answer === a.a + a.b
