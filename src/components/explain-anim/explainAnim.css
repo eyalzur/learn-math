@@ -44,3 +44,60 @@
 .na-svg text { letter-spacing: 0; }
 .na-block { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; text-align: start; }
 .na-block .na-caption { min-height: 2.9em; }
+
+/* Grade 2: the place-value table and mat (columnScene). */
+.na-zone { fill: #fff3c4; opacity: .7; }
+.na-divide { stroke: var(--border, #e5d5df); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.na-floor { stroke: var(--text-h); stroke-width: 1.5; opacity: .35; }
+.na-col-digit { font: 700 24px var(--heading); text-anchor: middle; }
+.na-col-digit.a { fill: #ff6fae; }
+.na-col-digit.b { fill: #8b6fe8; }
+.na-col-digit.r { fill: var(--text-h); }
+.na-col-digit.struck { opacity: .45; }
+.na-col-sign { font: 700 24px var(--heading); fill: var(--text-h); text-anchor: middle; }
+.na-col-small { font: 700 14px var(--heading); fill: #e08a00; text-anchor: middle; }
+.na-strike { stroke: #e08a00; stroke-width: 2.2; stroke-linecap: round; }
+.na-rule { stroke: var(--text-h); stroke-width: 2; stroke-linecap: round; }
+.na-answer-ring { fill: none; stroke: #ffc93c; stroke-width: 3; }
+.na-tenlabel.small { font-size: 7.5px; }
+
+/* Grade 2: groups (multiplication, division). */
+.na-plate { fill: #fff; stroke: var(--border, #e5d5df); stroke-width: 1.2; }
+.na-total { font: 700 15px var(--heading); fill: var(--text-h); text-anchor: middle; }
+.na-total.last { fill: #e08a00; font-size: 17px; }
+.na-q.small { font-size: 16px; fill: #e08a00; }
+
+/* Grade 2: shapes and solids. */
+.na-fig-body { fill: none; stroke: var(--text-h); stroke-width: 2; stroke-linejoin: round; }
+.na-fig.pink .na-fig-body.main { fill: #ffe0ef; }
+.na-fig.purple .na-fig-body.main { fill: #ece6ff; }
+.na-fig-body.hidden { stroke-dasharray: 4 3; opacity: .55; }
+.na-part-line { stroke: #ffc93c; stroke-width: 6; stroke-linecap: round; opacity: .95; }
+.na-part-line.hidden { stroke-dasharray: 5 4; opacity: .7; }
+.na-part-area { fill: #ffc93c; opacity: .55; stroke: #e0a000; stroke-width: 1.5; }
+.na-part-area.hidden { opacity: .28; stroke-dasharray: 4 3; }
+.na-part-dot { fill: #ffc93c; stroke: var(--text-h); stroke-width: 1.5; }
+.na-part-dot.hidden { opacity: .6; }
+.na-partnum { font: 700 12px var(--sans); fill: var(--text-h); text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+.na-partnum.hidden { opacity: .7; }
+.na-finger { fill: var(--accent); stroke: #fff; stroke-width: 2; }
+.na-figcount { font: 700 20px var(--heading); text-anchor: middle; }
+.na-figcount.pink { fill: #ff6fae; }
+.na-figcount.purple { fill: #8b6fe8; }
+
+/* Grade 2: the clock. */
+.na-dial { fill: #fff; stroke: var(--text-h); stroke-width: 3; }
+.na-dial-tick { stroke: var(--text-h); stroke-width: 1; opacity: .4; }
+.na-dial-tick.big { stroke-width: 2; opacity: .8; }
+.na-dial-num { font: 700 13px var(--sans); fill: var(--text-h); text-anchor: middle; }
+.na-hand { stroke-linecap: round; }
+.na-hand.minute { stroke: #8b6fe8; stroke-width: 4; }
+.na-hand.hour { stroke: #ff6fae; stroke-width: 6.5; }
+.na-hand.glow { filter: drop-shadow(0 0 4px #ffc93c) drop-shadow(0 0 2px #ffc93c); }
+.na-hub { fill: var(--text-h); }
+.na-swept { opacity: .32; }
+.na-swept.pink { fill: #ff6fae; }
+.na-swept.purple { fill: #8b6fe8; }
+.na-chip.pink { fill: #ff6fae; }
+.na-chip.purple { fill: #8b6fe8; }
+.na-chiptext { font: 700 13px var(--sans); fill: #fff; text-anchor: middle; }

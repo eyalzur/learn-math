@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { Scene } from "./scenes";
+import type { Scene } from "./sceneKit";
 import { W, H } from "./geometry";
 
 const BEAT_MS = 1150;
@@ -35,7 +35,7 @@ export function useScenePlayer(scene: Scene) {
 /** The picture of a scene at progress p. */
 export function SceneSvg({ scene, p }: { scene: Scene; p: number }) {
   return (
-    <svg className="na-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={scene.captions.join(" ")}>
+    <svg className="na-svg" viewBox={`0 0 ${W} ${scene.h ?? H}`} role="img" aria-label={scene.captions.join(" ")}>
       {scene.draw(p)}
     </svg>
   );

@@ -1,31 +1,16 @@
-import type { ReactNode } from "react";
+import { ltr, thenMath, type Scene } from "./sceneKit";
 import { scaleFor, rowY, beatT, ease, clamp01, LINE_Y } from "./geometry";
 import { NumberAxis } from "./NumberAxis";
 import { CubeRow } from "./CubeRow";
 import { Ball, ballOnHop, Hop, Flag, Ring, chainState, HopChain, type HopSpec } from "./marks";
 import { Brace, NumberCard } from "./PlaceMarks";
 import type { ExplainAnimation } from "../../data/explainAnimation";
+import { columnScene } from "./columnScene";
+import { groupsScene, shareScene } from "./groupScenes";
+import { shapesScene } from "./shapeScenes";
+import { hourScene, halfHourScene, elapsedScene } from "./clockScenes";
 
-/**
- * A scene is an explanation animation as data: a number of beats, one caption per beat,
- * and a picture that is a pure function of progress p (0..beats). Pure means any frame can
- * be drawn on its own: the player only moves p, reduced motion jumps straight to the end.
- * Every scene takes plain numbers, not a question, so it can be reused for any question
- * with the same shape.
- */
-export interface Scene {
-  beats: number;
-  /** Every caption, in order (also read out to a screen reader). */
-  captions: string[];
-  /** Caption at progress p. Default: captions[floor(p)]. */
-  captionAt?: (p: number) => string;
-  draw: (p: number) => ReactNode;
-}
-
-/** Wraps math inside a Hebrew caption so it reads left to right ("6 + 7 = 13", not "13 = 7 + 6"), and never breaks across lines. */
-export const ltr = (math: string) => `\u2066${math.replaceAll(" ", "\u00a0")}\u2069`;
-/** A sentence, then its math on a line of its own. */
-export const thenMath = (text: string, math: string) => `${text}\n${ltr(math)}`;
+export { ltr, thenMath, type Scene } from "./sceneKit";
 
 /** "מה בא אחרי / לפני": one hop of ±1, one cube in or out. */
 export function stepScene(start: number, dir: 1 | -1): Scene {
@@ -329,5 +314,11 @@ export function sceneFor(a: ExplainAnimation): Scene {
     case "place": return placeScene(a.n, a.focus);
     case "digitGap": return digitGapScene(a.n);
     case "toTarget": return toTargetScene(a.start, a.target);
+    case "column": return columnScene(a.op, a.a, a.b);
+    case "groups": return groupsScene(a.a, a.b);
+    case "share": return shareScene(a.n, a.k);
+    case "shapes": return shapesScene(a.q);
+    case "clock": return a.minute === 0 ? hourScene(a.hour) : halfHourScene(a.hour);
+    case "elapsed": return elapsedScene(a.start, a.end);
   }
 }
