@@ -72,3 +72,11 @@ outside explain-anim.
 
 ## Open Questions
 None.
+
+## Implementation Notes
+- Built as planned. The preview-stage code (models, scenes, grade-1 content) was kept;
+  this phase added `vertical: anim ? null : verticalSum(question)` in
+  `questionExplanation.ts`, the 1.71.0 → 1.72.0 bump and the 1.72.0 changelog entry.
+- No change for the clock: it is rendered beside the question (Practice `clockSlot`,
+  TopicLesson `diagrams`), never in the panel, so there was no panel clock to remove.
+- Build clean, lint no errors, unit tests 19/19.
