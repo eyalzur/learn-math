@@ -536,7 +536,9 @@ test("all thirty counting questions draw their line", () => {
   expect(disagreements, `\n${disagreements.join("\n")}\n`).toEqual([]);
 });
 
-test("exactly twenty place-value questions draw their box", () => {
+test("exactly sixteen place-value questions draw their box", () => {
+  // Sixteen, not twenty, since 2026-12-04: four of the five "כמה עשרות" questions now ask
+  // about 23, 41, 50, 35 (user decision — 11..19 always answered 1), beyond a box of ten.
   // Four shapes qualify; the ten hard ones — the gap between digits, and completing to
   // twenty — describe something a single box cannot show.
   const expected = (q: Question): number | null => {
@@ -555,7 +557,7 @@ test("exactly twenty place-value questions draw their box", () => {
 
   const all = everyQuestion();
   const eligible = all.filter(({ q }) => expected(q) === q.answer);
-  expect(eligible.length, "the set of box-drawable questions changed size").toBe(20);
+  expect(eligible.length, "the set of box-drawable questions changed size").toBe(16);
 
   const disagreements = all
     .filter(({ q }) => (tenFrame(q) !== null) !== (expected(q) === q.answer))
@@ -594,7 +596,8 @@ test("no question draws both a box and a strip", () => {
   const covered = everyQuestion().filter(
     ({ topic, q }) => topic === "עשרות ויחידות" && (tenFrame(q) || twentyStrip(q)),
   );
-  expect(covered.length, "place-value coverage moved off the 25 the spec promises").toBe(25);
+  // 21: the four "כמה עשרות" questions past 19 have no box (grade2-explain-animations).
+  expect(covered.length, "place-value coverage moved off the 21 expected").toBe(21);
 });
 
 test("the line's opening sentence describes the ticks that are actually drawn", () => {
