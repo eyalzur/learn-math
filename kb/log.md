@@ -2,6 +2,8 @@
 
 ## 2026-12-04
 
+* **Update** grade1-explain-animations — vertical replaced, tens/crossing-ten content decisions
+* **Creation** grade2-explain-animations — grade 2 animations (PR #146)
 * **Update** ball-manipulatives, more-diagrams — grade 1 replaced by animations
 * **Creation** grade1-explain-animations — grade-1 explain animations replace static pictures (PR #145)
 
