@@ -64,7 +64,7 @@ export function buildExplanation(question: Question): ExplanationBundle {
     diagram: fractionDiagram(question),
     frame: anim ? null : tenFrame(question),
     strip: anim ? null : twentyStrip(question),
-    vertical: verticalSum(question),
+    vertical: anim ? null : verticalSum(question),
     line: anim ? null : numberLine(question),
     geometry: geometryShape(question),
     pythagoras: pythagorasTriangle(question),

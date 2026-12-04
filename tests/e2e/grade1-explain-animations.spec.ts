@@ -92,9 +92,10 @@ test("the lesson screen shows the same animation, before any answer", async ({ p
   for (const sel of OLD_PICTURES) await expect(page.locator(sel), sel).toHaveCount(0);
 });
 
-test("another grade is unchanged: no animation block", async ({ page }) => {
+test("a grade without animations is unchanged: no animation block", async ({ page }) => {
+  // Grade 2 got its own animations (grade2-explain-animations); grade ו׳ (third card) has none.
   await start(page);
-  await page.locator(".grade-card").nth(1).click();
+  await page.locator(".grade-card").nth(2).click();
   await page.locator(".topic-card").first().click();
   await page.getByRole("button", { name: "דלג לתרגול →" }).click();
   const styles = page.locator(".style-card");
@@ -189,14 +190,14 @@ test("with reduced motion, a tap goes straight to the last frame", async ({ page
 test("the drawing is left to right, its Hebrew has no letter-spacing, and caption math stays left to right", async ({
   page,
 }) => {
-  await open(page, TOPIC.place, "כמה עשרות");
+  await open(page, TOPIC.place, "כמה יחידות");
   await failAt(page, "במספר 13");
   await playToEnd(page);
   const svg = block(page).locator("svg");
   expect(await svg.evaluate((el) => getComputedStyle(el).direction)).toBe("ltr");
   // WebKit reverses Hebrew in SVG text whenever letter-spacing isn't 0 (kb/traps/rtl-math-direction.md).
   const label = block(page).locator(".na-bracelabel");
-  await expect(label).toHaveText("עשרת אחת");
+  await expect(label).toHaveText("3 יחידות");
   expect(await label.evaluate((el) => parseFloat(getComputedStyle(el).letterSpacing) || 0)).toBe(0);
   expect(await block(page).locator(".na-card-tag").allTextContents()).toEqual(["עשרות", "יחידות"]);
 

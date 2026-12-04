@@ -179,13 +179,15 @@ test("a subtraction question gets a subtraction sentence, never an addition one"
   const method = await page.locator(".explanation-method").innerText();
   expect(method).toContain("מחסרים");
   expect(method, "an addition sentence landed on a subtraction").not.toContain("מחברים");
-  // 18 − 4 has columns and no borrowing, so it also gets the vertical.
-  await expect(page.locator(".vertical-sum")).toBeVisible();
+  // Grade 1's explanation animation replaces the static vertical in the panel
+  // (grade1/grade2-explain-animations, user decision 2026-12-04).
+  await expect(page.locator(".na-block")).toBeVisible();
+  await expect(page.locator(".vertical-sum")).toHaveCount(0);
 });
 
 // ------------------------------------------------------- a single borrow draws too
 
-test("a borrowing question shows the vertical with a borrow mark, and the explanation still stands", async ({
+test("a borrowing question shows the explanation animation instead of the vertical, and the explanation still stands", async ({
   page,
 }) => {
   // A lesson now climbs from the easy end, so the borrowing questions are no longer
@@ -200,11 +202,10 @@ test("a borrowing question shows the vertical with a borrow mark, and the explan
   await expect(page.locator(".problem-text")).toContainText("15 − 8");
   await answerWrong(page);
 
-  // One borrow is drawable — the neighbouring column shows its reduced digit, the
-  // borrowing column shows the ten it received, same visual language as a carry.
-  await expect(page.locator(".vs-carries")).toBeVisible();
-  const caption = await page.locator(".vertical-caption").innerText();
-  expect(caption, "the caption does not explain the borrow").toContain("שואלים");
+  // Grade 1: the explanation animation (down to ten, then the rest) replaces the static
+  // vertical in the panel — user decision 2026-12-04 (grade2-explain-animations).
+  await expect(page.locator(".na-block")).toBeVisible();
+  await expect(page.locator(".vertical-sum")).toHaveCount(0);
   await expect(page.locator(".explanation-method")).toBeVisible();
   await expect(page.locator(".explanation-step").first()).toBeVisible();
 });
