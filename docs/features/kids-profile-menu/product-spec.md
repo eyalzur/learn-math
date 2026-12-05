@@ -41,7 +41,9 @@ User decision, 2026-12-05: the four grades without a style get one — **ג׳ tr
 4. Tapping the avatar opens a menu dialog with exactly three options, in this order: update profile,
    choose a grade, settings. It closes with a close button, a tap outside, or Escape, returning to the
    map unchanged.
-5. Each option opens its own dialog; every dialog can be closed back to the map.
+5. Each option opens its own dialog. Closing or cancelling any dialog returns to the one before it (a
+   dialog → the menu, the menu → the map). User, 2026-12-05: "canceling or closing returns to the
+   previous one". Picking a grade goes straight to the map.
 
 **Update profile**
 6. The profile dialog shows the current name and avatar; the child can change the name and/or pick

@@ -61,17 +61,19 @@ All accents give ≥ 4.5:1 with white text and with the dark ink on the card col
 - Avatar button (accessible name): "הפרופיל שלי"
 - Menu: "שלום, {שם}" · "עדכון פרופיל" · "בחירת כיתה" · "הגדרות" · "סגירה"
 - Profile: "הפרופיל שלי" · "שם" · "שמירה" · "שומר…" · "ביטול" · "לא נשמר — אין חיבור. נסו שוב."
-- Grade: "לאיזו כיתה הולכים?" · "כיתה א׳"…"כיתה ח׳" · style names above · "כאן עכשיו" · "סגירה"
+- Grade: "לאיזו כיתה הולכים?" · "כיתה א׳"…"כיתה ח׳" · style names above · "כאן עכשיו" · "חזרה"
 - Settings: unchanged ("הגדרות" and its contents).
 
 ## Interaction Flow
 1. Tap the avatar → the menu opens (fade + slight rise, 180ms; none with reduced motion).
 2. Tap a row → the menu is replaced by that dialog (one dialog at a time).
-3. Every dialog closes with its close button, a tap on the backdrop, or Escape → back to the map.
+3. **Back one step** (user, 2026-12-05: "when navigating in the panels, canceling or closing returns to
+   the previous one"): closing or cancelling a dialog — its button, a tap on the backdrop, or Escape —
+   returns to the menu; closing the menu returns to the map. Panels open only from the avatar.
 4. Grade card tap → dialogs close, the map switches to that grade (opens at the bottom, as today), and the
    avatar ring takes the new grade's accent.
-5. Profile save → saving state → dialog closes, new avatar on the button; the name shows next time the
-   menu opens and in the professor's lines.
+5. Profile save → saving state → back to the menu, which already shows the new name and avatar (and so
+   does the avatar button).
 
 ## Accessibility / RTL notes
 - Each dialog is `role="dialog"` with `aria-modal` and a labelled title; focus moves into it on open and
