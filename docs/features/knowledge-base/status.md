@@ -22,7 +22,7 @@
 - [x] רוענן כל מושג ש-`kb stale` סימן כישן.
 
 ## Current
-done — מוזג ל-`main`
+done — מוזג ל-`main` (Revisions 2–3: PR #150 — מוזג 2026-12-05)
 
 **Branch:** `claude/bold-meitner-y5kba9`
 **PR:** https://github.com/eyalzur/learn-math/pull/133 — מוזג 2026-11-26
