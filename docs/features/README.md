@@ -99,3 +99,4 @@ architecture, implementation notes, and tests.
 | מכסת שיעורים שבועית (שיעורים נוספים משותפים לכל הבית) | 🟢 done — מוזג ל-main | [status](./weekly-lesson-cap/status.md) |
 | בסיס ידע (KB) בפורמט OKF | 🟢 done — מוזג ל-main | [status](./knowledge-base/status.md) |
 | שתי תשובות — שני כפתורים | 🟢 done — מוזג ל-main | [status](./two-choice-buttons/status.md) |
+| תפריט פרופיל במפה (`/next/`) | 🟡 in design | [status](./kids-profile-menu/status.md) |
