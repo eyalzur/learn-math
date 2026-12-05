@@ -32,6 +32,9 @@ User decision, 2026-12-05: the four grades without a style get one — **ג׳ tr
 **Home**
 1. The home screen of `/next/` shows the map and, in the top-right corner, one button with the child's
    avatar. No greeting line, no grade buttons and no gear are on the home screen.
+   The map also shows which grade it is: the grade's name and style name in a sign in the grade's
+   colours, opposite the avatar (user, 2026-12-05: "the chosen class should appear on the class map").
+   The sign is not a button.
 2. The professor's bubble and every map behaviour from docs/features/school-world still work (opens at the
    bottom, building grows after a level-up, entering a lesson, resuming a lesson left half-way).
 3. The avatar button stays in the top-right corner while the map scrolls, is at least 44px to tap, and

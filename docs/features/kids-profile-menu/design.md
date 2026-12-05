@@ -57,6 +57,12 @@ choosing a place.
 
 All accents give ≥ 4.5:1 with white text and with the dark ink on the card colour.
 
+### Grade sign on the map
+User, 2026-12-05: "the chosen class should appear on the class map". A sign pinned to the top-left
+corner (opposite the avatar), in the grade's card colour with a 3px border in its accent: the grade
+("כיתה ז׳", bold, accent colour) and under it the style name ("מצפה כוכבים"). It stays put while the
+map scrolls. It is not a button: panels open only from the avatar.
+
 ## Copy
 - Avatar button (accessible name): "הפרופיל שלי"
 - Menu: "שלום, {שם}" · "עדכון פרופיל" · "בחירת כיתה" · "הגדרות" · "סגירה"
