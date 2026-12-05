@@ -9,7 +9,7 @@
 - [ ] Implementation — developer — not started
 - [ ] Tests — qa — not started
 
-**Current phase:** designer
+**Current phase:** designer — waiting for the user's approval of the preview (https://claude.ai/artifact/XVxivhuBPrfo3oJRrC2s7f)
 **Branch:** `feature/kids-profile-menu`
 **PR:** not opened yet
 
