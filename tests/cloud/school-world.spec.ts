@@ -61,10 +61,10 @@ test('M1/M2: the building follows the grade\'s style and the level; the sign sho
   }
 });
 
-test('M2: the header greets the child and has the four grades and ⚙️', async ({ browser }) => {
+test('M2: the header greets the child and has the eight grades and ⚙️', async ({ browser }) => {
   const kid = await linkedKid(browser);
   await expect(kid.getByText('שלום נועם!').first()).toBeVisible();
-  await expect(kid.getByRole('group', { name: 'בחירת כיתה' }).getByRole('button')).toHaveCount(4);
+  await expect(kid.getByRole('group', { name: 'בחירת כיתה' }).getByRole('button')).toHaveCount(8); // א׳–ח׳ (docs/features/all-grades-topics)
   // ⚙️ shows only when there is something to set (read-aloud needs speech support in the browser).
   const gear = kid.getByRole('button', { name: 'הגדרות' });
   if (await gear.count()) {
@@ -212,4 +212,21 @@ test('R4: nothing on the map or inside a topic says "בית ספר"', async ({ b
   await expect(kid.locator('.world')).not.toContainText(/בית ה?ספר|בתי ה?ספר/);
   await school(kid, PLUS100.title).click();
   await expect(kid.getByRole('dialog', { name: PLUS100.title })).not.toContainText(/בית ה?ספר|בתי ה?ספר/);
+});
+
+test('eight grades: the greeting stays, the grade row scrolls sideways, and the chosen grade is in view', async ({ browser }) => {
+  // docs/features/all-grades-topics — א׳–ח׳ no longer fit one phone row beside the greeting;
+  // the user's decision (2026-12-05) is a row that scrolls sideways, still one row.
+  const kid = await linkedKid(browser, 'כיתה ח׳');
+  await expect(kid.getByText('שלום נועם!').first()).toBeVisible();
+  const row = kid.getByRole('group', { name: 'בחירת כיתה' });
+  await expect(row.getByRole('button')).toHaveCount(8);
+  await expect(row.getByRole('button', { name: 'כיתה ח׳' })).toBeInViewport({ ratio: 1 });
+  const hello = (await kid.locator('.world-hello').boundingBox())!;
+  const grades = (await row.boundingBox())!;
+  expect(hello.width).toBeGreaterThan(80);
+  expect(Math.abs(hello.y - grades.y)).toBeLessThan(20); // same row
+  await row.getByRole('button', { name: 'כיתה א׳' }).click();
+  await expect(row.getByRole('button', { name: 'כיתה א׳' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(row.getByRole('button', { name: 'כיתה א׳' })).toBeInViewport({ ratio: 1 });
 });

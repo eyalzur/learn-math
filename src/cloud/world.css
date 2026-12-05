@@ -50,9 +50,13 @@
   border-radius: 0 0 18px 18px;
   box-shadow: 0 4px 14px rgba(63, 42, 79, 0.15);
 }
-.world-hello { flex: 1; display: flex; align-items: center; gap: 6px; font-size: 0.95rem; font-weight: 700; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.world-hello { flex: 1 0 auto; display: flex; align-items: center; gap: 6px; font-size: 0.95rem; font-weight: 700; min-width: 0; max-width: 45%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .world-avatar { flex: none; font-size: 1.3rem; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 2px 0 var(--w-path-edge); }
-.world-grades { display: flex; gap: 4px; flex: none; }
+/* Eight grades do not fit one phone row beside the greeting (docs/features/all-grades-topics):
+   the row scrolls sideways — user's decision, 2026-12-05 — and the chosen grade is scrolled
+   into view. Padding keeps the raised "on" button and its focus ring from being clipped. */
+.world-grades { display: flex; gap: 4px; flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 4px 2px; margin: -4px 0; }
+.world-grades::-webkit-scrollbar { display: none; }
 .world button { box-shadow: none !important; }
 .world-settings { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; font-size: 1.3rem; cursor: pointer; box-shadow: none !important; display: grid; place-items: center; flex: none; }
 .world:has(.world-professor) { padding-bottom: 200px; }
