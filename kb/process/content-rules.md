@@ -1,4 +1,16 @@
-# Content rules
+---
+type: Process
+title: "כללי תוכן כבדיקות — הערת ריוויו הופכת לכלל"
+description: "הערה על תוכן שמתארת תבנית (לא שאלה אחת) הופכת לכלל ב-RULES ב-tests/e2e/content.spec.ts, שרץ על כל השאלות; כלל שטועה מתקנים את הכלל, לא את התוכן."
+tags: [process, content, tests, review]
+x-kb-aliases: ["RULES", "content.spec", "כלל תוכן", "content rule"]
+status: stable
+sources:
+  - {resource: ../../tests/e2e/content.spec.ts}
+generated: {by: "claude-code/claude-opus-5-5", at: "2026-12-05T17:30:00Z"}
+---
+
+איך הפיצ'ר נבנה: [כללי תוכן שנאכפים](/features/content-rules.md). כאן: איך עובדים עם הכללים.
 
 The questions are reviewed by a human who reads them one at a time. That review is
 expensive and it is the only real quality signal this project has, so it must not
@@ -80,5 +92,5 @@ remembered — which is the same failure mode as the documentation that went sta
 as invisible.
 
 Making a failing check actually *block* a merge is a repository setting, not a file here —
-see the branch-protection note in `git-workflow.md`. Both **check** and **test** belong in
+see [branch-pr-merge](/process/branch-pr-merge.md). Both **check** and **test** belong in
 that list.

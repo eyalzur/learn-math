@@ -1,9 +1,9 @@
 ---
 type: Process
 title: "הרצת סקילי העיצוב (שיפור UI) בלי להתנגש בכללי הפרויקט"
-description: "איך מריצים app-design-system, motion-feedback-rewards ו-ui-ux-polish על שתי האפליקציות החדשות: היקף, ענף, מה אסור לשנות, ומה דורש החלטה של המשתמש."
+description: "איך מריצים את סקילי העיצוב המשותפים (app-designer ← app-design-system, motion-feedback-rewards, design-loop) על שתי האפליקציות החדשות: היקף, ענף, מה אסור לשנות, ומה דורש החלטה של המשתמש."
 tags: [process, design, ui, polish, skills]
-x-kb-aliases: ["ui-ux-polish", "שיפור UI", "app-design-system", "motion-feedback-rewards", "סקילי עיצוב"]
+x-kb-aliases: ["ui-ux-polish", "design-loop", "שיפור UI", "app-design-system", "motion-feedback-rewards", "סקילי עיצוב"]
 status: draft
 generated: {by: "claude/sonnet-5-5", at: "2026-11-27T22:00:00Z"}
 ---
@@ -34,6 +34,6 @@ generated: {by: "claude/sonnet-5-5", at: "2026-11-27T22:00:00Z"}
 # איך מריצים (הסשן החדש)
 1. `/resume-proj`, ולוודא ש-#137 ממוזג.
 2. ענף `feature/ui-polish-two-apps` מ-`origin/main`, תיעוד ב-`docs/features/ui-polish-two-apps/` (status.md + שורה ב-README), גרסה מועלית.
-3. `app-design-system` (עם ההוראה למעלה: להרחיב, לא להחליף), ואז `motion-feedback-rewards` במצב "משוב ותנועה בלבד, תגמולים כהצעה", ואז `ui-ux-polish` (עד 3 סבבים).
+3. מתחילים מ-`app-designer` (נקודת הכניסה המשותפת), והוא מפעיל: `app-design-system` (עם ההוראה למעלה: להרחיב, לא להחליף), אחריו `motion-feedback-rewards` במצב "משוב ותנועה בלבד, תגמולים כהצעה", ואחריו `design-loop` במצב polish (עד 3 סבבים, עם הסוכן `ux-ui-reviewer`). מאז 2026-12-05 `ui-ux-polish` לא קיים, ו-`design-loop` מחליף אותו ([החלטה](/decisions/one-skill-per-role.md)).
 4. אחרי כל סבב: בדיקות. בסוף: PR, ובקשת ריוויו בארבעת השדות עם תצוגה מקדימה מרכיבי האפליקציה האמיתיים (לא רק דו"ח הסקיל).
 5. לא ממזגים בלי אישור.

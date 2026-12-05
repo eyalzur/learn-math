@@ -29,3 +29,22 @@ done — מוזג ל-`main`
 
 ## Blockers
 אין. אין שינוי ב-`src/`, לכן אין צורך בהעלאת גרסה ואין השפעה על האתר החי.
+
+## Revision 3 — skill אחד לכל תפקיד — 2026-12-05
+החלטת המשתמש: "we should have one skill per role, but the specific app KB gives the agent/skill role its context", וגם "Everything in one go, in PR #150".
+- [x] ה-skills המשותפים ב-`~/.claude/skills/`:
+  - חדשים: `feature`, `tech-lead`, `developer`, `qa`, `merge-pr`, `review-ready`, וגם `feature/references/principles.md`;
+  - שכבר היו, ונוסף להם שלב pipeline: `product-manager` ו-`app-designer`.
+- [x] נמחקו מהפרויקט:
+  - ה-skills `designer`, `tech-lead`, `developer`, `qa`, `feature`, `merge-pr`, `review-ready`, `product-manager`, `ui-ux-polish`, `app-design-system`, `motion-feedback-rewards`;
+  - התיקייה `_shared/`;
+  - הסוכן `ux-ui-reviewer`;
+  - `scripts/install-user-skills.sh`.
+- [x] מה שייחודי לפרויקט עבר ל-`kb/process/`:
+  - `pipeline`: התבניות, פורמט `status.md` והאינדקס;
+  - `branch-pr-merge`: גרסה, CI ו-PR;
+  - `run-tests`;
+  - `review-request`;
+  - `content-rules` (חדש).
+  - ההחלטה נמצאת ב-`kb/decisions/one-skill-per-role.md`.
+- נשארו בפרויקט: `status` ו-`resume-proj`, שהם כלים של הפרויקט הזה, וגם כלי Gemini ו-Stitch שעוד לא ב-git.

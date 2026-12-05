@@ -1,6 +1,6 @@
 # DESIGN — לומדים חשבון (שתי האפליקציות)
 
-מקור האמת לעיצוב. נקרא על ידי `motion-feedback-rewards`, `ui-ux-polish` והסוקר. מפורט לכל מסך: `docs/design/` (מסכים קיימים) ו-`docs/features/ui-polish-two-apps/`.
+מקור האמת לעיצוב. נקרא על ידי סקילי העיצוב המשותפים (`app-designer`, `motion-feedback-rewards`, `design-loop`) והסוקר `ux-ui-reviewer`. מפורט לכל מסך: `docs/design/` (מסכים קיימים) ו-`docs/features/ui-polish-two-apps/`.
 
 ## כיוון אסתטי: מרחיבים, לא מחליפים
 שתי האפליקציות כבר מוגדרות ונבדקות בשטח. הכיוון הנבחר הוא להעמיק את הקיים, לא להחליף פלטה או פונט.
