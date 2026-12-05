@@ -67,7 +67,7 @@ async function finishOnScreen(kid: Page, right: number, level?: number) {
 test('M1: the home screen has a grade row; choosing another grade shows its topics, and reopening returns to it', async ({ browser }) => {
   const { kid } = await linkedKid(browser);
   const row = kid.getByRole('group', { name: 'בחירת כיתה' });
-  await expect(row.getByRole('button')).toHaveCount(4);
+  await expect(row.getByRole('button')).toHaveCount(8); // א׳–ח׳ (docs/features/all-grades-topics)
   await expect(row.getByRole('button', { name: 'כיתה ב׳' })).toHaveAttribute('aria-pressed', 'true');
   await expect(card(kid, 'חיבור עד 100')).toBeVisible();
   await row.getByRole('button', { name: 'כיתה ו׳' }).click();
@@ -84,7 +84,8 @@ test('M1: the home screen has a grade row; choosing another grade shows its topi
 test('M1: a child not linked yet can switch grade too; the topics stay locked', async ({ page }) => {
   await createKidProfile(page, 'לבד', 'כיתה א׳');
   await page.getByRole('group', { name: 'בחירת כיתה' }).getByRole('button', { name: 'כיתה ח׳' }).click();
-  await expect(card(page, 'משוואות')).toBeDisabled();
+  // Exact title: "משוואות" is also inside "מערכת של שתי משוואות" (docs/features/all-grades-topics).
+  await expect(page.getByRole('button', { name: 'משוואות, נעול', exact: true })).toBeDisabled();
   await expect(page.getByText('הקלידו את הקוד של ההורים')).toBeVisible();
   await expect(page.getByText(/רמה (קלה|בינונית|קשה)/)).toHaveCount(0);
 });

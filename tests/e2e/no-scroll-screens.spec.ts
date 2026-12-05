@@ -27,12 +27,17 @@ async function fitsWithoutScrolling(page: Page) {
   expect(scrollHeight, `page scrollHeight (${scrollHeight}) should not exceed the viewport (${viewport})`).toBeLessThanOrEqual(viewport);
 }
 
-test("TopicPicker fits without scrolling for a grade with the most topics (ח, 7 topics)", async ({ page }) => {
+// The grade and topic screens no longer fit one phone screen: 8 grades and up to 13 topics
+// a grade (docs/features/all-grades-topics). The user's decision, 2026-12-05: these two
+// screens of this app simply scroll until the app is replaced by /next/ — so what is
+// checked here is that the last topic can still be reached, not that the page fits.
+test("TopicPicker in the grade with the most topics (ו, 13): the last topic can be reached", async ({ page }) => {
   await page.goto("/learn-math/");
-  await createAndSelectStudent(page, "8");
-  await page.locator(".grade-card").nth(3).click(); // grade ח — 7 topics, the most of any grade
-  await expect(page.locator(".topic-card")).toHaveCount(7);
-  await fitsWithoutScrolling(page);
+  await createAndSelectStudent(page, "6");
+  await page.locator(".grade-card-6").click();
+  await expect(page.locator(".topic-card")).toHaveCount(13);
+  await page.locator(".topic-card").last().scrollIntoViewIfNeeded();
+  await expect(page.locator(".topic-card").last()).toBeInViewport();
 });
 
 test("StudentPicker fits without scrolling for 5 students", async ({ page }) => {
@@ -49,10 +54,7 @@ test("StudentPicker fits without scrolling for 5 students", async ({ page }) => 
 test("StudentPicker and TopicPicker still fit at today's real scale (regression guard)", async ({ page }) => {
   await page.goto("/learn-math/");
   await fitsWithoutScrolling(page); // empty StudentPicker
-  await createAndSelectStudent(page, "1");
-  await fitsWithoutScrolling(page); // GradePicker
-  await page.locator(".grade-card").first().click();
-  await fitsWithoutScrolling(page); // TopicPicker, grade א — 5 topics
+  // GradePicker and TopicPicker are no longer held to one screen — see the test above.
 });
 
 test("History never requires scrolling the whole page, however many records have piled up — only its own list scrolls, and the header stays put", async ({
@@ -78,7 +80,7 @@ test("History never requires scrolling the whole page, however many records have
   }, studentId);
 
   await page.reload();
-  await page.locator(".grade-card").nth(2).click(); // grade ו
+  await page.locator(".grade-card").nth(5).click(); // grade ו
   await page.locator(".history-link").click();
   await expect(page.locator(".history-row")).toHaveCount(25);
 
@@ -116,7 +118,7 @@ test("History's empty state is unaffected by the new scrolling region", async ({
 test("Practice screen with a figure (grade ח angles) fits one phone screen — the figure shrinks, the keypad stays visible", async ({ page }) => {
   await page.goto("/learn-math/");
   await createAndSelectStudent(page, "8");
-  await page.locator(".grade-card").nth(3).click();
+  await page.locator(".grade-card").nth(7).click();
   await page.locator(".topic-card", { hasText: "זוויות" }).click();
   const skip = page.getByRole("button", { name: "דלג לתרגול" }).first();
   if (await skip.count()) await skip.click();

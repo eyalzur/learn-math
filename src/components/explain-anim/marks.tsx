@@ -52,7 +52,7 @@ export function Flag({ sc, v, tone, on, below = false }: { sc: Scale; v: number;
     <g opacity={Math.min(1, on * 2)} transform={`translate(0 ${(1 - Math.min(1, on)) * 12 * d})`}>
       <path className={`na-pin ${tone}`} d={`M ${cx} ${LINE_Y + 4 * d} V ${LINE_Y + 30 * d}`} />
       <rect className={`na-flag ${tone}`} x={cx - 13} y={flagY} width={26} height={20} rx={6} />
-      <text className="na-flagtext" x={cx} y={flagY + 15}>{v}</text>
+      <text className="na-flagtext" x={cx} y={flagY + 15}>{v < 0 ? `−${-v}` : v}</text>
     </g>
   );
 }

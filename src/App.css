@@ -201,6 +201,25 @@
   color: #7c3aed;
 }
 
+/* The four grades added by docs/features/all-grades-topics: four more hues from the same
+   family, still away from green and red for the reason above. Grades 6 and 8 keep the
+   default letter colour they have always had. */
+.grade-card-3 .grade-card-letter {
+  color: #0891b2;
+}
+
+.grade-card-4 .grade-card-letter {
+  color: #c026d3;
+}
+
+.grade-card-5 .grade-card-letter {
+  color: #d97706;
+}
+
+.grade-card-7 .grade-card-letter {
+  color: #4f46e5;
+}
+
 /* Only meaningful inside CreateStudentDialog, where a grade card is a persistent choice
    rather than a one-shot navigation (GradePicker itself never needs a "selected" look —
    picking a grade there just goes somewhere). */
@@ -3030,4 +3049,59 @@ body:has(
   display: flex;
   justify-content: center;
   margin: 12px 0;
+}
+
+/* ---- fraction and minus keys (docs/features/all-grades-topics/) ----
+   A fraction being typed shows stacked: numerator, line, denominator. The box still being
+   filled (the denominator — the numerator is always typed first) gets a dashed outline.
+   Left to right like every typed answer. */
+.answer-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 18px;
+  font-size: 22px;
+  line-height: 1.1;
+  direction: ltr;
+  box-sizing: border-box;
+}
+
+.answer-frac-bar {
+  display: block;
+  width: 100%;
+  min-width: 40px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: var(--text-h);
+}
+
+.answer-frac-num,
+.answer-frac-den {
+  min-width: 30px;
+  min-height: 1.1em;
+  text-align: center;
+  border-radius: 6px;
+}
+
+.answer-frac-den.active {
+  outline: 2px dashed var(--accent);
+  outline-offset: 1px;
+}
+
+.number-pad-fraction,
+.number-pad-minus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.answer-note {
+  margin: 6px 0 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--accent);
 }

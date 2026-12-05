@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-05
+
+* **Update** no-scroll-screens, two-apps-kids-and-parents — old app removal
+* **Creation** all-grades-topics — 57 topics, 8 grades, fraction/minus keys
+
 ## 2026-12-04
 
 * **Update** grade1-explain-animations — vertical replaced, tens/crossing-ten content decisions

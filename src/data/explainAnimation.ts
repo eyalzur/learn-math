@@ -1,6 +1,7 @@
 import type { Question } from "./curriculum";
 import { clockFace } from "./clockFace";
 import { readShapeQuestion, type ShapeQuestion } from "./shapeFacts";
+import { moreDen, moreResult, validMore, type MoreAnimation } from "./moreAnim";
 
 /**
  * Which explanation animation a question gets — plain numbers only, no React, so it can be
@@ -44,7 +45,8 @@ export type ExplainAnimation =
   | { kind: "pie"; parts: 2 | 4; wholes: number }
   | { kind: "halfTens"; n: number }
   | { kind: "pairs"; n: number; want: "even" | "odd" }
-  | { kind: "sequence"; terms: number[]; gap: number };
+  | { kind: "sequence"; terms: number[]; gap: number }
+  | MoreAnimation;
 
 const inRange = (lo: number, hi: number, ...ns: number[]) => ns.every((n) => Number.isInteger(n) && n >= lo && n <= hi);
 
@@ -54,8 +56,22 @@ export function explainAnimation(question: Question): ExplainAnimation | null {
   const n = (question.prompt.match(/\d+/g) ?? []).map(Number);
   // A generator that knows its picture says so (word problems, money, sequences).
   const anim = question.anim ?? (style ? pick(style, n, question.answer) ?? pickGrade2(style, question, n) : null);
-  return anim && valid(anim, question.answer) ? anim : null;
+  if (!anim) return null;
+  // An answer typed as a fraction is checked by value: the picture's numerator over the
+  // denominator it counts in must equal the fraction (docs/features/all-grades-topics/).
+  if (question.answerFraction) {
+    const [n, d] = question.answerFraction;
+    const r = isMoreKind(anim) ? moreResult(anim) : null;
+    return r !== null && validMore(anim as MoreAnimation, r) && r * d === n * moreDen(anim as MoreAnimation) ? anim : null;
+  }
+  return valid(anim, question.answer) ? anim : null;
 }
+
+/** True for the kinds of docs/features/all-grades-topics (moreAnim.ts). */
+function isMoreKind(a: ExplainAnimation): a is MoreAnimation {
+  return MORE_KINDS.has(a.kind);
+}
+const MORE_KINDS = new Set<string>(["fracOf", "fracEquiv", "fracAdd", "fracMixed", "fracMul", "fracDiv", "fracCompare"]);
 
 function pickGrade2(style: string, question: Question, n: number[]): ExplainAnimation | null {
   const p = question.prompt;
@@ -137,5 +153,6 @@ function valid(a: ExplainAnimation, answer: number): boolean {
       const t = a.terms, step = t[1] - t[0];
       return t.length === 5 && inRange(0, 100, ...t) && step !== 0 && t.every((v, i) => i === 0 || v - t[i - 1] === step) && inRange(0, 4, a.gap) && answer === t[a.gap];
     }
+    default: return validMore(a, answer);
   }
 }

@@ -41,7 +41,7 @@ import type { Question } from "../../src/data/curriculum";
 // Every student now picks a grade first (docs/features/any-grade-any-student) — this file
 // only ever uses these two keys to mean "grade ו׳, third card" / "grade ח׳, fourth card",
 // not real roster identities any more (docs/features/manage-students removed those).
-const GRADE_CARD_INDEX: Record<string, number> = { "רותם": 2, "עומר": 3 };
+const GRADE_CARD_INDEX: Record<string, number> = { "רותם": 5, "עומר": 7 }; // grades א׳–ח׳ in order: ו׳ is 6th, ח׳ 8th
 
 async function open(page: Page, student: string, topic: string) {
   await page.goto("/learn-math/");

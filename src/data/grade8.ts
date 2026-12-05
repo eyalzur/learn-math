@@ -1,5 +1,7 @@
 import type { Topic } from "./curriculum";
 import { level } from "./level";
+import { GRADE8_MORE } from "./more/grade8More";
+import { topicOf } from "./more/topicOf";
 import {
   generateExpressionsQuestion,
   nextExpressionsDifficulty,
@@ -427,4 +429,6 @@ export const grade8Topics: Topic[] = [
       ]),
     ],
   },
+  // The topics added by docs/features/all-grades-topics, after the existing ones.
+  ...GRADE8_MORE.map(topicOf),
 ];

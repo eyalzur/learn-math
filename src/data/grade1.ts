@@ -1,5 +1,7 @@
 import type { StyledQuestion, Topic } from "./curriculum";
 import { level } from "./level";
+import { GRADE1_MORE } from "./more/grade1More";
+import { topicOf } from "./more/topicOf";
 import {
   generateAdd10Question,
   nextAdd10Difficulty,
@@ -266,4 +268,6 @@ export const grade1Topics: Topic[] = [
       ] satisfies readonly StyledQuestion[]),
     ],
   },
+  // The topics added by docs/features/all-grades-topics, after the existing ones.
+  ...GRADE1_MORE.map(topicOf),
 ];

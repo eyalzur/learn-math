@@ -95,7 +95,7 @@ test("the lesson screen shows the same animation, before any answer", async ({ p
 test("a grade without animations is unchanged: no animation block", async ({ page }) => {
   // Grade 2 got its own animations (grade2-explain-animations); grade ו׳ (third card) has none.
   await start(page);
-  await page.locator(".grade-card").nth(2).click();
+  await page.locator(".grade-card").nth(5).click();
   await page.locator(".topic-card").first().click();
   await page.getByRole("button", { name: "דלג לתרגול →" }).click();
   const styles = page.locator(".style-card");

@@ -1,5 +1,7 @@
 import type { Topic } from "./curriculum";
 import { level } from "./level";
+import { GRADE6_MORE } from "./more/grade6More";
+import { topicOf } from "./more/topicOf";
 import {
   generateFractionsQuestion,
   nextFractionsDifficulty,
@@ -366,4 +368,6 @@ export const grade6Topics: Topic[] = [
       ]),
     ],
   },
+  // The topics added by docs/features/all-grades-topics, after the existing ones.
+  ...GRADE6_MORE.map(topicOf),
 ];

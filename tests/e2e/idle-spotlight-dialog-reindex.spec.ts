@@ -23,7 +23,7 @@ test("every grade-card inside the create-student dialog gets its own distinct --
   await page.locator(".student-card-add").click();
 
   const cards = page.locator(".create-student-backdrop .grade-card");
-  await expect(cards).toHaveCount(4);
+  await expect(cards).toHaveCount(8); // grades א׳–ח׳ (docs/features/all-grades-topics)
 
   await expect(async () => {
     const indices = await cards.evaluateAll((els) =>

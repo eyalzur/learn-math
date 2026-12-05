@@ -16,6 +16,17 @@ import { GRADE_ART, SCHOOL_ART, topicGlyph, type Art } from "./worldArt";
 
 const artOf = (gradeId: string): Art => GRADE_ART[gradeId] ?? SCHOOL_ART;
 
+/** Scrolls the grade row (only the row, never the page — the map keeps its own scroll) so the
+ *  chosen grade's button is in view: eight grades do not fit one phone row. */
+function showChosenGrade(button: HTMLButtonElement | null) {
+  const row = button?.parentElement;
+  if (!button || !row || row.scrollWidth <= row.clientWidth) return;
+  const b = button.getBoundingClientRect();
+  const r = row.getBoundingClientRect();
+  if (b.left < r.left) row.scrollLeft -= r.left - b.left + 8;
+  else if (b.right > r.right) row.scrollLeft += b.right - r.right + 8;
+}
+
 export interface WorldLesson {
   at: string;
   level: LevelIndex | null;
@@ -214,7 +225,7 @@ export function SchoolWorld({ name, greeting, avatarEmoji, grades, gradeId, onGr
         </span>
         <div className="world-grades" role="group" aria-label="בחירת כיתה">
           {grades.map((g) => (
-            <button key={g.id} type="button" className={g.id === gradeId ? "on" : ""} aria-pressed={g.id === gradeId} aria-label={g.label} onClick={() => onGrade(g.id)}>
+            <button key={g.id} type="button" className={g.id === gradeId ? "on" : ""} ref={g.id === gradeId ? showChosenGrade : undefined} aria-pressed={g.id === gradeId} aria-label={g.label} onClick={() => onGrade(g.id)}>
               {g.letter}
             </button>
           ))}

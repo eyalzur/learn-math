@@ -150,7 +150,7 @@ test("a newly created student can still practise in any grade, not just their us
 }) => {
   await freshStart(page);
   await createAndSelectStudent(page, "8");
-  await expect(page.locator(".grade-card")).toHaveCount(4);
+  await expect(page.locator(".grade-card")).toHaveCount(8); // grades א׳–ח׳ (docs/features/all-grades-topics)
   await page.locator(".grade-card-1").click();
   await expect(page.locator(".topic-card").first()).toBeVisible();
 });

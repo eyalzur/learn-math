@@ -43,7 +43,7 @@ import { createAndSelectStudent } from "./helpers/selectStudent";
 // Every student picks a grade first (docs/features/any-grade-any-student) — ח׳ is the
 // fourth grade card (same index used throughout the suite, e.g. topics-all-grades.spec.ts,
 // more-diagrams-wave2.spec.ts).
-const OMER_GRADE_CARD_INDEX = 3;
+const OMER_GRADE_CARD_INDEX = 7; // grade ח׳ — the 8th card of א׳–ח׳
 const TOPIC_TITLE = "זוויות וחפיפת משולשים";
 
 async function open(page: Page) {
@@ -209,7 +209,7 @@ test.beforeEach(async ({ page }) => {
 
 test("appears in Omer's grade-8 topic list alongside the six existing topics", async ({ page }) => {
   await openOmerTopics(page);
-  await expect(page.locator(".topic-card")).toHaveCount(7);
+  await expect(page.locator(".topic-card")).toHaveCount(12); // 7, + 5 from docs/features/all-grades-topics
   await expect(page.locator(".topic-card", { hasText: TOPIC_TITLE })).toHaveCount(1);
 });
 

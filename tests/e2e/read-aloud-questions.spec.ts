@@ -222,7 +222,7 @@ test("the setting belongs to the student, not the device", async ({ page }) => {
   await page.getByRole("button", { name: "← החלף תלמיד" }).click();
   await createAndSelectStudent(page);
   // Every student now picks a grade first (docs/features/any-grade-any-student).
-  await page.locator(".grade-card").nth(2).click(); // grade ו׳
+  await page.locator(".grade-card").nth(5).click(); // grade ו׳
   expect(await readAloudState(page)).toBe("false");
 
   // And the first child's choice is still there — the read-aloud setting, that is; her

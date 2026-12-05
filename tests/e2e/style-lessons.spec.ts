@@ -29,7 +29,7 @@ async function openTopic(page: Page, student: number, topic: number) {
   await createAndSelectStudent(page);
   // Every student picks a grade first (docs/features/any-grade-any-student) — grade א׳
   // (first card) for MIKA's topics above, grade ו׳ (third card) for ROTEM's.
-  await page.locator(".grade-card").nth(student === MIKA ? 0 : 2).click();
+  await page.locator(".grade-card").nth(student === MIKA ? 0 : 5).click();
   await page.locator(".topic-card").nth(topic).click();
   await page.getByRole("button", { name: "דלג לתרגול →" }).click();
 }
