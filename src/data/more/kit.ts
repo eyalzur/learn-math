@@ -23,6 +23,10 @@ export interface QDef {
   analogy: string;
   anim: ExplainAnimation;
   choices?: readonly [number, number];
+  /** The answer typed as a fraction, numerator and denominator (`answer` is then n / d). */
+  frac?: readonly [number, number];
+  /** Only for "צמצמו" questions: an equal fraction that is not in lowest terms is wrong. */
+  simplest?: true;
 }
 
 export interface TopicDef {
@@ -34,6 +38,9 @@ export interface TopicDef {
   /** One line per tier, for the preview and the docs: what the tier asks. */
   tierNotes: [string, string, string];
   tiers: [(rng: Rng) => QDef, (rng: Rng) => QDef, (rng: Rng) => QDef];
+  /** The extra key on the number pad, for every question of the topic: a fraction key, or
+   *  a minus key. Absent = the decimal point, as everywhere else. */
+  pad?: "fraction" | "minus";
 }
 
 /** Math inside a Hebrew sentence: isolated, left to right. */
@@ -62,7 +69,18 @@ export function generatorOf(def: TopicDef) {
   return (difficulty: number, rng: Rng = Math.random): Question =>
     withoutLeakingHints(() => {
       const tier = def.tiers[Math.max(1, Math.min(3, Math.round(difficulty))) - 1];
-      const q = tier(rng);
-      return { id: freshId(rng), topic: def.title, style: def.style, ...q };
+      const { frac: f, simplest, ...q } = tier(rng);
+      // A prompt with no Hebrew is shown as it is, left to right (Practice.tsx renders only
+      // Hebrew prompts through the backtick splitter) — so its backticks must go.
+      if (!/[\u0590-\u05FF]/.test(q.prompt)) q.prompt = q.prompt.replace(/`/g, "");
+      return {
+        id: freshId(rng),
+        topic: def.title,
+        style: def.style,
+        ...q,
+        ...(f ? { answer: f[0] / f[1], answerFraction: f } : {}),
+        ...(simplest ? { simplest: true } : {}),
+        ...(def.pad ? { pad: def.pad } : {}),
+      };
     });
 }

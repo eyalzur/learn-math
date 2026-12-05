@@ -1,4 +1,12 @@
 import type { Question, Topic } from "./curriculum";
+import { GRADE1_MORE } from "./more/grade1More";
+import { GRADE2_MORE } from "./more/grade2More";
+import { GRADE3 } from "./more/grade3";
+import { GRADE4 } from "./more/grade4";
+import { GRADE5 } from "./more/grade5";
+import { GRADE6_MORE } from "./more/grade6More";
+import { GRADE7 } from "./more/grade7";
+import { GRADE8_MORE } from "./more/grade8More";
 
 /**
  * What kind of exercise a question is — the unit a lesson is taught in.
@@ -72,6 +80,13 @@ export const STYLE_META: Record<string, { title: string }> = {
   halves: { title: "חצי ורבע" },
   word100: { title: "בעיות מילוליות עד 100" },
   parity: { title: "זוגי, אי-זוגי וסדרות" },
+
+  // The 57 topics of docs/features/all-grades-topics — one style each, named as the topic
+  // (decided with the topic list), so no picker ever shows them. Ids checked unique by
+  // tests/unit/allGradesTopics.test.ts.
+  ...Object.fromEntries(
+    [...GRADE1_MORE, ...GRADE2_MORE, ...GRADE3, ...GRADE4, ...GRADE5, ...GRADE6_MORE, ...GRADE7, ...GRADE8_MORE].map((d) => [d.style, { title: d.title }]),
+  ),
 };
 
 /**

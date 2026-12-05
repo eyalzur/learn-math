@@ -189,8 +189,10 @@ function reduceQ(rng: Rng): QDef {
   const d = pick([2, 3, 4, 5], rng), n = randInt(1, d - 1, rng), k = randInt(2, 4, rng);
   if (gcd(n, d) > 1) return reduceQ(rng);
   return {
-    prompt: `צמצמו: ${bt(`${n * k}/${d * k} = ?/${d}`)}`,
-    answer: n,
+    prompt: `צמצמו עד הסוף: ${bt(`${n * k}/${d * k}`)}`,
+    answer: n / d,
+    frac: [n, d],
+    simplest: true,
     hints: ["מצמצמים — מחלקים את המונה ואת המכנה באותו מספר", `המכנה קטן פי ${bt(k)}: ${bt(`${d * k} ÷ ${k} = ${d}`)}`],
     steps: [{ label: `מחלקים ב-${k}:`, math: `${n * k}/${d * k} = ${n}/${d}` }],
     analogy: "כמו לאסוף כמה פרוסות קטנות לפרוסה אחת גדולה — הכמות לא משתנה",
@@ -204,18 +206,19 @@ function compareQ(rng: Rng): QDef {
   const den = (a[1] * b[1]) / gcd(a[1], b[1]);
   const A = (a[0] * den) / a[1], B = (b[0] * den) / b[1];
   return {
-    prompt: `מה גדול יותר: ${bt(frac(a[0], a[1]))} או ${bt(frac(b[0], b[1]))}? הרחיבו את שניהם למכנה ${den}, וכתבו את המונה של הגדול.`,
-    answer: Math.max(A, B),
+    prompt: `מה גדול יותר: ${bt(frac(a[0], a[1]))} או ${bt(frac(b[0], b[1]))}? כתבו את השבר הגדול.`,
+    answer: A > B ? a[0] / a[1] : b[0] / b[1],
+    frac: A > B ? a : b,
     hints: ["באותו מכנה — השבר עם המונה הגדול יותר גדול יותר", `${bt(`${a[0]}/${a[1]} = ?/${den}`)}`],
-    steps: [{ label: "מרחיבים:", math: `${a[0]}/${a[1]} = ${A}/${den},  ${b[0]}/${b[1]} = ${B}/${den}` }, { label: "המונה הגדול:", math: String(Math.max(A, B)) }],
+    steps: [{ label: `מרחיבים למכנה ${den}:`, math: `${a[0]}/${a[1]} = ${A}/${den},  ${b[0]}/${b[1]} = ${B}/${den}` }, { label: "הגדול:", math: A > B ? `${a[0]}/${a[1]}` : `${b[0]}/${b[1]}` }],
     analogy: "להשוות פרוסות מעוגות שונות — קודם חותכים את שתיהן לפרוסות באותו גודל",
     anim: { kind: "fracCompare", a, b, den },
   };
 }
 
 export const fracEquivalent: TopicDef = {
-  id: "g4-fraceq", grade: "4", title: "שברים: השוואה, הרחבה וצמצום", style: "fracEquiv",
-  tierNotes: ["הרחבה: 2/3 = ?/12", "צמצום: 6/8 = ?/4", "השוואה דרך מכנה משותף"],
+  id: "g4-fraceq", grade: "4", title: "שברים: השוואה, הרחבה וצמצום", style: "fracEquiv", pad: "fraction",
+  tierNotes: ["הרחבה: 2/3 = ?/12", "צמצום עד הסוף: 6/8", "השוואה — כותבים את השבר הגדול"],
   tiers: [expandQ, (rng) => oneOf(rng, reduceQ, expandQ), (rng) => oneOf(rng, compareQ, reduceQ)],
 };
 
@@ -226,12 +229,13 @@ function sameDen(rng: Rng, op: "+" | "-"): QDef {
   let a = randInt(1, d - 1, rng), b = randInt(1, d - 1, rng);
   if (op === "+" && a + b > d) b = randInt(1, d - a, rng) || 1;
   if (op === "-" && b >= a) [a, b] = [Math.max(a, b) + (a === b ? 1 : 0), Math.min(a, b)];
-  if (a > d || (op === "+" && a + b > d) || a === b) return sameDen(rng, op);
+  if (a > d || (op === "+" && a + b >= d) || a === b) return sameDen(rng, op);
   const r = op === "+" ? a + b : a - b;
   const sign = op === "+" ? "+" : "−";
   return {
-    prompt: `${bt(`${a}/${d} ${sign} ${b}/${d} = ?/${d}`)}`,
-    answer: r,
+    prompt: `${bt(`${a}/${d} ${sign} ${b}/${d} = ?`)}`,
+    answer: r / d,
+    frac: [r, d],
     hints: [`כשהמכנה זהה — החלקים באותו גודל. ${op === "+" ? "מחברים" : "מחסירים"} רק את המונים`, `${bt(`${a} ${sign} ${b}`)}`],
     steps: [{ label: "המונים:", math: `${a} ${sign} ${b} = ${r}` }, { label: "התשובה:", math: `${r}/${d}` }],
     analogy: op === "+" ? `${a} פרוסות ועוד ${b} פרוסות מאותה עוגה — כמה פרוסות?` : `היו ${a} פרוסות ואכלו ${b} — כמה פרוסות נשארו?`,
@@ -242,8 +246,9 @@ function sameDen(rng: Rng, op: "+" | "-"): QDef {
 function mixedToImproper(rng: Rng): QDef {
   const d = randInt(2, 8, rng), w = randInt(1, 4, rng), n = randInt(1, d - 1, rng);
   return {
-    prompt: `${bt(`${w} ${n}/${d} = ?/${d}`)}`,
-    answer: w * d + n,
+    prompt: `כתבו כשבר אחד: ${bt(`${w} ${n}/${d}`)}`,
+    answer: (w * d + n) / d,
+    frac: [w * d + n, d],
     hints: [`בכל שלם יש ${bt(d)} חלקים`, `${bt(`${w} × ${d}`)}, ועוד ${bt(n)}`],
     steps: [{ label: "השלמים בחלקים:", math: `${w} × ${d} = ${w * d}` }, { label: "ועוד:", math: `${w * d} + ${n} = ${w * d + n}` }],
     analogy: `${w} חפיסות שוקולד שלמות של ${d} ריבועים, ועוד ${n} ריבועים`,
@@ -264,8 +269,8 @@ function improperToWhole(rng: Rng): QDef {
 }
 
 export const mixedFractions: TopicDef = {
-  id: "g4-mixed", grade: "4", title: "שברים מעורבים, וחיבור וחיסור במכנה זהה", style: "fracMixed",
-  tierNotes: ["חיבור במכנה זהה", "חיסור במכנה זהה, ומעורב → מדומה", "מדומה → כמה שלמים"],
+  id: "g4-mixed", grade: "4", title: "שברים מעורבים, וחיבור וחיסור במכנה זהה", style: "fracMixed", pad: "fraction",
+  tierNotes: ["חיבור במכנה זהה — כותבים את השבר", "חיסור במכנה זהה, ומעורב → שבר אחד", "מדומה → כמה שלמים"],
   tiers: [(rng) => sameDen(rng, "+"), (rng) => oneOf(rng, (r) => sameDen(r, "-"), mixedToImproper), (rng) => oneOf(rng, improperToWhole, mixedToImproper, (r) => sameDen(r, "-"))],
 };
 

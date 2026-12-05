@@ -8,10 +8,10 @@
 - [x] Product spec — product-manager — 2026-12-05
 - [x] Design — designer — 2026-12-05
 - [x] Architecture — tech-lead — 2026-12-05
-- [ ] Implementation — developer
+- [x] Implementation — developer — 2026-12-05
 - [ ] Tests — qa
 
-**Current phase:** implementation
+**Current phase:** qa
 **Branch:** `feature/all-grades-topics`
 **PR:** not opened yet
 

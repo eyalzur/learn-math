@@ -278,6 +278,22 @@ export function moreResult(a: MoreAnimation): number | null {
 }
 
 /** True when the animation ends on the answer and stays in what its picture can draw. */
+/**
+ * The denominator a fraction animation's result is counted in — `moreResult` gives the
+ * numerator over this. 1 for every kind whose result is a plain number. Lets a question
+ * whose answer is typed as a fraction (`answerFraction`) be checked by value: the picture
+ * of 6/8 → 3/4 ends on 3 quarters, the picture of 3/4 vs 5/8 ends on 6 eighths.
+ */
+export function moreDen(a: MoreAnimation): number {
+  switch (a.kind) {
+    case "fracEquiv": return a.toDen;
+    case "fracAdd": case "fracCompare": return a.den;
+    case "fracMixed": return a.ask === "num" ? a.f[1] : 1;
+    case "fracMul": return a.a[1] * a.b[1];
+    default: return 1;
+  }
+}
+
 export function validMore(a: MoreAnimation, answer: number): boolean {
   const r = moreResult(a);
   if (r === null || r6(r) !== r6(answer)) return false;

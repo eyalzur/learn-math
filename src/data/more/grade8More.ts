@@ -38,7 +38,7 @@ function systemElim(rng: Rng): QDef {
 }
 
 export const systems8: TopicDef = {
-  id: "g8-system", grade: "8", title: "מערכת של שתי משוואות", style: "systems",
+  id: "g8-system", grade: "8", title: "מערכת של שתי משוואות", style: "systems", pad: "minus",
   tierNotes: ["שני ישרים — x של נקודת המפגש", "y של נקודת המפגש", "שיטת החיבור: x + y ו-x − y"],
   tiers: [(rng) => systemLines(rng, false), (rng) => systemLines(rng, true), (rng) => oneOf(rng, systemElim, (r) => systemLines(r, rng() < 0.5))],
 };
@@ -75,7 +75,7 @@ function ineqQ(rng: Rng, kind: 1 | 2 | 3): QDef {
 }
 
 export const inequalities8: TopicDef = {
-  id: "g8-ineq", grade: "8", title: "אי-שוויונות", style: "inequalities",
+  id: "g8-ineq", grade: "8", title: "אי-שוויונות", style: "inequalities", pad: "minus",
   tierNotes: ["x < 5 — השלם הגדול ביותר", "x + 3 < 10", "2x + 1 ≥ 9"],
   tiers: [(rng) => ineqQ(rng, 1), (rng) => ineqQ(rng, 2), (rng) => ineqQ(rng, 3)],
 };

@@ -16,8 +16,9 @@ function unlike(rng: Rng, op: "+" | "-", level: 1 | 2 | 3): QDef {
   const r = op === "+" ? A + B : A - B;
   const sign = op === "+" ? "+" : "−";
   return {
-    prompt: `${bt(`${a}/${d1} ${sign} ${b}/${d2} = ?/${den}`)}`,
-    answer: r,
+    prompt: `${bt(`${a}/${d1} ${sign} ${b}/${d2} = ?`)}`,
+    answer: r / den,
+    frac: [r, den],
     hints: [`קודם מכנה משותף: מרחיבים את שני השברים למכנה ${bt(den)}`, `${bt(`${a}/${d1} = ?/${den}`)}`],
     steps: [{ label: "מרחיבים:", math: `${a}/${d1} = ${A}/${den},  ${b}/${d2} = ${B}/${den}` }, { label: op === "+" ? "מחברים מונים:" : "מחסירים מונים:", math: `${A} ${sign} ${B} = ${r}` }],
     analogy: pick(["אי אפשר לחבר חצאים ושלישים כמו שהם — קודם חותכים לחתיכות באותו גודל", "כמו לחבר שקלים ואגורות — קודם הופכים הכול לאגורות"], rng),
@@ -26,7 +27,7 @@ function unlike(rng: Rng, op: "+" | "-", level: 1 | 2 | 3): QDef {
 }
 
 export const fracUnlike: TopicDef = {
-  id: "g5-unlike", grade: "5", title: "חיבור וחיסור שברים במכנים שונים", style: "fracUnlike",
+  id: "g5-unlike", grade: "5", title: "חיבור וחיסור שברים במכנים שונים", style: "fracUnlike", pad: "fraction",
   tierNotes: ["חיבור, מכנה אחד כפולה של השני (1/2 + 1/4)", "חיסור, ומכנים זרים (1/2 + 1/3)", "מכנים שצריך לחשב להם מכנה משותף (5/6 − 3/8)"],
   tiers: [(rng) => unlike(rng, "+", 1), (rng) => unlike(rng, rng() < 0.5 ? "-" : "+", 2), (rng) => unlike(rng, rng() < 0.5 ? "-" : "+", 3)],
 };
@@ -36,8 +37,9 @@ export const fracUnlike: TopicDef = {
 function wholeTimes(rng: Rng): QDef {
   const d = randInt(3, 9, rng), n = randInt(1, d - 1, rng), k = randInt(2, 5, rng);
   return {
-    prompt: `${bt(`${k} × ${n}/${d} = ?/${d}`)}`,
-    answer: k * n,
+    prompt: `${bt(`${k} × ${n}/${d} = ?`)}`,
+    answer: (k * n) / d,
+    frac: [k * n, d],
     hints: [`${bt(k)} פעמים ${bt(frac(n, d))} — כופלים רק את המונה`, `${bt(`${k} × ${n}`)}`],
     steps: [{ label: "המונה:", math: `${k} × ${n} = ${k * n}` }, { label: "התשובה:", math: `${k * n}/${d}` }],
     analogy: `${k} ילדים, וכל אחד אוכל ${frac(n, d)} פיצה — כמה חלקים נאכלו?`,
@@ -61,8 +63,9 @@ function fracOfNum(rng: Rng): QDef {
 function fracTimesFrac(rng: Rng): QDef {
   const d1 = randInt(2, 5, rng), d2 = randInt(2, 6, rng), n1 = randInt(1, d1 - 1, rng), n2 = randInt(1, d2 - 1, rng);
   return {
-    prompt: `${bt(`${n1}/${d1} × ${n2}/${d2} = ?/${d1 * d2}`)}`,
-    answer: n1 * n2,
+    prompt: `${bt(`${n1}/${d1} × ${n2}/${d2} = ?`)}`,
+    answer: (n1 * n2) / (d1 * d2),
+    frac: [n1 * n2, d1 * d2],
     hints: ["כפל שברים: מונה כפול מונה, מכנה כפול מכנה", `${bt(`${n1} × ${n2}`)}`],
     steps: [{ label: "מונים:", math: `${n1} × ${n2} = ${n1 * n2}` }, { label: "מכנים:", math: `${d1} × ${d2} = ${d1 * d2}` }],
     analogy: `${frac(n1, d1)} מתוך ${frac(n2, d2)} עוגה — חלק של חלק`,
@@ -71,7 +74,7 @@ function fracTimesFrac(rng: Rng): QDef {
 }
 
 export const fracMul5: TopicDef = {
-  id: "g5-fracmul", grade: "5", title: "כפל שברים", style: "fracMul",
+  id: "g5-fracmul", grade: "5", title: "כפל שברים", style: "fracMul", pad: "fraction",
   tierNotes: ["מספר שלם × שבר (3 × 2/5)", "שבר × מספר — שבר מכמות", "שבר × שבר"],
   tiers: [wholeTimes, (rng) => oneOf(rng, fracOfNum, wholeTimes), (rng) => oneOf(rng, fracTimesFrac, fracOfNum)],
 };
@@ -339,8 +342,9 @@ function sumStory(rng: Rng): QDef {
   const A = (a * den) / d1;
   if (A + b >= den) return sumStory(rng);
   return {
-    prompt: `ביום ראשון צבעו ${bt(frac(a, d1))} מהגדר, וביום שני עוד ${bt(frac(b, d2))}. איזה חלק מהגדר נצבע? כתבו את המונה כשהמכנה ${den}.`,
-    answer: A + b,
+    prompt: `ביום ראשון צבעו ${bt(frac(a, d1))} מהגדר, וביום שני עוד ${bt(frac(b, d2))}. איזה חלק מהגדר נצבע?`,
+    answer: (A + b) / den,
+    frac: [A + b, den],
     hints: ["מחברים את שני החלקים — קודם מכנה משותף", `${bt(`${a}/${d1} = ?/${den}`)}`],
     steps: [{ label: "מכנה משותף:", math: `${a}/${d1} = ${A}/${den}` }, { label: "מחברים:", math: `${A}/${den} + ${b}/${den} = ${A + b}/${den}` }],
     analogy: "שני ימי עבודה על אותה גדר — מחברים את החלקים",
@@ -349,7 +353,7 @@ function sumStory(rng: Rng): QDef {
 }
 
 export const fracWord: TopicDef = {
-  id: "g5-fracword", grade: "5", title: "בעיות מילוליות בשברים", style: "fracWord",
+  id: "g5-fracword", grade: "5", title: "בעיות מילוליות בשברים", style: "fracWord", pad: "fraction",
   tierNotes: ["שבר מכמות — סיפור", "כמה נשאר אחרי שלקחו חלק", "מחברים שני חלקים של שלם"],
   tiers: [ofStory, (rng) => oneOf(rng, remainStory, ofStory), (rng) => oneOf(rng, sumStory, remainStory)],
 };

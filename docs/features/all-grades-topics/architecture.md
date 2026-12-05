@@ -177,3 +177,41 @@ Wiring them in has four parts:
 
 ## Open Questions
 None.
+
+## Implementation Notes
+Built as planned, with these differences:
+- **Written levels live in `src/data/more/topicOf.ts`** (`writtenQuestions`), not a separate
+  `written.ts`. A small seeded generator (Park–Miller) from `hash(def.id)` and the tier
+  gives the same 10 distinct prompts every time. The ids are `<def.id>-<e|m|h><n>` (e.g.
+  `g4-fraceq-e1`): the def id already carries the grade. They are generated once, at
+  module load, not through a memoised getter (57 × 30 questions — cheap).
+- **Animation check for fraction answers goes by value**, not by `answerFraction[0]`.
+  The pictures count in their own denominator (6/8 → 3/4 ends on 3 quarters; 3/4 vs 5/8
+  ends on 6 eighths), so `explainAnimation` checks `result × d = n × moreDen(anim)`.
+  `moreDen` is new in `moreAnim.ts`.
+- **No diagnosis for fraction questions** is decided in `Practice.submitAnswer`
+  (`!question.answerFraction`), not inside `diagnose.ts`. Same effect, one line, next to
+  where the answer is judged.
+- **Physical keyboard "/" and "-":** not added. The answer field is read-only and the app
+  takes no typed digits from a physical keyboard at all (only Enter), so the new keys
+  follow the existing rule: the on-screen pad is the only way to type.
+- **`kit.tsx` constants were not moved to `theme.ts`.** The same `only-export-components`
+  warning is on every existing scene file (`scenes.tsx`, `clockScenes.tsx`, `CubeRow.tsx`,
+  …). Lint passes (warnings only), and splitting one file alone would not change that.
+- **Math-only prompts lose their backticks** in `generatorOf`. Practice shows a prompt
+  with no Hebrew as it is, left to right (only Hebrew prompts go through the backtick
+  splitter), so `4/5 + 1/5 = ?` showed its backticks in the real app. Found in the WebKit
+  walk-through, not in the preview (which rendered them itself).
+- **Grade 4 "same denominator" addition** now keeps the sum below one whole (it could be
+  `4/5 + 1/5 = 5/5`).
+- **Prompts of the rewritten fraction questions:** `4/7 + 1/7 = ?`, `צמצמו עד הסוף: 6/8`,
+  `כתבו כשבר אחד: 2 1/3`, "מה גדול יותר: … כתבו את השבר הגדול.", and the grade-5 word
+  problem without "כתבו את המונה".
+- **Feedback line** wraps the answer in `<bdi dir="ltr">`, so "−2" and "7/8" read right
+  inside the Hebrew sentence.
+- **Bundle:** main chunk 645 KB (was 572 KB), +73 KB.
+- **Nikud:** `scripts/nikud/build.tsx` re-run: 2,278 templates, 621 new.
+- **Verified in the real app** (dev server, WebKit, 390×844): 8 grade cards on the home
+  screen; grade 4 fraction topic with the fraction key, stacked answer and dashed
+  denominator box; a wrong answer shows "לא נכון. התשובה היא 5/7" and the animation;
+  grade 7 negatives with the minus key, "−4", and "התשובה היא −2".

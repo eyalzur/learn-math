@@ -2,9 +2,21 @@ import type { PaceLevel } from "./adaptivePace";
 import type { ExplainAnimation } from "./explainAnimation";
 import { grade1Topics } from "./grade1";
 import { grade2Topics } from "./grade2";
+import { grade3Topics } from "./grade3";
+import { grade4Topics } from "./grade4";
+import { grade5Topics } from "./grade5";
 import { grade6Topics } from "./grade6";
+import { grade7Topics } from "./grade7";
 import { grade8Topics } from "./grade8";
 import { level } from "./level";
+import { GRADE1_MORE } from "./more/grade1More";
+import { GRADE2_MORE } from "./more/grade2More";
+import { GRADE3 } from "./more/grade3";
+import { GRADE4 } from "./more/grade4";
+import { GRADE5 } from "./more/grade5";
+import { GRADE6_MORE } from "./more/grade6More";
+import { GRADE7 } from "./more/grade7";
+import { GRADE8_MORE } from "./more/grade8More";
 
 export { level };
 
@@ -71,6 +83,17 @@ export interface Question {
    * See docs/features/two-choice-buttons/.
    */
   choices?: readonly [number, number];
+  /**
+   * The answer as a fraction to type — numerator and denominator — for questions answered
+   * with the number pad's fraction key (docs/features/all-grades-topics/). `answer` then
+   * holds n / d only so numeric code never meets `undefined`; correctness is judged on the
+   * fraction (answerCheck.ts): any equal fraction is right, unless `simplest` is set.
+   */
+  answerFraction?: readonly [number, number];
+  /** A "צמצמו" question: an equal fraction that is not in lowest terms counts as wrong. */
+  simplest?: boolean;
+  /** The pad's extra key for this question: the fraction key or a minus key. Absent = ".". */
+  pad?: "fraction" | "minus";
 }
 
 /**
@@ -183,6 +206,8 @@ const GRADE_1_TOPICS = [
   "חיסור עד 10",
   "חיבור וחיסור עד 20",
   "עשרות ויחידות",
+  // docs/features/all-grades-topics — after the existing ones, in its order.
+  ...GRADE1_MORE.map((d) => d.title),
 ];
 
 
@@ -208,6 +233,7 @@ const GRADE_2_TOPICS = [
   "חצי ורבע",
   "בעיות מילוליות עד 100",
   "זוגי, אי-זוגי וסדרות",
+  ...GRADE2_MORE.map((d) => d.title),
 ];
 
 const grade2: Grade = {
@@ -218,6 +244,13 @@ const grade2: Grade = {
   topicSets: grade2Topics,
 };
 
+// ---------------------------------------------------------------- כיתות ג׳, ד׳, ה׳
+// New grades of docs/features/all-grades-topics: every topic from its generator.
+
+const grade3: Grade = { id: "3", label: "כיתה ג׳", shortLabel: "ג", topics: GRADE3.map((d) => d.title), topicSets: grade3Topics };
+const grade4: Grade = { id: "4", label: "כיתה ד׳", shortLabel: "ד", topics: GRADE4.map((d) => d.title), topicSets: grade4Topics };
+const grade5: Grade = { id: "5", label: "כיתה ה׳", shortLabel: "ה", topics: GRADE5.map((d) => d.title), topicSets: grade5Topics };
+
 // ---------------------------------------------------------------- כיתה ו׳
 
 const GRADE_6_TOPICS = [
@@ -227,6 +260,7 @@ const GRADE_6_TOPICS = [
   "יחס ופרופורציה",
   "שטח והיקף",
   "ממוצע",
+  ...GRADE6_MORE.map((d) => d.title),
 ];
 
 const grade6: Grade = {
@@ -237,6 +271,12 @@ const grade6: Grade = {
   topicSets: grade6Topics,
 };
 
+// ---------------------------------------------------------------- כיתה ז׳
+
+const grade7: Grade = { id: "7", label: "כיתה ז׳", shortLabel: "ז", topics: GRADE7.map((d) => d.title), topicSets: grade7Topics };
+
+// ---------------------------------------------------------------- כיתה ח׳
+
 const GRADE_8_TOPICS = [
   "ביטויים אלגבריים",
   "משוואות",
@@ -245,6 +285,7 @@ const GRADE_8_TOPICS = [
   "זוויות וחפיפת משולשים",
   "פונקציה קווית",
   "בעיות מילוליות",
+  ...GRADE8_MORE.map((d) => d.title),
 ];
 
 const grade8: Grade = {
@@ -255,7 +296,7 @@ const grade8: Grade = {
   topicSets: grade8Topics,
 };
 
-export const grades: Grade[] = [grade1, grade2, grade6, grade8];
+export const grades: Grade[] = [grade1, grade2, grade3, grade4, grade5, grade6, grade7, grade8];
 
 export function gradeById(id: string): Grade {
   const grade = grades.find((g) => g.id === id);

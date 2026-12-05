@@ -50,7 +50,7 @@ function negDistance(rng: Rng): QDef {
 }
 
 export const negatives: TopicDef = {
-  id: "g7-neg", grade: "7", title: "מספרים שליליים", style: "negatives",
+  id: "g7-neg", grade: "7", title: "מספרים שליליים", style: "negatives", pad: "minus",
   tierNotes: ["מה בא לפני / אחרי, מתחת לאפס", "מה גדול יותר — שני כפתורים", "מרחק משלילי לחיובי"],
   tiers: [negNext, negCompare, (rng) => oneOf(rng, negDistance, negCompare)],
 };
@@ -108,7 +108,7 @@ function signedMix(rng: Rng): QDef {
 }
 
 export const signedOps: TopicDef = {
-  id: "g7-signed", grade: "7", title: "ארבע הפעולות במספרים מכוונים", style: "signedOps",
+  id: "g7-signed", grade: "7", title: "ארבע הפעולות במספרים מכוונים", style: "signedOps", pad: "minus",
   tierNotes: ["חיבור וחיסור על ישר המספרים", "כפל וחילוק — כלל הסימנים", "כפל וחיבור יחד"],
   tiers: [signedAdd, (rng) => oneOf(rng, signedMul, signedAdd), (rng) => oneOf(rng, signedMix, signedMul)],
 };
@@ -402,7 +402,7 @@ function distQ(rng: Rng): QDef {
 }
 
 export const coordinates7: TopicDef = {
-  id: "g7-coord", grade: "7", title: "מערכת צירים — נקודות ומרחקים", style: "coordinates",
+  id: "g7-coord", grade: "7", title: "מערכת צירים — נקודות ומרחקים", style: "coordinates", pad: "minus",
   tierNotes: ["שיעורי נקודה ברביע הראשון", "שיעורים בכל הרביעים (גם שליליים)", "מרחק בין שתי נקודות על קו ישר"],
   tiers: [(rng) => coordQ(rng, false), (rng) => coordQ(rng, true), (rng) => oneOf(rng, distQ, (r) => coordQ(r, true))],
 };

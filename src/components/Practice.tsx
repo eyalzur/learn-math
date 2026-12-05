@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { isHebrewPrompt, promptWithEquals } from "../data/curriculum";
 import type { Diagnosis } from "../data/diagnose";
 import { diagnose } from "../data/diagnose";
+import { answerText, judge, missingDenominator, parseTyped } from "../data/answerCheck";
 import { buildExplanation, explanationSpeechParts } from "../data/questionExplanation";
 import { quantityDots } from "../data/quantityDots";
 import { isAutoReadPromptSuppressed, suppressAutoReadPrompt } from "../data/preferences";
@@ -118,6 +119,9 @@ export function Practice({
   const [hintsShown, setHintsShown] = useState(0);
   /** The student's typed final answer, not yet checked. */
   const [answerInput, setAnswerInput] = useState("");
+  /** A short note under the answer field that is not a judgement: "חסר המכנה…" before
+   *  checking, or "נכון, אבל אפשר לצמצם עוד" after (docs/features/all-grades-topics/). */
+  const [answerNote, setAnswerNote] = useState<string | null>(null);
   /** For a two-answer question: which of the two buttons was tapped (docs/features/two-choice-buttons/). */
   const [chosen, setChosen] = useState<number | null>(null);
 
@@ -225,9 +229,29 @@ export function Practice({
   function checkAnswer() {
     const trimmed = answerInput.trim();
     if (trimmed === "") return;
-    const parsed = Number(trimmed);
-    if (Number.isNaN(parsed)) return;
-    submitAnswer(parsed);
+    if (missingDenominator(trimmed)) {
+      setAnswerNote("חסר המכנה — הקלידו את המספר שמתחת לקו.");
+      return;
+    }
+    const typed = parseTyped(trimmed);
+    if (!typed) return;
+    const verdict = judge(question, typed);
+    setAnswerNote(verdict === "notSimplest" ? "נכון, אבל אפשר לצמצם עוד" : null);
+    submitAnswer(typed.value, verdict === "right");
+  }
+
+  /** What a pad key does to the typed answer. The fraction key draws the line once, after a
+   *  numerator; the minus key goes only first; backspace takes the line back off when the
+   *  denominator is still empty (docs/features/all-grades-topics/design.md). */
+  function typeKey(key: string) {
+    setShowAutoReadPrompt(false);
+    setAnswerNote(null);
+    setAnswerInput((v) => {
+      if (key === "/") return /^\d+$/.test(v) ? v + "/" : v;
+      if (key === "-") return v === "" ? "-" : v;
+      if (key === ".") return v.includes(".") || v.includes("/") ? v : v + ".";
+      return v + key;
+    });
   }
 
   /** A tap on one of the two buttons: that tap is the answer. */
@@ -239,10 +263,10 @@ export function Practice({
   }
 
   /** The one place an answer — typed or tapped — is judged and recorded. */
-  function submitAnswer(parsed: number) {
+  function submitAnswer(parsed: number, judged?: boolean) {
     setShowAutoReadPrompt(false);
     if (feedback !== null) return;
-    const isCorrect = parsed === question.answer;
+    const isCorrect = judged ?? parsed === question.answer;
     setFeedback(isCorrect ? "correct" : "wrong");
     if (isCorrect) {
       setCorrectCount((c) => c + 1);
@@ -253,7 +277,7 @@ export function Practice({
     // the pre-increment value (see docs/features/scored-answer-practice/architecture.md).
     const updatedCorrectCount = isCorrect ? correctCount + 1 : correctCount;
     onAnswered(isCorrect, { answeredCount: index + 1, correctCount: updatedCorrectCount });
-    if (!isCorrect) setDiagnosis(diagnose(question, parsed));
+    if (!isCorrect && !question.answerFraction) setDiagnosis(diagnose(question, parsed));
   }
 
   function checkFollowUp() {
@@ -276,6 +300,7 @@ export function Practice({
     setFeedback(null);
     setHintsShown(0);
     setAnswerInput("");
+    setAnswerNote(null);
     setChosen(null);
     setDiagnosis(null);
     setFollowUpInput("");
@@ -405,6 +430,22 @@ export function Practice({
       ) : (
         <>
       <div className="answer-row">
+        {answerInput.includes("/") ? (
+          /* A fraction being typed: numerator over a line over the denominator, the box
+             still being filled outlined (docs/features/all-grades-topics/design.md). Shown
+             in place of the field — the field's value is the same string. */
+          <div
+            className="answer-input answer-frac"
+            role="textbox"
+            aria-readonly="true"
+            aria-label={`התשובה שלכם: שבר, ${answerInput.split("/")[0]} חלקי ${answerInput.split("/")[1] || "?"}`}
+            aria-disabled={feedback !== null}
+          >
+            <span className="answer-frac-num">{answerInput.split("/")[0]}</span>
+            <span className="answer-frac-bar" />
+            <span className={`answer-frac-den${feedback === null ? " active" : ""}`}>{answerInput.split("/")[1] || "\u00a0"}</span>
+          </div>
+        ) : (
         <input
           type="text"
           inputMode="none"
@@ -418,7 +459,7 @@ export function Practice({
              a new value is blocked. */
           readOnly
           className="answer-input"
-          value={answerInput}
+          value={answerInput.replace("-", "−")}
           onKeyDown={(e) => {
             if (e.key === "Enter") checkAnswer();
           }}
@@ -427,8 +468,9 @@ export function Practice({
           aria-label="התשובה שלכם"
           placeholder="התשובה"
         />
+        )}
         {feedback === null && (
-          <button type="button" onClick={checkAnswer} disabled={answerInput.trim() === ""}>
+          <button type="button" onClick={checkAnswer} disabled={answerInput.trim() === "" || answerInput === "-"}>
             בדיקה
           </button>
         )}
@@ -441,15 +483,19 @@ export function Practice({
 
       {feedback === null && (
         <NumberPad
-          onDigit={(d) => {
-            setShowAutoReadPrompt(false);
-            setAnswerInput((v) => v + d);
-          }}
+          extraKey={question.pad === "fraction" ? "fraction" : question.pad === "minus" ? "minus" : "decimal"}
+          onDigit={typeKey}
           onBackspace={() => {
             setShowAutoReadPrompt(false);
+            setAnswerNote(null);
             setAnswerInput((v) => v.slice(0, -1));
           }}
         />
+      )}
+      {answerNote && (
+        <p className="answer-note" aria-live="polite">
+          {answerNote}
+        </p>
       )}
         </>
       )}
@@ -505,7 +551,7 @@ export function Practice({
               </span>
             ))}
           <p className={`feedback ${feedback}`}>
-            {feedback === "correct" ? "נכון מאוד! 🎉" : `לא נכון. התשובה היא ${question.answer}`}
+            {feedback === "correct" ? "נכון מאוד! 🎉" : <>לא נכון. התשובה היא <bdi dir="ltr">{answerText(question)}</bdi></>}
           </p>
         </div>
       )}
