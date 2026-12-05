@@ -155,7 +155,7 @@ function divisorsCount(rng: Rng): QDef {
   const n = pick([12, 16, 18, 20, 24, 28, 30, 36, 40, 45, 48, 60], rng);
   const divs = Array.from({ length: n }, (_, i) => i + 1).filter((d) => n % d === 0);
   return {
-    prompt: `כמה מחלקים יש ל-${n}? (כולל 1 ו-${n})`,
+    prompt: `כמה מחלקים יש ל-${n}? סופרים גם את 1 וגם את ${n}.`,
     answer: divs.length,
     hints: ["מחפשים זוגות שמכפלתם המספר: 1 × ..., 2 × ..., 3 × ...", `מתחילים: ${bt(`1 × ${n}`)}, ${bt(`2 × ${n / 2}`)}${n % 3 === 0 ? `, ${bt(`3 × ${n / 3}`)}` : ""}...`],
     steps: [{ label: "כל הזוגות:", math: divs.filter((d) => d * d <= n).map((d) => `${d} × ${n / d}`).join(", ") }, { label: "המחלקים:", math: divs.join(", ") }],
@@ -276,7 +276,7 @@ export const mixedFractions: TopicDef = {
 
 // ------------------------------------------------------------------ ישרים מקבילים ומאונכים — משולשים
 
-function propQ(rng: Rng, shapes: QuadShape[], asks: ("parallel" | "right" | "equal")[]): QDef {
+function propQ(rng: Rng, shapes: QuadShape[], asks: ("parallel" | "right" | "equal")[], quads = false): QDef {
   const shape = pick(shapes, rng);
   let ask = pick(asks, rng);
   if (QUAD_FACTS[shape].sides === 3 && ask === "parallel") ask = "equal";
@@ -287,7 +287,9 @@ function propQ(rng: Rng, shapes: QuadShape[], asks: ("parallel" | "right" | "equ
     answer: F[ask],
     hints: [ask === "parallel" ? "מקבילים — ישרים שלעולם לא נפגשים, כמו פסי רכבת" : ask === "right" ? "ישרים מאונכים יוצרים זווית ישרה — כמו פינה של דף" : "משווים את אורכי הצלעות: אילו שוות?", `מציירים ${F.name} ובודקים כל ${ask === "right" ? "פינה" : "צלע"}`],
     steps: [{ label: `${F.name}:`, math: String(F[ask]) }],
-    analogy: ask === "parallel" ? "פסי רכבת — הולכים יחד לנצח ולא נפגשים" : ask === "right" ? "הפינה של מגרש כדורסל" : "שתי רגליים של סולם באורך שווה",
+    analogy: quads
+      ? ask === "parallel" ? "שני צדדים של מסגרת תמונה — זה מול זה, ולא נפגשים" : ask === "right" ? "הפינה של דלת — זווית ישרה בדיוק" : "אריח ריצוף — מודדים כל צלע בסרגל ומשווים"
+      : ask === "parallel" ? "פסי רכבת — הולכים יחד לנצח ולא נפגשים" : ask === "right" ? "הפינה של מגרש כדורסל" : "שתי רגליים של סולם באורך שווה",
     anim: { kind: "quad", shape, ask },
   };
 }
@@ -316,9 +318,9 @@ export const quadrilaterals: TopicDef = {
   id: "g4-quads", grade: "4", title: "מרובעים", style: "quads",
   tierNotes: ["ריבוע ומלבן: צלעות שוות, זוויות ישרות", "מקבילית ומעוין: צלעות מקבילות ושוות", "טרפז, וכל המרובעים יחד"],
   tiers: [
-    (rng) => propQ(rng, ["square", "rectangle"], ["equal", "right", "parallel"]),
-    (rng) => propQ(rng, ["parallelogram", "rhombus"], ["equal", "parallel", "right"]),
-    (rng) => propQ(rng, ["trapezoid", "rhombus", "parallelogram", "square", "rectangle"], ["parallel", "equal", "right"]),
+    (rng) => propQ(rng, ["square", "rectangle"], ["equal", "right", "parallel"], true),
+    (rng) => propQ(rng, ["parallelogram", "rhombus"], ["equal", "parallel", "right"], true),
+    (rng) => propQ(rng, ["trapezoid", "rhombus", "parallelogram", "square", "rectangle"], ["parallel", "equal", "right"], true),
   ],
 };
 

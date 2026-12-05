@@ -33,11 +33,11 @@ function compare100(rng: Rng): QDef {
     prompt: bigger ? `מה גדול יותר, ${a} או ${b}?` : `מה קטן יותר, ${a} או ${b}?`,
     answer,
     choices: [a, b],
-    hints: ["קודם משווים את העשרות. אם הן שוות — את היחידות", `כמה עשרות יש ב-${bt(a)}, וכמה ב-${bt(b)}?`],
+    hints: ["קודם משווים את הספרה השמאלית. אם היא שווה — את הימנית", `כמה מוטות של ${bt(10)} יש ב-${bt(a)}, וכמה ב-${bt(b)}?`],
     steps: [
       Math.floor(a / 10) !== Math.floor(b / 10)
-        ? { label: `ב-${a} יש ${Math.floor(a / 10)} עשרות, וב-${b} יש ${Math.floor(b / 10)} עשרות.` }
-        : { label: `העשרות שוות, אז משווים יחידות: ${a % 10} ו-${b % 10}.` },
+        ? { label: `ב-${a} יש ${Math.floor(a / 10)} מוטות של עשר, וב-${b} יש ${Math.floor(b / 10)}.` }
+        : { label: `הספרה השמאלית שווה, אז משווים את הימנית: ${a % 10} ו-${b % 10}.` },
       { label: bigger ? "הגדול יותר:" : "הקטן יותר:", math: `${answer}` },
     ],
     analogy: bigger ? "שתי ערמות של קוביות — זו עם יותר מגדלים של עשר היא הגבוהה" : "שני ארנקים — בזה עם פחות שטרות של עשר יש פחות כסף",
@@ -55,8 +55,8 @@ function tensDigit(rng: Rng): QDef {
   return {
     prompt: tens ? `כמה עשרות יש במספר ${n}?` : `כמה יחידות יש במספר ${n}?`,
     answer: tens ? Math.floor(n / 10) : n % 10,
-    hints: ["הספרה השמאלית היא העשרות, הימנית — היחידות", `מפרקים את ${bt(n)} לעשרות שלמות ועוד יחידות`],
-    steps: [{ label: "מפרקים:", math: `${n} = ${tensOf(n)} + ${n % 10}` }, { label: tens ? "מספר העשרות:" : "מספר היחידות:", math: String(tens ? Math.floor(n / 10) : n % 10) }],
+    hints: [`הספרה השמאלית אומרת כמה מוטות של ${bt(10)} יש, הימנית — כמה קוביות בודדות`, `מפרקים את ${bt(n)} למוטות של ${bt(10)} ועוד קוביות בודדות`],
+    steps: [{ label: "מפרקים:", math: `${n} = ${tensOf(n)} + ${n % 10}` }, { label: tens ? "כמה מוטות של עשר:" : "כמה קוביות בודדות:", math: String(tens ? Math.floor(n / 10) : n % 10) }],
     analogy: tens ? "חבילות של 10 עפרונות, ועוד עפרונות בודדים" : "מגדלים של 10 קוביות, והקוביות שנשארו לבד",
     anim: { kind: "placeTable", n, exps: [1, 0], ask: { type: "digit", exp: tens ? 1 : 0 } },
   };
@@ -177,8 +177,8 @@ function word20More(rng: Rng): QDef {
   return {
     prompt,
     answer: a - b,
-    hints: ["\"כמה יותר\" — מחפשים את ההפרש, מה שבולט", `שמים אחד ליד השני: ${bt(a)} מול ${bt(b)}`],
-    steps: [{ label: "ההפרש:", math: `${a} − ${b} = ${a - b}` }],
+    hints: ["\"כמה יותר\" — מחפשים מה שבולט", `שמים אחד ליד השני: ${bt(a)} מול ${bt(b)}`],
+    steps: [{ label: "כמה יותר:", math: `${a} − ${b} = ${a - b}` }],
     analogy: "שני נחשים של קוביות זה ליד זה — סופרים את הקוביות של הארוך שאין להן זוג",
     anim: { kind: "lengths", a, b, ask: "diff", names },
   };
@@ -301,7 +301,7 @@ function lengthDiff(rng: Rng, max: number): QDef {
     prompt: `${P.lead}. ${P.the[0]} באורך ${a} ${P.u}, ו${P.the[1]} באורך ${b} ${P.u}. בכמה ${P.u} ${P.the[0]} ${P.longer}?`,
     answer: a - b,
     hints: ["מניחים אחד ליד השני מאותה התחלה, וסופרים כמה בולט", `מ-${bt(b)} עד ${bt(a)} — כמה?`],
-    steps: [{ label: "ההפרש:", math: `${a} − ${b} = ${a - b}` }],
+    steps: [{ label: "כמה יותר:", math: `${a} − ${b} = ${a - b}` }],
     analogy: "כמו להשוות שני עפרונות על השולחן — רואים כמה אחד בולט",
     anim: {
       kind: "lengths", a, b, ask: "diff", names: P.short, colors: P.colors, unit: P.T.unit, thing: P.T.kind,

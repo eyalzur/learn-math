@@ -144,7 +144,7 @@ function mul1(rng: Rng, digits: 2 | 3): QDef {
     prompt: `${a} × ${b}`,
     answer: a * b,
     hints: [`מפרקים את ${bt(a)} לחלקים נוחים, כופלים כל חלק, ומחברים`, `${bt(`${a} = ${parts.join(" + ")}`)}`],
-    steps: [...parts.map((p) => ({ label: `${p} × ${b}:`, math: `${p * b}` })), { label: "מחברים:", math: `${parts.map((p) => p * b).join(" + ")} = ${a * b}` }],
+    steps: [...parts.map((p) => ({ label: "כופלים חלק:", math: `${p} × ${b} = ${p * b}` })), { label: "מחברים:", math: `${parts.map((p) => p * b).join(" + ")} = ${a * b}` }],
     analogy: pick([`${b} שקיות, ובכל אחת ${a} גולות`, `${b} שורות באולם, ובכל שורה ${a} מושבים`, `${b} ימים, ובכל יום קוראים ${a} עמודים`], rng),
     anim: { kind: "areaModel", partsA: parts, partsB: [b] },
   };
@@ -277,7 +277,7 @@ function convQ(rng: Rng, down: boolean): QDef {
       prompt: `כמה ${u.toQ} יש ב-${big} ${u.fromQ}?`,
       answer: small,
       hints: [`ב-1 ${u.from} יש ${bt(u.factor)} ${u.to}`, `${bt(big)} פעמים ${bt(u.factor)}`],
-      steps: [{ label: `1 ${u.from} = ${u.factor} ${u.to}.` }, { label: "כופלים:", math: `${big} × ${u.factor} = ${small}` }],
+      steps: [{ label: `בכל ${u.from} יש ${u.factor} ${u.to}.` }, { label: "כופלים:", math: `${big} × ${u.factor} = ${small}` }],
       analogy: u.factor === 60 ? "כל שעה בשעון היא סיבוב שלם של מחוג הדקות — 60 דקות" : "כמו להחליף שטרות גדולים בכסף קטן — יש הרבה יותר מטבעות",
       anim: { kind: "convert", value: big, factor: u.factor, from: u.from, to: u.to, dir: "down" },
     }
@@ -285,7 +285,7 @@ function convQ(rng: Rng, down: boolean): QDef {
       prompt: `${num(small)} ${u.toQ} — כמה ${u.fromQ} זה?`,
       answer: big,
       hints: [`כל ${bt(u.factor)} ${u.to} הם ${u.from === "שעות" ? "שעה" : `1 ${u.from}`}`, `כמה פעמים ${bt(u.factor)} נכנס ב-${bt(small)}?`],
-      steps: [{ label: `1 ${u.from} = ${u.factor} ${u.to}.` }, { label: "מחלקים:", math: `${small} ÷ ${u.factor} = ${big}` }],
+      steps: [{ label: `בכל ${u.from} יש ${u.factor} ${u.to}.` }, { label: "מחלקים:", math: `${small} ÷ ${u.factor} = ${big}` }],
       analogy: "כמו לאסוף מטבעות קטנים לשטרות גדולים — יוצאים מעט שטרות",
       anim: { kind: "convert", value: small, factor: u.factor, from: u.to, to: u.from, dir: "up" },
     };

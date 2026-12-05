@@ -89,7 +89,7 @@ function decDigit(rng: Rng): QDef {
     prompt: `מה ספרת ה${askT ? "עשיריות" : "מאיות"} במספר ${num(n)}?`,
     answer: askT ? t : h,
     hints: ["אחרי הנקודה: הספרה הראשונה עשיריות, השנייה מאיות", `מסתכלים מימין לנקודה של ${bt(n)}`],
-    steps: [{ label: `${num(n)} = ${whole} שלמים, ${t} עשיריות, ${h} מאיות.` }, { label: askT ? "עשיריות:" : "מאיות:", math: String(askT ? t : h) }],
+    steps: [{ label: "מפרקים לפי מקום:", math: `${num(n)} = ${whole} + ${num(t / 10)} + ${num(h / 100)}` }, { label: askT ? "עשיריות:" : "מאיות:", math: String(askT ? t : h) }],
     analogy: "כמו מחיר בשקלים ואגורות: 10 אגורות ואגורה",
     anim: { kind: "placeTable", n, exps: [1, 0, -1, -2], ask: { type: "digit", exp: askT ? -1 : -2 } },
   };
@@ -207,7 +207,7 @@ function smallestFactor(rng: Rng): QDef {
   return {
     prompt: `${n} הוא מספר פריק. מה המחלק הקטן ביותר שלו, חוץ מ-1?`,
     answer: Math.min(p, q),
-    hints: ["בודקים מחלקים ראשוניים לפי הסדר: 2, 3, 5, 7...", `${bt(n)} אי-זוגי — מתחילים מ-${bt(3)}. סכום הספרות?`],
+    hints: ["בודקים מחלקים ראשוניים לפי הסדר, מהקטן לגדול, עד שאחד מחלק בלי שארית", `${bt(n)} אי-זוגי — אז ${bt(2)} לא מחלק אותו. ממשיכים לראשוני הבא`],
     steps: [{ label: "פירוק:", math: `${n} = ${Math.min(p, q)} × ${Math.max(p, q)}` }],
     analogy: "כמו לבדוק איזה מפתח פותח את הדלת — מתחילים מהקטן",
     anim: { kind: "array", total: n, cols: n, ask: "smallest" },

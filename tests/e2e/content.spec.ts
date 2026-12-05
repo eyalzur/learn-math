@@ -52,7 +52,7 @@ import { generateWordProblemsQuestion } from "../../src/data/adaptiveWordProblem
  */
 
 /** How many questions a level of this grade should hold. */
-const LEVEL_SIZE: Record<string, number> = { "1": 10, "2": 10, "6": 10, "8": 10 };
+const LEVEL_SIZE: Record<string, number> = { "1": 10, "2": 10, "3": 10, "4": 10, "5": 10, "6": 10, "7": 10, "8": 10 };
 
 const everyQuestion = (): { gradeId: string; topic: string; q: Question }[] =>
   grades.flatMap((g) =>
@@ -60,6 +60,12 @@ const everyQuestion = (): { gradeId: string; topic: string; q: Question }[] =>
       t.levels.flatMap((l) => l.questions.map((q) => ({ gradeId: g.id, topic: t.title, q }))),
     ),
   );
+
+/** Topics of docs/features/all-grades-topics have ids like "g4-fraceq"; every topic before
+ *  them does not. The size guards below pin the content that existed then (that feature's
+ *  AC 11: "nothing existing changes"); the new topics have their own spec. */
+const NEW_TOPIC_TITLES = new Set(grades.flatMap((g) => g.topicSets.filter((t) => /^g\d-/.test(t.id)).map((t) => t.title)));
+const existingOnly = (all: ReturnType<typeof everyQuestion>) => all.filter(({ topic }) => !NEW_TOPIC_TITLES.has(topic));
 
 test("every grade offers topics, each with three levels of the right size", () => {
   for (const grade of grades) {
@@ -354,11 +360,20 @@ test("every question passes every content rule", () => {
 });
 
 test("every analogy is written for its own question, not reused", () => {
+  // The written levels of docs/features/all-grades-topics are drawn from generators, whose
+  // analogy belongs to the kind of question (one per template, numbers inside where they
+  // fit) — so inside one of those topics an analogy repeats by design, as it does in every
+  // adaptive session. Across topics it still may not: an analogy borrowed from another
+  // topic was written for a different question.
+  const generated = NEW_TOPIC_TITLES;
   const seen = new Map<string, string>();
-  for (const { q } of everyQuestion()) {
+  for (const { q, topic } of everyQuestion()) {
     const analogy = explainQuestion(q)!.analogy;
     expect(analogy.length, `${q.id}'s analogy is too short to be one`).toBeGreaterThan(10);
-    const first = seen.get(analogy);
+    const key = generated.has(topic) ? `${topic}\u0000${analogy}` : analogy;
+    if (generated.has(topic) && seen.has(key)) continue;
+    const first = seen.get(analogy) ?? seen.get(key);
+    if (generated.has(topic)) seen.set(key, q.id);
     expect(first, `${q.id} reuses ${first}'s analogy: "${analogy}"`).toBeUndefined();
     seen.set(analogy, q.id);
   }
@@ -416,7 +431,7 @@ test("a two-answer question offers exactly the two numbers its prompt names, and
     const [a, b] = q.choices;
     if (a === b) wrong.push(`${q.id}: both choices are ${a}`);
     if (q.answer !== a && q.answer !== b) wrong.push(`${q.id}: the answer ${q.answer} is not one of the choices`);
-    const named = (q.prompt.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+    const named = (q.prompt.match(/−?\d+(?:\.\d+)?/g) ?? []).map((n) => Number(n.replace("−", "-")));
     if (named.length !== 2 || named[0] !== a || named[1] !== b) {
       wrong.push(`${q.id}: choices [${a}, ${b}] are not the numbers the prompt names in order (${named.join(", ")})`);
     }
@@ -474,7 +489,7 @@ test("exactly a hundred and five questions write themselves in columns", () => {
   };
 
   const all = everyQuestion();
-  const expected = all.filter(({ q }) => eligible(q));
+  const expected = existingOnly(all).filter(({ q }) => eligible(q));
   // Grew from 80 to 105 when the vertical diagram learned to draw a single borrow: every
   // add100 question was already eligible (carrying included), and now sub100's ten
   // borrow-needing hard questions join them, plus grade 1's own borrow-needing questions
@@ -527,10 +542,11 @@ test("all thirty counting questions draw their line", () => {
   };
 
   const all = everyQuestion();
-  const eligible = all.filter(({ q }) => expected(q) === q.answer);
+  const eligible = existingOnly(all).filter(({ q }) => expected(q) === q.answer);
   expect(eligible.length, "the set of line-drawable questions changed size").toBe(30);
 
-  const disagreements = all
+  // The new topics draw their own number line, as an explanation animation.
+  const disagreements = existingOnly(all)
     .filter(({ q }) => (numberLine(q) !== null) !== (expected(q) === q.answer))
     .map(({ q }) => `${q.id} — "${q.prompt}"`);
   expect(disagreements, `\n${disagreements.join("\n")}\n`).toEqual([]);
@@ -884,7 +900,7 @@ test("every style id in the data has a name, and every name is used", () => {
 });
 
 test("grade one is fully classified, and every style is big enough to be a lesson", () => {
-  const grade1 = everyQuestion().filter(({ gradeId }) => gradeId === "1");
+  const grade1 = existingOnly(everyQuestion()).filter(({ gradeId }) => gradeId === "1");
   const unclassified = grade1.filter(({ q }) => !q.style).map(({ q }) => q.id);
   expect(unclassified, `unclassified: ${unclassified.join(", ")}`).toEqual([]);
   expect(grade1.length, "grade one changed size").toBe(150);
@@ -893,7 +909,7 @@ test("grade one is fully classified, and every style is big enough to be a lesso
   expect(styles.size, "the number of styles in grade one changed").toBe(15);
 
   // A style too small to repeat is not a lesson, and the spec puts the floor at three.
-  const topics = grades.flatMap((g) => (g.id === "1" ? g.topicSets : []));
+  const topics = grades.flatMap((g) => (g.id === "1" ? g.topicSets : [])).filter((t) => !NEW_TOPIC_TITLES.has(t.title));
   const selectable = topics.flatMap((t) => (hasStyleLessons(t) ? stylesOf(t) : []));
   expect(selectable.length, "the number of selectable styles changed").toBe(13);
 

@@ -32,8 +32,11 @@ export function writtenQuestions(def: TopicDef, tier: 1 | 2 | 3): Question[] {
   const out: Question[] = [];
   const seen = new Set<string>();
   const letter = ["e", "m", "h"][tier - 1];
-  for (let i = 0; out.length < MORE_WRITTEN_PER_LEVEL && i < 500; i++) {
-    const q = gen(tier, rng);
+  // A tier with fewer than 10 different questions (a few shape facts, say) is filled from
+  // the nearest other tier: the same tier first, then one step away, then the far one.
+  const order = [tier, ...([1, 2, 3] as const).filter((t) => t !== tier).sort((x, y) => Math.abs(x - tier) - Math.abs(y - tier))];
+  for (let i = 0; out.length < MORE_WRITTEN_PER_LEVEL && i < 1500; i++) {
+    const q = gen(order[Math.min(Math.floor(i / 500), 2)], rng);
     if (seen.has(q.prompt)) continue;
     seen.add(q.prompt);
     out.push({ ...q, id: `${def.id}-${letter}${out.length + 1}` });

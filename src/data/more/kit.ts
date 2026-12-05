@@ -73,6 +73,14 @@ export function generatorOf(def: TopicDef) {
       // A prompt with no Hebrew is shown as it is, left to right (Practice.tsx renders only
       // Hebrew prompts through the backtick splitter) — so its backticks must go.
       if (!/[\u0590-\u05FF]/.test(q.prompt)) q.prompt = q.prompt.replace(/`/g, "");
+      // Every number in a hint is marked, so it keeps its direction inside the Hebrew
+      // sentence (tests/e2e/content.spec.ts, "an unmarked number in a hint").
+      q.hints = q.hints.map(markNumbers) as typeof q.hints;
+      // A negative number inside a Hebrew sentence must be isolated too, or its minus sign
+      // jumps to the number's right ("לפני 6−"). Reported on the live preview, 2026-12-05.
+      if (/[\u0590-\u05FF]/.test(q.prompt)) q.prompt = markNegatives(q.prompt);
+      q.analogy = markNegatives(q.analogy);
+      q.steps = q.steps.map((st) => ({ ...st, label: markNegatives(st.label) }));
       return {
         id: freshId(rng),
         topic: def.title,
@@ -83,4 +91,22 @@ export function generatorOf(def: TopicDef) {
         ...(def.pad ? { pad: def.pad } : {}),
       };
     });
+}
+
+/** Wraps every number outside `backticks` in backticks: "סכום הזוויות הוא 180°" →
+ *  "סכום הזוויות הוא `180°`". Text already marked is left as it is. */
+export function markNumbers(text: string): string {
+  return text
+    .split(/(`[^`]*`)/)
+    .map((part) => (part.startsWith("`") ? part : part.replace(/\(−\d+(?:\.\d+)?\)|−?\d+(?:\.\d+)?°?/g, (n) => `\`${n}\``)))
+    .join("");
+}
+
+/** Wraps every negative number outside `backticks` in backticks: "לפני −6" → "לפני `−6`",
+ *  "(−3)" included. Positive numbers are left alone. */
+export function markNegatives(text: string): string {
+  return text
+    .split(/(`[^`]*`)/)
+    .map((part) => (part.startsWith("`") ? part : part.replace(/\(−\d+(?:\.\d+)?\)|−\d+(?:\.\d+)?/g, (n) => `\`${n}\``)))
+    .join("");
 }
