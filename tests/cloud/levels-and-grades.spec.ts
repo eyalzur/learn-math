@@ -1,5 +1,5 @@
 import { test, expect, type Page, type Browser } from '@playwright/test';
-import { API, createKidProfile, linkKid, parentChildCode, signInAsParent, uniqueEmail } from './helpers';
+import { API, chooseGrade, createKidProfile, linkKid, parentChildCode, signInAsParent, uniqueEmail } from './helpers';
 import { answerQuestion } from '../e2e/helpers/answerQuestion';
 import { gradeById } from '../../src/data/curriculum';
 
@@ -64,26 +64,23 @@ async function finishOnScreen(kid: Page, right: number, level?: number) {
   await expect(kid.locator('.level-score')).toBeVisible();
 }
 
-test('M1: the home screen has a grade row; choosing another grade shows its topics, and reopening returns to it', async ({ browser }) => {
+test('M1: choosing another grade (avatar menu) shows its topics, and reopening returns to it', async ({ browser }) => {
   const { kid } = await linkedKid(browser);
-  const row = kid.getByRole('group', { name: 'בחירת כיתה' });
-  await expect(row.getByRole('button')).toHaveCount(8); // א׳–ח׳ (docs/features/all-grades-topics)
-  await expect(row.getByRole('button', { name: 'כיתה ב׳' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(kid.locator('.world-grade-sign')).toContainText('כיתה ב׳');
   await expect(card(kid, 'חיבור עד 100')).toBeVisible();
-  await row.getByRole('button', { name: 'כיתה ו׳' }).click();
-  await expect(row.getByRole('button', { name: 'כיתה ו׳' })).toHaveAttribute('aria-pressed', 'true');
+  await chooseGrade(kid, 'כיתה ו׳');
   await expect(card(kid, 'שברים פשוטים')).toBeVisible();
   await expect(card(kid, 'חיבור עד 100')).toHaveCount(0);
   // a lesson in the chosen grade
   await enter(kid, 'שברים פשוטים');
   await expect(kid.getByText('שאלה 1 מתוך 10')).toBeVisible();
   await kid.reload();
-  await expect(kid.getByRole('group', { name: 'בחירת כיתה' }).getByRole('button', { name: 'כיתה ו׳' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(kid.locator('.world-grade-sign')).toContainText('כיתה ו׳');
 });
 
 test('M1: a child not linked yet can switch grade too; the topics stay locked', async ({ page }) => {
   await createKidProfile(page, 'לבד', 'כיתה א׳');
-  await page.getByRole('group', { name: 'בחירת כיתה' }).getByRole('button', { name: 'כיתה ח׳' }).click();
+  await chooseGrade(page, 'כיתה ח׳');
   // Exact title: "משוואות" is also inside "מערכת של שתי משוואות" (docs/features/all-grades-topics).
   await expect(page.getByRole('button', { name: 'משוואות, נעול', exact: true })).toBeDisabled();
   await expect(page.getByText('הקלידו את הקוד של ההורים')).toBeVisible();
@@ -95,7 +92,7 @@ test('M1: level and score are kept per grade and topic — another grade is unto
   await (await api(kid)).play(PLUS100.id, 9);
   await kid.reload();
   await expect(card(kid, PLUS100.title)).toContainText('רמה בינונית');
-  await kid.getByRole('group', { name: 'בחירת כיתה' }).getByRole('button', { name: 'כיתה ו׳' }).click();
+  await chooseGrade(kid, 'כיתה ו׳');
   for (const c of await kid.locator('.world-school:not([disabled])').all()) await expect(c).toContainText('עוד לא ביקרת');
 });
 
@@ -221,6 +218,7 @@ test('M6: a level not reached is refused by the server too', async ({ browser })
 
 test('M8: the kids app has no pace setting', async ({ browser }) => {
   const { kid } = await linkedKid(browser);
+  await kid.getByRole('button', { name: 'הפרופיל שלי' }).click();
   const settings = kid.getByRole('button', { name: 'הגדרות' });
   if (await settings.count()) {
     await settings.click();
