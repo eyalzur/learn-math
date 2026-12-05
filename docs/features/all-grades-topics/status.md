@@ -7,11 +7,11 @@
 ## Progress
 - [x] Product spec — product-manager — 2026-12-05
 - [x] Design — designer — 2026-12-05
-- [ ] Architecture — tech-lead
+- [x] Architecture — tech-lead — 2026-12-05
 - [ ] Implementation — developer
 - [ ] Tests — qa
 
-**Current phase:** architecture
+**Current phase:** implementation
 **Branch:** `feature/all-grades-topics`
 **PR:** not opened yet
 
@@ -37,3 +37,4 @@ new grades ג׳ ד׳ ה׳ ז׳ on the home screen; 10 frozen questions per level
 ## Docs
 - [Product spec](./product-spec.md)
 - [Design](./design.md)
+- [Architecture](./architecture.md)
