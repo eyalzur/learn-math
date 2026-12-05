@@ -11,9 +11,9 @@
 - [x] Implementation — developer — 2026-12-05
 - [x] Tests — qa — 2026-12-05 (551 e2e passed, unit ✓)
 
-**Current phase:** done — waiting for merge
+**Current phase:** done — מוזג ל-`main`
 **Branch:** `feature/all-grades-topics`
-**PR:** not opened yet
+**PR:** https://github.com/eyalzur/learn-math/pull/149 — מוזג 2026-12-05
 
 ## Decisions so far (user)
 - 2026-12-05 — "כל הכיתות, כל הדברים, מה שכתבת בול ככה. תמציא אנימציות לכל דבר, אחר כך נעשה

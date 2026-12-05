@@ -6,7 +6,7 @@ architecture, implementation notes, and tests.
 
 | Feature | Status | Details |
 |---|---|---|
-| כל הנושאים החדשים — כיתות א׳ עד ח׳ | 🟢 done — ממתין למיזוג | [status](./all-grades-topics/status.md) |
+| כל הנושאים החדשים — כיתות א׳ עד ח׳ | 🟢 done — מוזג ל-main | [status](./all-grades-topics/status.md) |
 | אנימציות הסבר לכיתה א׳ | 🟢 done — מוזג ל-main (#145) | [status](./grade1-explain-animations/status.md) |
 | ניקוד לטקסט הלימוד | 🟢 done — מוזג ל-main (#148) | [status](./nikud/status.md) |
 | ארבעה נושאים חדשים לכיתה ב׳ | 🟢 done — מוזג ל-main (#147) | [status](./grade2-new-topics/status.md) |
