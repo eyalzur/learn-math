@@ -3,7 +3,7 @@ type: Process
 title: "איך מתקשרים עם המשתמש בצ'אט"
 description: "תמיד בעברית, קצר, רק שורות תחתונות — התחקיר שייך לקומיטים ולתיעוד."
 tags: [process, chat, hebrew]
-aliases: ["צ'אט", "תקשורת", "עברית"]
+x-kb-aliases: ["צ'אט", "תקשורת", "עברית"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

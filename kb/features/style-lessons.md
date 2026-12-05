@@ -3,10 +3,10 @@ type: Feature
 title: "שיעור על סגנון תרגיל"
 description: "דרך שנייה להיכנס לתרגול — \"מה בא אחרי\" במקום \"מספרים עד 20, רמה קלה\" — כדי שאפשר יהיה לחזור על מה שהמורה לימד היום."
 tags: [feature, style, lessons]
-aliases: ["style-lessons"]
+x-kb-aliases: ["style-lessons"]
 status: stable
 sources:
-  - {resource: ../../docs/features/style-lessons/status.md, hash: "23b09fd4"}
+  - {resource: ../../docs/features/style-lessons/status.md, x-kb-hash: "23b09fd4"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

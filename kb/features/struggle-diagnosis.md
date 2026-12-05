@@ -3,10 +3,10 @@ type: Feature
 title: "אבחון קשיים לאורך זמן"
 description: "מסך \"ההתקדמות שלי\" מזהה נושא עם שלושה תרגולים רצופים מתחת ל-70%, ומציע קישור ישיר לתרגול נוסף בו."
 tags: [feature, struggle, diagnosis]
-aliases: ["struggle-diagnosis"]
+x-kb-aliases: ["struggle-diagnosis"]
 status: stable
 sources:
-  - {resource: ../../docs/features/struggle-diagnosis/status.md, hash: "ac164d6e"}
+  - {resource: ../../docs/features/struggle-diagnosis/status.md, x-kb-hash: "ac164d6e"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

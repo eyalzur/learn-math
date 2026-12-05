@@ -3,10 +3,10 @@ type: Feature
 title: "תרגול שנקטע חוזר לנקודה המדויקת"
 description: "יציאה מתרגול באמצע (חזרה/סגירה/מעבר-תלמיד) וחזרה לאותו נושא/רמה/סגנון ממשיכה בדיוק מהשאלה, הציון החלקי, והשאלות-שכבר-נראו של אותה ריצה — לא מתחילה מחדש."
 tags: [feature, resume, interrupted, practice]
-aliases: ["resume-interrupted-practice"]
+x-kb-aliases: ["resume-interrupted-practice"]
 status: stable
 sources:
-  - {resource: ../../docs/features/resume-interrupted-practice/status.md, hash: "3e114702"}
+  - {resource: ../../docs/features/resume-interrupted-practice/status.md, x-kb-hash: "3e114702"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

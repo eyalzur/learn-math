@@ -3,10 +3,10 @@ type: Feature
 title: "הרגשה כיפית, כמו משחק"
 description: "מהלך חזותי ותחושתי על פני כל האפליקציה — כיפי, מגניב, מזמין, כמו משחק — לא רק מסך הסיום."
 tags: [feature, playful, redesign]
-aliases: ["playful-redesign"]
+x-kb-aliases: ["playful-redesign"]
 status: stable
 sources:
-  - {resource: ../../docs/features/playful-redesign/status.md, hash: "d1392154"}
+  - {resource: ../../docs/features/playful-redesign/status.md, x-kb-hash: "d1392154"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

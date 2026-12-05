@@ -3,10 +3,10 @@ type: Feature
 title: "זרקור-מנוחה — סדר לפי מיקום-מסך, ובולטות גבוהה יותר"
 description: "רוויזיה לזרקור-המנוחה הקיים:"
 tags: [feature, idle, spotlight, direction, visibility]
-aliases: ["idle-spotlight-direction-visibility"]
+x-kb-aliases: ["idle-spotlight-direction-visibility"]
 status: stable
 sources:
-  - {resource: ../../docs/features/idle-spotlight-direction-visibility/status.md, hash: "48fb0e40"}
+  - {resource: ../../docs/features/idle-spotlight-direction-visibility/status.md, x-kb-hash: "48fb0e40"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

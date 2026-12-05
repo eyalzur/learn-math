@@ -106,7 +106,7 @@ test("every question sits under the topic it claims, and that topic is in the sy
  * whoever adds a rule wants to see all twelve places it catches, not fix one and re-run.
  *
  * **Adding a rule is adding an entry here.** See
- * `.claude/skills/_shared/references/content-rules.md` for when a review comment is worth
+ * `kb/process/content-rules.md` for when a review comment is worth
  * turning into one, and when it is better fixed in place.
  */
 const RULES: {

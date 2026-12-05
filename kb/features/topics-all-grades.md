@@ -3,10 +3,10 @@ type: Feature
 title: "בחירת נושא לכיתות ו׳ ו-ח׳"
 description: "רותם ועומר בוחרים נושא לפני רמה, כמו מיקה."
 tags: [feature, topics, all, grades]
-aliases: ["topics-all-grades"]
+x-kb-aliases: ["topics-all-grades"]
 status: stable
 sources:
-  - {resource: ../../docs/features/topics-all-grades/status.md, hash: "0844222b"}
+  - {resource: ../../docs/features/topics-all-grades/status.md, x-kb-hash: "0844222b"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

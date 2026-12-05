@@ -3,7 +3,7 @@ type: Rule
 title: "לכל שאלה חייב להיות analogy"
 description: "שדה חובה: הקומפיילר מסרב לשאלה בלי דימוי מהחיים. קריטריון קבלה שלא נשען על זיכרון."
 tags: [rule, content, analogy]
-aliases: ["analogy", "דימוי", "דימוי מהחיים"]
+x-kb-aliases: ["analogy", "דימוי", "דימוי מהחיים"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

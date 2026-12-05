@@ -3,10 +3,10 @@ type: Feature
 title: "רמות הופכות לתרגול מסתגל — כל נושאי רותם ועומר"
 description: "הרחבת הקושי המסתגל (טמפלייט + קושי בזמן אמת, שכבר עובד בנושא אחד — חיבור עד 100) לכל `12` הנושאים של רותם ועומר; בורר הרמות מתבטל, ואורך תרגול עולה מ-`10` ל-`20` שאלות."
 tags: [feature, levels, practice]
-aliases: ["levels-as-practice"]
+x-kb-aliases: ["levels-as-practice"]
 status: stable
 sources:
-  - {resource: ../../docs/features/levels-as-practice/status.md, hash: "87103fa6"}
+  - {resource: ../../docs/features/levels-as-practice/status.md, x-kb-hash: "87103fa6"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

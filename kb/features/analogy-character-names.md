@@ -3,10 +3,10 @@ type: Feature
 title: "שמות קבועים לדמויות בדימויים"
 description: "דימויים בבנקי השאלות הקבועים מוחלפים מתיאור גנרי (\"ילד אחד\") לשלושה שמות מאושרים — דניאל, יעל, נועם."
 tags: [feature, analogy, character, names]
-aliases: ["analogy-character-names"]
+x-kb-aliases: ["analogy-character-names"]
 status: stable
 sources:
-  - {resource: ../../docs/features/analogy-character-names/status.md, hash: "059fea9f"}
+  - {resource: ../../docs/features/analogy-character-names/status.md, x-kb-hash: "059fea9f"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

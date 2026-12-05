@@ -3,10 +3,10 @@ type: Feature
 title: "זרקור-מנוחה — תנועה עדינה ומתמשכת על המסך"
 description: "זרקור עדין (נשימה/זוהר) עובר בין כרטיסים/כפתורים על המסך, אחד בכל רגע, כל עוד שום דבר לא נלחץ."
 tags: [feature, idle, spotlight]
-aliases: ["idle-spotlight"]
+x-kb-aliases: ["idle-spotlight"]
 status: stable
 sources:
-  - {resource: ../../docs/features/idle-spotlight/status.md, hash: "caa8ee1a"}
+  - {resource: ../../docs/features/idle-spotlight/status.md, x-kb-hash: "caa8ee1a"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

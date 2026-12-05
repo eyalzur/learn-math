@@ -3,7 +3,7 @@ type: Trap
 title: "StrictMode + Math.random() בנושא אדפטיבי — פלייקי רק ב-dev"
 description: "כשל e2e לא-עקבי בנושא אדפטיבי הוא כנראה תקלת dev של React StrictMode, לא רגרסיה באתר החי."
 tags: [trap, react, strictmode, adaptive, flaky]
-aliases: ["StrictMode", "Math.random", "פלייקי", "withoutRepeatingPrompt"]
+x-kb-aliases: ["StrictMode", "Math.random", "פלייקי", "withoutRepeatingPrompt"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

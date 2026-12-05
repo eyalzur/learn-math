@@ -3,12 +3,12 @@ type: Feature
 title: "אנימציות הסבר לכיתה ב׳ — חמשת הנושאים, מחליפות את העמודה האנכית"
 description: "ב'איך פותרים?' של כיתה ב׳ כל חמשת הנושאים (חיבור, חיסור, כפל/חילוק, צורות, שעון) מקבלים אנימציה שמתחילה בלחיצה, בכתוב ובאדפטיבי."
 tags: [feature, grade2, animation, explanation, place-value, clock, shapes]
-aliases: ["grade2-explain-animations", "אנימציות כיתה ב", "placeMat", "tensMatScene"]
+x-kb-aliases: ["grade2-explain-animations", "אנימציות כיתה ב", "placeMat", "tensMatScene"]
 status: stable
 sources:
-  - {resource: ../../src/data/placeMat.ts, hash: "7c0f6dd4"}
-  - {resource: ../../src/data/shapeFacts.ts, hash: "2e5d04d0"}
-  - {resource: ../../src/data/questionExplanation.ts, hash: "867361e1"}
+  - {resource: ../../src/data/placeMat.ts, x-kb-hash: "7c0f6dd4"}
+  - {resource: ../../src/data/shapeFacts.ts, x-kb-hash: "2e5d04d0"}
+  - {resource: ../../src/data/questionExplanation.ts, x-kb-hash: "867361e1"}
 generated: {by: "claude/sonnet-5.5", at: "2026-12-04T15:00:00Z"}
 ---
 # מה

@@ -3,7 +3,7 @@ type: Trap
 title: "האתר החי למטה בלי שקוד נגע בו — Pages כבוי בהגדרות"
 description: "workflow הפריסה נכשל ב-404: Settings → Pages → Source חייב להיות GitHub Actions. הגדרה שרק בעל החשבון משנה."
 tags: [trap, pages, deploy, 404]
-aliases: ["pages 404", "האתר לא עובד", "Deploy to GitHub Pages"]
+x-kb-aliases: ["pages 404", "האתר לא עובד", "Deploy to GitHub Pages"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

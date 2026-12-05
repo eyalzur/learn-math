@@ -3,10 +3,10 @@ type: Feature
 title: "תרגול בתשובה סופית + ניקוד וסטטיסטיקה"
 description: "מחליפים את תרגול-המחברת (ציור יד) בהקלדת תשובה סופית + משוב מיידי + הסבר על טעות + ניקוד וסטטיסטיקה שמצטברים לאורך זמן."
 tags: [feature, scored, answer, practice]
-aliases: ["scored-answer-practice"]
+x-kb-aliases: ["scored-answer-practice"]
 status: stable
 sources:
-  - {resource: ../../docs/features/scored-answer-practice/status.md, hash: "706807e6"}
+  - {resource: ../../docs/features/scored-answer-practice/status.md, x-kb-hash: "706807e6"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

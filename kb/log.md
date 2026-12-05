@@ -2,6 +2,11 @@
 
 ## 2026-12-05
 
+* **Creation** one-skill-per-role — user decision 2026-12-05
+* **Update** process — pipeline, branch-pr-merge, run-tests, review-request rewritten as this app's procedure for the shared role skills; content-rules moved in from .claude/skills/_shared
+* **Update** rtl-math-direction — refreshed after source change
+* **Update** school-world — refreshed after source change
+* **Update** grade1-explain-animations — refreshed after source change
 * **Update** no-scroll-screens, two-apps-kids-and-parents — old app removal
 * **Creation** all-grades-topics — 57 topics, 8 grades, fraction/minus keys
 

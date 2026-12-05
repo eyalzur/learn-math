@@ -3,10 +3,10 @@ type: Feature
 title: "סילבוס מלא לכיתה ב׳"
 description: "מוסיפים לכיתה ב׳ של מיקה שני נושאים חדשים (כפל וחילוק — מבוא, וצורות וגופים) ומרחיבים את חיבור/חיסור מטווח 100 לטווח 1000, בעקבות מחקר בתוכנית הלימודים הרשמית של משרד החינוך."
 tags: [feature, grade2, syllabus]
-aliases: ["grade2-syllabus"]
+x-kb-aliases: ["grade2-syllabus"]
 status: stable
 sources:
-  - {resource: ../../docs/features/grade2-syllabus/status.md, hash: "a8823c8d"}
+  - {resource: ../../docs/features/grade2-syllabus/status.md, x-kb-hash: "a8823c8d"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

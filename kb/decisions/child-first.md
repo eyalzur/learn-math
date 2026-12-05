@@ -3,7 +3,7 @@ type: Decision
 title: "עקרון-על: מה שעוזר לילד/ה שטעו"
 description: "זה לא פרויקט הדגמה — כל החלטה נשפטת לפי האם היא עוזרת לילד/ה שכרגע טעו."
 tags: [decision, product]
-aliases: ["child first", "עקרון על"]
+x-kb-aliases: ["child first", "עקרון על"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

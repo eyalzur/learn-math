@@ -3,7 +3,7 @@ type: Decision
 title: "הילד/ה לעולם לא ממתין/ה לשרת"
 description: "ההסבר הקיים מוצג מיד; השרת רק משפר. יוצא מן הכלל: פעולה שהילד/ה יזם/ה במפורש."
 tags: [decision, server, ux]
-aliases: ["לא ממתין לשרת", "server wait"]
+x-kb-aliases: ["לא ממתין לשרת", "server wait"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

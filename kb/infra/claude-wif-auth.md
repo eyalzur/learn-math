@@ -3,7 +3,7 @@ type: Infra
 title: "אימות מול Claude דרך Workload Identity Federation"
 description: "בלי מפתח API: חשבון שירות ב-GCP, federation rule ב-Anthropic Console, וה-SDK מחליף OAuth בעצמו."
 tags: [infra, auth, wif, anthropic]
-aliases: ["WIF", "workload identity", "federation", "anthropic auth"]
+x-kb-aliases: ["WIF", "workload identity", "federation", "anthropic auth"]
 status: deprecated
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

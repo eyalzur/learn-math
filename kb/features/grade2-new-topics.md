@@ -3,7 +3,7 @@ type: Feature
 title: "ארבעה נושאים חדשים לכיתה ב׳ — מדידות וכסף, חצי ורבע, בעיות מילוליות עד 100, זוגי/אי-זוגי וסדרות"
 description: "ארבעה נושאים אדפטיביים חדשים בכיתה ב׳ (סה״כ 9), רמה 1 עד 20 והעליונה עד 100, לכל שאלה אנימציה משלה בשדה anim."
 tags: [feature, grade2, adaptive, measurement, money, fractions, word-problems, parity, sequences, animation]
-aliases: ["grade2-new-topics", "מדידות וכסף", "חצי ורבע", "בעיות מילוליות עד 100", "זוגי, אי-זוגי וסדרות"]
+x-kb-aliases: ["grade2-new-topics", "מדידות וכסף", "חצי ורבע", "בעיות מילוליות עד 100", "זוגי, אי-זוגי וסדרות"]
 status: stable
 sources:
   - {resource: ../../src/data/grade2.ts}

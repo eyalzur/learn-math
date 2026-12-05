@@ -3,10 +3,10 @@ type: Feature
 title: "מחברת: עמודת כפתורים ממוקדת + הצעת הפעולה הבאה"
 description: "שתי עמודות כפתורים עגולים (זום/ניקוי משמאל-למעלה, בחירת כלי מימין-למטה) וכפתור שגדל כדי להציע לתלמיד/ה מתי לעבור בין כתיבה להזזת התצוגה."
 tags: [feature, notebook, toolbar, redesign]
-aliases: ["notebook-toolbar-redesign"]
+x-kb-aliases: ["notebook-toolbar-redesign"]
 status: deprecated
 sources:
-  - {resource: ../../docs/features/notebook-toolbar-redesign/status.md, hash: "7fa74407"}
+  - {resource: ../../docs/features/notebook-toolbar-redesign/status.md, x-kb-hash: "7fa74407"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 > ⚠️ **הוסר** — מחברת הציור הוחלפה ב-[תרגול בתשובה סופית](/features/scored-answer-practice.md).

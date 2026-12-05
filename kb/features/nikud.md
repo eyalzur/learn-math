@@ -3,7 +3,7 @@ type: Feature
 title: "ניקוד לטקסט הלימוד — אוטומטי בכיתות א׳–ב׳, הגדרה לכל תלמיד"
 description: "שאלות, רמזים, הסברים וכיתובי אנימציה מוצגים עם ניקוד; ההגדרה אוטומטי/תמיד/אף פעם לכל תלמיד; הניקוד מחושב מראש עם Dicta."
 tags: [feature, nikud, hebrew, settings, grade1, grade2, accessibility]
-aliases: ["nikud", "ניקוד", "withNikud", "NikudContext", "VITE_NIKUD_DEFAULT"]
+x-kb-aliases: ["nikud", "ניקוד", "withNikud", "NikudContext", "VITE_NIKUD_DEFAULT"]
 status: stable
 sources:
   - {resource: ../../src/data/nikud.ts}

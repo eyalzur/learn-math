@@ -3,7 +3,7 @@ type: Student
 title: "רותם — כיתה ו׳"
 description: "כיתה קטנה, אבל חומר של כיתה ו׳ רגילה. תרגול לפי רמות."
 tags: [student, grade6, rotem]
-aliases: ["רותם", "rotem"]
+x-kb-aliases: ["רותם", "rotem"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

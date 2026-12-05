@@ -3,11 +3,11 @@ type: Trap
 title: "מגבלת רישום לפי IP שוברת את e2e של הענן"
 description: "ה-API מגביל ל-20 פרופילי ילד חדשים בשעה ל-IP, וחבילת הבדיקות של הענן עוברת אותה; ובדיקות 'N השיעורים החדשים' דורשות התקדמות שעון."
 tags: [trap, e2e, api, playwright]
-aliases: ["REGISTRATIONS_PER_HOUR", "מגבלת רישום", "cloud e2e flaky", "חותמות זמן שוות"]
+x-kb-aliases: ["REGISTRATIONS_PER_HOUR", "מגבלת רישום", "cloud e2e flaky", "חותמות זמן שוות"]
 status: stable
 sources:
-  - {resource: ../../api/src/index.ts, hash: "e8e3ff8e"}
-  - {resource: ../../docs/features/cloud-levels-and-grades/status.md, hash: "a68c38e5"}
+  - {resource: ../../api/src/index.ts, x-kb-hash: "e8e3ff8e"}
+  - {resource: ../../docs/features/cloud-levels-and-grades/status.md, x-kb-hash: "a68c38e5"}
 generated: {by: "claude/sonnet-5-5", at: "2026-11-29T12:00:00Z"}
 ---
 # הבעיה

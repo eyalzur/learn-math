@@ -3,10 +3,10 @@ type: Feature
 title: "חוקי בחירת מספרים לפי קושי — 12 המחוללים האדפטיביים"
 description: "המספרים שהמחוללים בוחרים תלויים ברמת הקושי בפועל — קטנים ברמה הראשונה, גדלים בהדרגה עם הקושי — במקום טווח קבוע ורחב שמפיק לפעמים מספרים גדולים כבר בשאלה הראשונה."
 tags: [feature, difficulty, number, scaling]
-aliases: ["difficulty-number-scaling"]
+x-kb-aliases: ["difficulty-number-scaling"]
 status: stable
 sources:
-  - {resource: ../../docs/features/difficulty-number-scaling/status.md, hash: "c2a27fb8"}
+  - {resource: ../../docs/features/difficulty-number-scaling/status.md, x-kb-hash: "c2a27fb8"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

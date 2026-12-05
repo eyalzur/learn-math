@@ -3,10 +3,10 @@ type: Feature
 title: "מסכים שמתאימים למסך בלי גלילה"
 description: "כל מסך חוץ ממסכי שאלה/שיעור (כבר טופלו) נכנס שלם ל-390×844 בלי גלילה, לפי מדידה אמיתית ב-Playwright — לא ניחוש."
 tags: [feature, scroll, screens]
-aliases: ["no-scroll-screens"]
+x-kb-aliases: ["no-scroll-screens"]
 status: stable
 sources:
-  - {resource: ../../docs/features/no-scroll-screens/status.md, hash: "9b9341e2"}
+  - {resource: ../../docs/features/no-scroll-screens/status.md, x-kb-hash: "9b9341e2"}
 generated: {by: "process:kb-migration", at: "2026-12-05T12:00:00Z"}
 ---
 # סיכום

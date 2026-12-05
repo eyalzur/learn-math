@@ -3,7 +3,7 @@ type: Infra
 title: "שרת הקראה בעברית (server/) ב-Cloud Run"
 description: "Node+Express קטן: POST /synthesize מקבל טקסט עברי ומחזיר MP3 מ-Google Cloud TTS. השרת היחיד בפרויקט היום."
 tags: [infra, server, tts, cloud-run]
-aliases: ["tts server", "synthesize", "שרת הקראה", "hebrew-tts-server"]
+x-kb-aliases: ["tts server", "synthesize", "שרת הקראה", "hebrew-tts-server"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T23:00:00Z"}
 ---

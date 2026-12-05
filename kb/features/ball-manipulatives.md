@@ -3,10 +3,10 @@ type: Feature
 title: "ויזואליזציית-כדורים — חיבור, חיסור (והשוואה — נדחתה לסבב-המשך)"
 description: "ציור-כדורים מונפש בהסבר של שאלת חיבור/חיסור/השוואת-גודל (טווח-יחידות בשלב זה) — מראה את הפעולה עצמה, לא רק טקסט."
 tags: [feature, ball, manipulatives]
-aliases: ["ball-manipulatives"]
+x-kb-aliases: ["ball-manipulatives"]
 status: stable
 sources:
-  - {resource: ../../docs/features/ball-manipulatives/status.md, hash: "4cafaca6"}
+  - {resource: ../../docs/features/ball-manipulatives/status.md, x-kb-hash: "4cafaca6"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

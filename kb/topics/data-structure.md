@@ -3,7 +3,7 @@ type: Topic
 title: "מבנה נתוני התוכן (src/data)"
 description: "איפה כל דבר: curriculum, בנקי שאלות לפי כיתה, מחוללים אדפטיביים, הסברים, התקדמות."
 tags: [topic, data, architecture]
-aliases: ["src/data", "curriculum", "Grade", "בנקי שאלות"]
+x-kb-aliases: ["src/data", "curriculum", "Grade", "בנקי שאלות"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

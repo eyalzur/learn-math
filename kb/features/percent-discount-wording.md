@@ -3,10 +3,10 @@ type: Feature
 title: "ניסוח ברור לשאלות הנחה באחוזים"
 description: "ארבע שאלות הנחה באחוזים מנוסחות מחדש כמשפט שלם עם פריט קונקרטי; החשבון לא השתנה."
 tags: [feature, percent, discount, wording]
-aliases: ["percent-discount-wording"]
+x-kb-aliases: ["percent-discount-wording"]
 status: stable
 sources:
-  - {resource: ../../docs/features/percent-discount-wording/status.md, hash: "7d046286"}
+  - {resource: ../../docs/features/percent-discount-wording/status.md, x-kb-hash: "7d046286"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

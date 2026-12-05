@@ -3,10 +3,10 @@ type: Feature
 title: "מכסת שיעורים שבועית"
 description: "מספר השיעורים בשבוע חסום; שיעורים נוספים \"נרכשים\" כרגע בחינם (10 בשבוע), מוכן לחבילות ותשלום בעתיד."
 tags: [feature, weekly, lesson, cap]
-aliases: ["weekly-lesson-cap"]
+x-kb-aliases: ["weekly-lesson-cap"]
 status: stable
 sources:
-  - {resource: ../../docs/features/weekly-lesson-cap/status.md, hash: "98b75722"}
+  - {resource: ../../docs/features/weekly-lesson-cap/status.md, x-kb-hash: "98b75722"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

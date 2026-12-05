@@ -25,12 +25,12 @@ React + TypeScript + Vite.
   "צריך את הריוויו שלך על X" אסור; "ראה בטבלה למעלה" אינה הוראה; PR שני בלי ארבעה שדות — לא מזכירים אותו כדבר שדורש ריוויו. ל-PR של תיעוד: **איפה** = קישור לקובץ, **איך** = איזה סעיף. הכלי: skill `review-ready`.
 
 ## 4. איך עובדים על הקוד
-1. **כל שינוי עובר `/feature <תיאור>`**: product → design → architecture → implementation → tests. כל שלב כותב ב-`docs/features/<slug>/`, עושה קומיט, ומעדכן `status.md`. **לא מדלגים על שלבים.** כללים משותפים: `.claude/skills/_shared/references/`.
+1. **כל שינוי עובר `/feature <תיאור>`**: product → design → architecture → implementation → tests. כל שלב כותב ב-`docs/features/<slug>/`, עושה קומיט, ומעדכן `status.md`. **לא מדלגים על שלבים.** ה-skills של התפקידים משותפים לכל האפליקציות (`~/.claude/skills/`). מה שייחודי לפרויקט הזה (תבניות, פורמט `status.md`, גרסה, בדיקות, ריוויו) נמצא ב-`kb/process/`. ההחלטה: `kb/decisions/one-skill-per-role.md`.
 2. **בראנץ' משלו עם PR** (`feature/<slug>` / `fix/<slug>`). `main` **נפרס אוטומטית לאתר החי** — אין push ישיר. רק המתאם פותח PR, אחרי בדיקות ירוקות. **לא ממזגים בלי אישור מפורש** — המיזוג דרך skill `merge-pr`.
 3. **בדיקות לפני "מוכן"** — פעם אחת, ומחכים:
    ```bash
    npm run build && npm run lint && npx playwright test --workers=1
    ```
    `--workers=1` מקומית חובה (הסיבה: `/kb-ask ריצות מקבילות`).
-4. **הרצת סקילי העיצוב** (`app-design-system`, `motion-feedback-rewards`, `ui-ux-polish`): קודם `/kb-ask הרצת סקילי העיצוב` — יש גבולות (היקף, זהות, בדיקות, החלטות שדורשות את המשתמש).
+4. **הרצת סקילי העיצוב** (`app-designer`, ומתוכו `app-design-system`, `motion-feedback-rewards` ו-`design-loop`): קודם `/kb-ask הרצת סקילי העיצוב` — יש גבולות (היקף, זהות, בדיקות, החלטות שדורשות את המשתמש).
 5. **תיעוד:** כל פיצ'ר ב-`docs/features/<slug>/` (האינדקס: `docs/features/README.md`). כשמוזג PR — skill `merge-pr` מעדכן את `status.md`, את האינדקס ואת ה-KB.

@@ -3,10 +3,10 @@ type: Feature
 title: "תרגול אדפטיבי מתחיל לפי היסטוריה, לא מאפס בכל פעם"
 description: "כל נושא אדפטיבי (מיקה/רותם/עומר) יתחיל מרמת הקושי האחרונה שהתלמיד/ה הגיע/ה אליה בנושא הזה, לא תמיד מהרמה הקלה ביותר."
 tags: [feature, adaptive, lesson, start]
-aliases: ["adaptive-lesson-start"]
+x-kb-aliases: ["adaptive-lesson-start"]
 status: stable
 sources:
-  - {resource: ../../docs/features/adaptive-lesson-start/status.md, hash: "8cc64ca1"}
+  - {resource: ../../docs/features/adaptive-lesson-start/status.md, x-kb-hash: "8cc64ca1"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

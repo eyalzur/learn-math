@@ -3,10 +3,10 @@ type: Feature
 title: "דיוק בתיאור טעות התהליך + גיוון דימוי במשוואות חיבוריות"
 description: "שני דיוקים:"
 tags: [feature, teacher, reading, precision]
-aliases: ["teacher-reading-precision"]
+x-kb-aliases: ["teacher-reading-precision"]
 status: stable
 sources:
-  - {resource: ../../docs/features/teacher-reading-precision/status.md, hash: "89d88e4d"}
+  - {resource: ../../docs/features/teacher-reading-precision/status.md, x-kb-hash: "89d88e4d"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

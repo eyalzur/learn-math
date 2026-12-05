@@ -3,10 +3,10 @@ type: Feature
 title: "המורה כותבת על הדף באדום/ירוק"
 description: "כש\"שלח למורה\" חוזר, המורה כותבת הערה קצרה וצבעונית (ירוק/אדום) ישירות על הדף עצמו — לא רק בפאנל הטקסט הקיים מתחת למחברת — ומזכירה את `errorPointer` הקיים כשיש פירוט קונקרטי על מה השתבש."
 tags: [feature, notebook, teacher, marks]
-aliases: ["notebook-teacher-marks"]
+x-kb-aliases: ["notebook-teacher-marks"]
 status: deprecated
 sources:
-  - {resource: ../../docs/features/notebook-teacher-marks/status.md, hash: "7deee380"}
+  - {resource: ../../docs/features/notebook-teacher-marks/status.md, x-kb-hash: "7deee380"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 > ⚠️ **הוסר** — מחברת הציור הוחלפה ב-[תרגול בתשובה סופית](/features/scored-answer-practice.md).

@@ -3,10 +3,10 @@ type: Feature
 title: "ציור לשברים"
 description: "ההסבר שאחרי טעות בשאלת שברים מציג עיגול מחולק — כמה חלקים, מה הערך בכל חלק, ואילו נלקחו."
 tags: [feature, fraction, diagram]
-aliases: ["fraction-diagram"]
+x-kb-aliases: ["fraction-diagram"]
 status: stable
 sources:
-  - {resource: ../../docs/features/fraction-diagram/status.md, hash: "e0f1242d"}
+  - {resource: ../../docs/features/fraction-diagram/status.md, x-kb-hash: "e0f1242d"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

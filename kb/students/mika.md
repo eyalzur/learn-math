@@ -3,7 +3,7 @@ type: Student
 title: "מיקה — כיתה א׳"
 description: "בת 7, עדיין לומדת לקרוא: כל טקסט קצר ורצוי שיוקרא בקול."
 tags: [student, grade1, mika]
-aliases: ["מיקה", "mika"]
+x-kb-aliases: ["מיקה", "mika"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---
