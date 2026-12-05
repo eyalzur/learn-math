@@ -1,3 +1,4 @@
+import { moreSceneFor } from "./more";
 import { ltr, thenMath, type Scene } from "./sceneKit";
 import { scaleFor, rowY, beatT, ease, clamp01, LINE_Y } from "./geometry";
 import { NumberAxis } from "./NumberAxis";
@@ -333,5 +334,6 @@ export function sceneFor(a: ExplainAnimation): Scene {
     case "halfTens": return halfTensScene(a.n);
     case "pairs": return pairsScene(a.n, a.want);
     case "sequence": return sequenceScene(a.terms, a.gap);
+    default: return moreSceneFor(a);
   }
 }

@@ -1,6 +1,7 @@
 import type { Question } from "./curriculum";
 import { clockFace } from "./clockFace";
 import { readShapeQuestion, type ShapeQuestion } from "./shapeFacts";
+import { validMore, type MoreAnimation } from "./moreAnim";
 
 /**
  * Which explanation animation a question gets — plain numbers only, no React, so it can be
@@ -44,7 +45,8 @@ export type ExplainAnimation =
   | { kind: "pie"; parts: 2 | 4; wholes: number }
   | { kind: "halfTens"; n: number }
   | { kind: "pairs"; n: number; want: "even" | "odd" }
-  | { kind: "sequence"; terms: number[]; gap: number };
+  | { kind: "sequence"; terms: number[]; gap: number }
+  | MoreAnimation;
 
 const inRange = (lo: number, hi: number, ...ns: number[]) => ns.every((n) => Number.isInteger(n) && n >= lo && n <= hi);
 
@@ -137,5 +139,6 @@ function valid(a: ExplainAnimation, answer: number): boolean {
       const t = a.terms, step = t[1] - t[0];
       return t.length === 5 && inRange(0, 100, ...t) && step !== 0 && t.every((v, i) => i === 0 || v - t[i - 1] === step) && inRange(0, 4, a.gap) && answer === t[a.gap];
     }
+    default: return validMore(a, answer);
   }
 }

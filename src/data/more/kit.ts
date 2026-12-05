@@ -1,0 +1,68 @@
+import type { Question } from "../curriculum";
+import type { ExplainAnimation } from "../explainAnimation";
+import { type Rng, makeFreshId, pick, randInt, withoutLeakingHints } from "../adaptiveHelpers";
+
+/**
+ * The shared shape of the topics added in docs/features/all-grades-topics: every topic is
+ * three tiers, each tier a function that writes one question with its hints, steps, an
+ * analogy and its explanation animation. `generatorOf` turns that into the
+ * `generate(difficulty, rng)` an adaptive topic needs.
+ *
+ * Imports only types and adaptiveHelpers.ts (no runtime import of curriculum.ts —
+ * kb/traps/circular-data-imports.md).
+ */
+
+export type { Rng };
+export { pick, randInt };
+
+export interface QDef {
+  prompt: string;
+  answer: number;
+  hints: [string, string];
+  steps: { label: string; math?: string }[];
+  analogy: string;
+  anim: ExplainAnimation;
+  choices?: readonly [number, number];
+}
+
+export interface TopicDef {
+  /** Unique across the app, used in ids. */
+  id: string;
+  grade: string;
+  title: string;
+  style: string;
+  /** One line per tier, for the preview and the docs: what the tier asks. */
+  tierNotes: [string, string, string];
+  tiers: [(rng: Rng) => QDef, (rng: Rng) => QDef, (rng: Rng) => QDef];
+}
+
+/** Math inside a Hebrew sentence: isolated, left to right. */
+export const bt = (s: string | number) => `\`${typeof s === "number" ? num(s) : s}\``;
+/** A run of numbers (a sequence) kept left to right inside Hebrew text. */
+export const ltr = (s: string) => `⁦${s}⁩`;
+/** A number as written in the app: minus sign −, thousands with commas from 10,000. */
+export function num(n: number): string {
+  const neg = n < 0;
+  const [i, d] = String(Math.abs(Math.round(n * 1e6) / 1e6)).split(".");
+  const int = i.length > 4 ? i.replace(/\B(?=(\d{3})+(?!\d))/g, ",") : i;
+  return `${neg ? "−" : ""}${int}${d ? `.${d}` : ""}`;
+}
+/** A signed number in an expression: negatives in brackets. */
+export const sn = (n: number) => (n < 0 ? `(${num(n)})` : num(n));
+export const frac = (n: number, d: number) => `${n}/${d}`;
+export const r2 = (v: number) => Math.round(v * 100) / 100;
+export const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a % b));
+export const lcm = (a: number, b: number) => (a * b) / gcd(a, b);
+export const shuffle = <T,>(xs: T[], rng: Rng) => xs.map((x) => [rng(), x] as const).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
+/** Picks one of several question shapes. */
+export const oneOf = (rng: Rng, ...fs: ((rng: Rng) => QDef)[]) => pick(fs, rng)(rng);
+
+export function generatorOf(def: TopicDef) {
+  const freshId = makeFreshId(`more-${def.id}`);
+  return (difficulty: number, rng: Rng = Math.random): Question =>
+    withoutLeakingHints(() => {
+      const tier = def.tiers[Math.max(1, Math.min(3, Math.round(difficulty))) - 1];
+      const q = tier(rng);
+      return { id: freshId(rng), topic: def.title, style: def.style, ...q };
+    });
+}

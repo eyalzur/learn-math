@@ -124,3 +124,7 @@
 .na-piece.out { fill: #f3f3f6; stroke-dasharray: 3 3; }
 .na-rod-line { stroke: rgba(255,255,255,.55); stroke-width: 1; }
 .na-divide { stroke: #c9b8d6; stroke-width: 1.5; stroke-dasharray: 4 4; }
+
+/* docs/features/all-grades-topics: Hebrew and maths text drawn in the new scenes. */
+.na-he { direction: rtl; unicode-bidi: plaintext; font-family: var(--sans); letter-spacing: 0; }
+.na-mnum { direction: ltr; font-family: var(--heading); letter-spacing: 0; }
