@@ -5,13 +5,13 @@
 `previews/all-topics/` (https://claude.ai/artifact/EL8dMZR6ihanLj9qynRh1Q).
 
 ## Progress
-- [ ] Product spec — product-manager
+- [x] Product spec — product-manager — 2026-12-05
 - [ ] Design — designer
 - [ ] Architecture — tech-lead
 - [ ] Implementation — developer
 - [ ] Tests — qa
 
-**Current phase:** prototype — ממתין לריוויו של המשתמש על דף התצוגה
+**Current phase:** design
 **Branch:** `feature/all-grades-topics`
 **PR:** not opened yet
 
@@ -22,6 +22,7 @@
   it (a cube train in cubes, pencils and ribbons in paper clips, rugs in steps); the picture
   draws the object in its own colour.
 - 2026-12-05 — grade ב׳ "בעיות בשני שלבים": told with cubes, not a number line.
+- 2026-12-05 — "מעולה. תמזג.": yes to the four recommendations below, and approval to merge once green.
 - 2026-12-05 — fractions: a fraction key on the number pad (option 2), only in topics that
   need it — the user accepted the recommendation: grade ד׳ and up, fraction topics only
   (equivalence, simplifying, different denominators, comparison); grade ג׳ keeps `?/9`.
@@ -29,7 +30,9 @@
   `previews/fraction-pad/` (https://claude.ai/artifact/YRX5fHWscXPSxZDeYiBRsk).
 
 ## Open questions / blockers
-- Minus key for negative answers (grade ז׳, some ח׳) — recommended: shown only in topics that need it.
-- New grades ג׳, ד׳, ה׳, ז׳ on the home screen — recommended: all of them.
-- Written levels — recommended: freeze 10 questions per level from each generator.
-- Open on the fraction mock: is "נכון, אבל אפשר לצמצם עוד" an error or only a note; does the key need a written label.
+None. (Settled 2026-12-05 with "מעולה. תמזג.": minus key only in topics with negative answers;
+new grades ג׳ ד׳ ה׳ ז׳ on the home screen; 10 frozen questions per level; "נכון, אבל אפשר
+לצמצם עוד" is wrong only in "simplify" questions.)
+
+## Docs
+- [Product spec](./product-spec.md)
