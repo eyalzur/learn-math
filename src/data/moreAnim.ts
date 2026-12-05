@@ -14,7 +14,10 @@ export type Frac = readonly [number, number];
 export type MoreAnimation =
   /** A number line from lo to hi with a tick every `tick`. The ball starts at `start` and hops to each `to` in turn.
    *  ask "land": where it ends; "count": how many hops; "sum": the distance travelled (end − start). */
-  | { kind: "nline"; lo: number; hi: number; tick: number; start: number; hops: { to: number; label: string }[]; ask: "land" | "count" | "sum"; unit?: string; captions?: string[] }
+  /** `pins`: numbers flagged on the line from the first moment (the two numbers a comparison
+   *  is about). `ring`: the one the picture ends on, when it is not where the walk stops —
+   *  "which is smaller?" walks past the smaller one to the bigger, then rings the smaller. */
+  | { kind: "nline"; lo: number; hi: number; tick: number; start: number; hops: { to: number; label: string }[]; ask: "land" | "count" | "sum"; unit?: string; captions?: string[]; pins?: number[]; ring?: number }
   /** A place-value table. ask "digit"/"value" of the column 10^exp; "shift": n × 10^by (digits slide). */
   | { kind: "placeTable"; n: number; exps: number[]; ask: { type: "digit" | "value"; exp: number } | { type: "shift"; by: number } | { type: "build" } }
   /** Column addition or subtraction, decimals aligned on the point. */
@@ -157,7 +160,8 @@ export function moreResult(a: MoreAnimation): number | null {
     case "nline": {
       const end = a.hops.length ? a.hops[a.hops.length - 1].to : a.start;
       const all = [a.start, ...a.hops.map((h) => h.to)];
-      if (a.hi <= a.lo || all.some((v) => v < a.lo || v > a.hi) || (a.hi - a.lo) / a.tick > 40) return null;
+      if (a.hi <= a.lo || [...all, ...(a.pins ?? [])].some((v) => v < a.lo || v > a.hi) || (a.hi - a.lo) / a.tick > 40) return null;
+      if (a.ring !== undefined) return a.pins?.includes(a.ring) && a.ask === "land" ? a.ring : null;
       return a.ask === "land" ? end : a.ask === "count" ? a.hops.length : r6(end - a.start);
     }
     case "placeTable": {

@@ -1,4 +1,4 @@
-import { type QDef, type Rng, type TopicDef, bt, ltr, num, oneOf, pick, r2, randInt, sn } from "./kit";
+import { type QDef, type Rng, type TopicDef, bt, compareOnLine, ltr, num, oneOf, pick, r2, randInt, sn } from "./kit";
 
 /** Grade 7 (ז׳) — a new grade, nine topics. Signed numbers, first algebra, geometry. */
 
@@ -24,7 +24,6 @@ function negCompare(rng: Rng): QDef {
   if (a === b || (a >= 0 && b >= 0)) b = -Math.abs(a) - randInt(1, 4, rng);
   const bigger = rng() < 0.5;
   const answer = bigger ? Math.max(a, b) : Math.min(a, b);
-  const other = answer === a ? b : a;
   const lo = Math.min(a, b, 0) - 1, hi = Math.max(a, b, 0) + 1;
   return {
     prompt: `מה ${bigger ? "גדול" : "קטן"} יותר: ${num(a)} או ${num(b)}?`,
@@ -33,7 +32,7 @@ function negCompare(rng: Rng): QDef {
     hints: ["על ישר המספרים: ימינה — גדול יותר, שמאלה — קטן יותר", "כל מספר שלילי קטן מאפס, וקטן מכל מספר חיובי"],
     steps: [{ label: bigger ? "ימינה יותר על הישר:" : "שמאלה יותר על הישר:", math: num(answer) }],
     analogy: "טמפרטורה: מינוס 8 מעלות קר יותר ממינוס 2",
-    anim: { kind: "nline", lo, hi, tick: 1, start: other, hops: [{ to: answer, label: bigger ? "ימינה" : "שמאלה" }], ask: "land" },
+    anim: compareOnLine(a, b, bigger, lo, hi, 1),
   };
 }
 

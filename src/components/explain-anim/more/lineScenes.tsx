@@ -8,10 +8,10 @@ import { Axis, He, Num, INK, PINK, PURPLE, YELLOW, at, fmt, lin, linScale, m , c
  * number and hops, each hop labelled; the last caption names what was asked — where it
  * landed, how many hops, or how far it went.
  */
-export function nlineScene(a: { lo: number; hi: number; tick: number; start: number; hops: { to: number; label: string }[]; ask: "land" | "count" | "sum"; unit?: string; captions?: string[] }): Scene {
+export function nlineScene(a: { lo: number; hi: number; tick: number; start: number; hops: { to: number; label: string }[]; ask: "land" | "count" | "sum"; unit?: string; captions?: string[]; pins?: number[]; ring?: number }): Scene {
   const sc = linScale(a.lo, a.hi, 26, 334);
   const pts = [a.start, ...a.hops.map((h) => h.to)];
-  const end = pts[pts.length - 1];
+  const end = a.ring ?? pts[pts.length - 1];
   const each = a.hops.length > 6 ? 0.6 : 1;
   const hopStart = (i: number) => 1 + i * each;
   const last = hopStart(a.hops.length);
@@ -37,11 +37,12 @@ export function nlineScene(a: { lo: number; hi: number; tick: number; start: num
       const ball = i < a.hops.length ? ballOnHop(sc, i === 0 ? a.start : pts[i], pts[i + 1], ts[i]) : ballOnHop(sc, from, from, 0);
       return (
         <>
-          <Axis sc={sc} lo={a.lo} hi={a.hi} tick={a.tick} marks={marks.filter((_, k) => k === 0 || ts[k - 1] > 0.5)} strong={[a.start, ...(p >= last ? [end] : [])]} />
+          <Axis sc={sc} lo={a.lo} hi={a.hi} tick={a.tick} marks={a.pins ? (a.lo <= 0 && a.hi >= 0 ? [0] : []) : marks.filter((_, k) => k === 0 || ts[k - 1] > 0.5)} strong={a.pins ? [0] : [a.start, ...(p >= last ? [end] : [])]} />
           {a.hops.map((h, k) => (
             <Hop key={k} sc={sc} from={pts[k]} to={h.to} t={ts[k]} label={h.label} />
           ))}
-          <Flag sc={sc} v={a.start} tone="purple" on={at(p, 0, 0.5)} below />
+          {!a.pins && <Flag sc={sc} v={a.start} tone="purple" on={at(p, 0, 0.5)} below />}
+          {a.pins?.map((v) => <Flag key={v} sc={sc} v={v} tone={p >= last && v === end ? "pink" : "purple"} on={1} below />)}
           {p >= last && <Ring sc={sc} v={end} />}
           <Ball cx={ball.cx} cy={ball.cy} />
           {p >= last && a.ask !== "land" && (

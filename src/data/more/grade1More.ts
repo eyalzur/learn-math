@@ -1,4 +1,4 @@
-import { type QDef, type Rng, type TopicDef, bt, ltr, oneOf, pick, randInt, shuffle } from "./kit";
+import { type QDef, type Rng, type TopicDef, bt, compareOnLine, ltr, oneOf, pick, randInt, shuffle } from "./kit";
 
 /** Grade 1 (א׳): six new topics, added after the existing five. Numbers up to 100. */
 
@@ -28,7 +28,6 @@ function compare100(rng: Rng): QDef {
   if (a === b || b < 10 || b % 10 === 0 && a % 10 === 0) return compare100(rng);
   const bigger = rng() < 0.6;
   const answer = bigger ? Math.max(a, b) : Math.min(a, b);
-  const other = answer === a ? b : a;
   return {
     prompt: bigger ? `מה גדול יותר, ${a} או ${b}?` : `מה קטן יותר, ${a} או ${b}?`,
     answer,
@@ -41,10 +40,10 @@ function compare100(rng: Rng): QDef {
       { label: bigger ? "הגדול יותר:" : "הקטן יותר:", math: `${answer}` },
     ],
     analogy: bigger ? "שתי ערמות של קוביות — זו עם יותר מגדלים של עשר היא הגבוהה" : "שני ארנקים — בזה עם פחות שטרות של עשר יש פחות כסף",
-    anim: {
-      kind: "nline", lo: 0, hi: 100, tick: 10, start: other, hops: [{ to: answer, label: bigger ? "ימינה" : "שמאלה" }], ask: "land",
-      captions: [`על ישר המספרים: ${ltr(String(other))} כאן.`, bigger ? `${ltr(String(answer))} ימינה ממנו — ימינה זה גדול יותר.` : `${ltr(String(answer))} שמאלה ממנו — שמאלה זה קטן יותר.`, `${bigger ? "הגדול" : "הקטן"}: ${ltr(String(answer))}.`],
-    },
+    anim: compareOnLine(a, b, bigger, 0, 100, 10,
+      Math.floor(a / 10) !== Math.floor(b / 10)
+        ? `ב-${ltr(String(Math.max(a, b)))} יש ${Math.floor(Math.max(a, b) / 10)} מוטות של עשר, וב-${ltr(String(Math.min(a, b)))} רק ${Math.floor(Math.min(a, b) / 10)}.`
+        : `אותו מספר מוטות של עשר, אבל ${Math.max(a, b) % 10} קוביות בודדות יותר מ-${Math.min(a, b) % 10}.`),
   };
 }
 

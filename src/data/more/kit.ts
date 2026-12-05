@@ -110,3 +110,39 @@ export function markNegatives(text: string): string {
     .map((part) => (part.startsWith("`") ? part : part.replace(/\(−\d+(?:\.\d+)?\)|−\d+(?:\.\d+)?/g, (n) => `\`${n}\``)))
     .join("");
 }
+
+/**
+ * "Which is bigger / smaller, a or b?" on the number line: both numbers flagged from the
+ * start, then a walk that reaches them in order — from 0 when both sit on the same side of
+ * it, from the negative one through 0 when they don't — and the answer ringed at the end.
+ * `why` is the reason in words for the last caption ("ב-85 יש 8 מוטות של עשר, וב-55 רק 5").
+ * Reported 2026-12-05: one hop labelled "ימינה" from one number to the other showed neither
+ * where the numbers are nor why.
+ */
+export function compareOnLine(a: number, b: number, bigger: boolean, lo: number, hi: number, tick: number, why?: string) {
+  const small = Math.min(a, b), big = Math.max(a, b);
+  const answer = bigger ? big : small;
+  const N = (v: number) => ltr(num(v));
+  let start: number, hops: { to: number; label: string }[], c1: string, c2: string;
+  if (small >= 0) {
+    start = 0;
+    hops = [{ to: small, label: "ימינה" }, { to: big, label: "ימינה" }];
+    c1 = `מתחילים ב-${N(0)} והולכים ימינה. קודם מגיעים ל-${N(small)}.`;
+    c2 = `ממשיכים ימינה עד ${N(big)}.`;
+  } else if (big <= 0) {
+    start = 0;
+    hops = [{ to: big, label: "שמאלה" }, { to: small, label: "שמאלה" }];
+    c1 = `מתחילים ב-${N(0)} והולכים שמאלה. קודם מגיעים ל-${N(big)}.`;
+    c2 = `ממשיכים שמאלה עד ${N(small)}.`;
+  } else {
+    start = small;
+    hops = [{ to: 0, label: "ימינה" }, { to: big, label: "ימינה" }];
+    c1 = `מ-${N(small)} הולכים ימינה ומגיעים ל-${N(0)}.`;
+    c2 = `ממשיכים ימינה עד ${N(big)}.`;
+  }
+  const verdict = bigger ? `${N(big)} ימינה יותר — הוא הגדול.` : `${N(small)} שמאלה יותר — הוא הקטן.`;
+  return {
+    kind: "nline" as const, lo, hi, tick, start, hops, ask: "land" as const, pins: [a, b], ring: answer,
+    captions: [`שני המספרים על הישר: ${N(a)} ו-${N(b)}.`, c1, c2, why ? `${why} ${verdict}` : verdict],
+  };
+}
