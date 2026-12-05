@@ -76,6 +76,9 @@ export type MoreAnimation =
   /** Two objects measured in the same unit: `colors` paint each object, `unit` is what is
    *  laid under it (cubes — the object is built from them; clips; steps), `captions` say it
    *  in words that agree with the object's gender. */
+  /** A word problem told with cubes: groups of cubes arrive (each at its own beat, in its own
+   *  colour), then the last `take` are crossed out; what is left is the answer. Rows of `per`. */
+  | { kind: "cubeStory"; parts: { n: number; tone: number; beat: number }[]; take: number; takeBeat?: number; per: number; captions: string[] }
   | { kind: "lengths"; a: number; b: number; ask: "a" | "diff" | "longer"; names: [string, string]; colors?: [string, string]; unit?: "cube" | "clip" | "step"; thing?: "train" | "pencil" | "ribbon" | "rug"; captions?: string[] }
   /** base^exp as repeated multiplication. */
   | { kind: "power"; base: number; exp: number };
@@ -150,6 +153,7 @@ function solveMeet([m1, b1]: [number, number], [m2, b2]: [number, number]) {
 /** What the picture ends on, worked out from its own numbers. Null when the numbers make no picture. */
 export function moreResult(a: MoreAnimation): number | null {
   switch (a.kind) {
+    case "cubeStory": return a.parts.reduce((t, x) => t + x.n, 0) - a.take;
     case "nline": {
       const end = a.hops.length ? a.hops[a.hops.length - 1].to : a.start;
       const all = [a.start, ...a.hops.map((h) => h.to)];
@@ -285,6 +289,10 @@ export function validMore(a: MoreAnimation, answer: number): boolean {
     case "fracDiv": return a.n <= 6 && a.f[1] <= 12;
     case "fracMixed": return a.whole <= 5 && a.f[1] <= 12 && a.f[0] < a.f[1];
     case "rect": return a.w <= 20 && a.h <= 20;
+    case "cubeStory": {
+      const total = a.parts.reduce((t, x) => t + x.n, 0);
+      return a.parts.length >= 1 && a.parts.length <= 10 && a.parts.every((x) => x.n >= 1 && Number.isInteger(x.n)) && total <= 100 && a.take >= 0 && a.take < total && a.per >= 2 && a.per <= 10 && a.captions.length >= 2;
+    }
     case "similar": {
       // A real triangle (each side shorter than the other two together), so it can be drawn true.
       const [x, y, z] = a.small;

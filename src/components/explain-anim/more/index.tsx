@@ -3,6 +3,7 @@ import type { Scene } from "../sceneKit";
 import { balanceScene, convertScene, planeScene, powerScene, stepsScene } from "./algebraScenes";
 import { areaModelScene, boxScene, circleScene, compositeScene, prismScene, rectScene, shapeAreaScene } from "./areaScenes";
 import { arrayScene, chartScene, lengthsScene, probScene } from "./dataScenes";
+import { cubeStoryScene } from "./storyScene";
 import { fracAddScene, fracCompareScene, fracDivScene, fracEquivScene, fracMixedScene, fracMulScene, fracOfScene } from "./fracScenes";
 import { angleScene, polyScene, quadScene, similarScene } from "./geoScenes";
 import { nlineScene, rayScene } from "./lineScenes";
@@ -43,6 +44,7 @@ export function moreSceneFor(a: MoreAnimation): Scene {
     case "convert": return convertScene(a.value, a.factor, a.from, a.to, a.dir);
     case "digitSum": return digitSumScene(a.n, a.by, a.ask);
     case "lengths": return lengthsScene(a);
+    case "cubeStory": return cubeStoryScene(a);
     case "power": return powerScene(a.base, a.exp);
   }
 }

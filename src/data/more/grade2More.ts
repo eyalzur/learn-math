@@ -108,43 +108,69 @@ export const numberLine100: TopicDef = {
 
 // ------------------------------------------------------------------ בעיות בשני שלבים
 
-const TWO_STEP: ((a: number, b: number, c: number) => string)[] = [
-  (a, b, c) => `באלבום היו ${a} מדבקות. קנו עוד ${b}, ואחר כך נתנו ${c} לחברים. כמה מדבקות יש עכשיו?`,
-  (a, b, c) => `בספרייה היו ${a} ספרים על המדף. הוסיפו ${b} ספרים, ואחר כך השאילו ${c}. כמה ספרים על המדף עכשיו?`,
-  (a, b, c) => `בחווה היו ${a} תרנגולות. נקנו עוד ${b}, ו-${c} עברו ללול אחר. כמה תרנגולות נשארו בחווה?`,
-  (a, b, c) => `בקופה היו ${a} שקלים. הכניסו עוד ${b}, ואחר כך הוציאו ${c}. כמה שקלים יש בקופה?`,
+/** Two-step stories: something there, more came, some left. `one` names what a single cube stands for. */
+const TWO_STEP: { text: (a: number, b: number, c: number) => string; one: string }[] = [
+  { text: (a, b, c) => `באלבום היו ${a} מדבקות. קנו עוד ${b}, ואחר כך נתנו ${c} לחברים. כמה מדבקות יש עכשיו?`, one: "מדבקה אחת" },
+  { text: (a, b, c) => `בספרייה היו ${a} ספרים על המדף. הוסיפו ${b} ספרים, ואחר כך השאילו ${c}. כמה ספרים על המדף עכשיו?`, one: "ספר אחד" },
+  { text: (a, b, c) => `בחווה היו ${a} תרנגולות. נקנו עוד ${b}, ו-${c} עברו ללול אחר. כמה תרנגולות נשארו בחווה?`, one: "תרנגולת אחת" },
+  { text: (a, b, c) => `בקופה היו ${a} שקלים. הכניסו עוד ${b}, ואחר כך הוציאו ${c}. כמה שקלים יש בקופה?`, one: "שקל אחד" },
 ];
 
 function twoStep(rng: Rng, max: number): QDef {
   const a = randInt(Math.floor(max / 5), Math.floor(max / 2), rng), b = randInt(Math.floor(max / 10) + 2, max - a - 1, rng), c = randInt(2, a + b - 2, rng);
   const mid = a + b, answer = mid - c;
-  const tick = max <= 20 ? 1 : 10;
+  const story = pick(TWO_STEP, rng);
   return {
-    prompt: pick(TWO_STEP, rng)(a, b, c),
+    prompt: story.text(a, b, c),
     answer,
     hints: ["שני שלבים: קודם מה שנוסף, ואחר כך מה שירד", `שלב ראשון: ${bt(`${a} + ${b}`)}`],
     steps: [{ label: "קודם מוסיפים:", math: `${a} + ${b} = ${mid}` }, { label: "אחר כך מורידים:", math: `${mid} − ${c} = ${answer}` }],
     analogy: "כמו מעלית: עולה כמה קומות, ואז יורדת כמה",
-    anim: { kind: "nline", lo: 0, hi: max <= 20 ? 20 : Math.ceil(mid / 10) * 10, tick, start: a, hops: [{ to: mid, label: `+${b}` }, { to: answer, label: `−${c}` }], ask: "land" },
+    anim: {
+      kind: "cubeStory",
+      parts: [{ n: a, tone: 0, beat: 0 }, { n: b, tone: 1, beat: 1 }],
+      take: c,
+      takeBeat: 2,
+      per: 10,
+      captions: [
+        `כל קובייה היא ${story.one}. בהתחלה: ${ltr(String(a))}.`,
+        `נוספו עוד ${ltr(String(b))}: ${ltr(`${a} + ${b} = ${mid}`)}.`,
+        `ירדו ${ltr(String(c))} — מוחקים אותן: ${ltr(`${mid} − ${c} = ${answer}`)}.`,
+        `נשארו ${ltr(String(answer))}.`,
+      ],
+    },
   };
 }
 
-const GROUP_STEP: ((g: number, k: number, extra: number) => string)[] = [
-  (g, k, e) => `קנו ${g} חבילות של ${k} עפרונות, ועוד ${e} עפרונות בודדים. כמה עפרונות קנו בסך הכול?`,
-  (g, k, e) => `בגן ${g} שולחנות, וליד כל שולחן ${k} כיסאות. הביאו עוד ${e} כיסאות. כמה כיסאות יש בגן?`,
-  (g, k, e) => `על המדף ${g} צנצנות, ובכל אחת ${k} עוגיות. ליד המדף עוד ${e} עוגיות. כמה עוגיות בסך הכול?`,
+/** Equal groups and some more: `group` is one group's name (singular), `one` what a cube stands for. */
+const GROUP_STEP: { text: (g: number, k: number, extra: number) => string; groups: string; one: string }[] = [
+  { text: (g, k, e) => `קנו ${g} חבילות של ${k} עפרונות, ועוד ${e} עפרונות בודדים. כמה עפרונות קנו בסך הכול?`, groups: "חבילות", one: "עיפרון אחד" },
+  { text: (g, k, e) => `בגן ${g} שולחנות, וליד כל שולחן ${k} כיסאות. הביאו עוד ${e} כיסאות. כמה כיסאות יש בגן?`, groups: "שולחנות", one: "כיסא אחד" },
+  { text: (g, k, e) => `על המדף ${g} צנצנות, ובכל אחת ${k} עוגיות. ליד המדף עוד ${e} עוגיות. כמה עוגיות בסך הכול?`, groups: "צנצנות", one: "עוגייה אחת" },
 ];
 
 function groupsPlus(rng: Rng): QDef {
   const g = randInt(3, 6, rng), k = randInt(4, 10, rng), e = randInt(3, 9, rng);
   const prod = g * k;
+  const story = pick(GROUP_STEP, rng);
   return {
-    prompt: pick(GROUP_STEP, rng)(g, k, e),
+    prompt: story.text(g, k, e),
     answer: prod + e,
     hints: ["קודם הקבוצות השוות — כפל. אחר כך מוסיפים את הבודדים", `שלב ראשון: ${bt(`${g} × ${k}`)}`],
     steps: [{ label: "הקבוצות:", math: `${g} × ${k} = ${prod}` }, { label: "ועוד הבודדים:", math: `${prod} + ${e} = ${prod + e}` }],
     analogy: "כמו לספור ארגזים מלאים, ואחר כך את מה שמונח לידם",
-    anim: { kind: "steps", lines: [`${g} × ${k} + ${e}`, `${prod} + ${e}`, `${prod + e}`], notes: [`${g} קבוצות של ${k}, ועוד ${e}.`, `קודם הכפל: ${ltr(`${g} × ${k} = ${prod}`)}.`, `ואז מוסיפים: ${ltr(`${prod} + ${e} = ${prod + e}`)}.`] },
+    anim: {
+      kind: "cubeStory",
+      // One row per group, in alternating colours; the single ones come after, in a third colour.
+      parts: [...Array.from({ length: g }, (_, i) => ({ n: k, tone: i % 2, beat: (i * 0.6) / g })), { n: e, tone: 2, beat: 1 }],
+      take: 0,
+      per: k,
+      captions: [
+        `כל קובייה היא ${story.one}. ${ltr(String(g))} ${story.groups}, בכל שורה ${ltr(String(k))}: ${ltr(`${g} × ${k} = ${prod}`)}.`,
+        `ועוד ${ltr(String(e))} בודדים: ${ltr(`${prod} + ${e} = ${prod + e}`)}.`,
+        `בסך הכול ${ltr(String(prod + e))}.`,
+      ],
+    },
   };
 }
 
