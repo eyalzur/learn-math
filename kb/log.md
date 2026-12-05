@@ -2,6 +2,9 @@
 
 ## 2026-12-05
 
+* **Update** school-world, cloud-levels-and-grades — old header replaced by avatar menu
+* **Creation** lock-panel-z-index — trap
+* **Creation** kids-profile-menu — new feature concept, #151
 * **Creation** one-skill-per-role — user decision 2026-12-05
 * **Update** process — pipeline, branch-pr-merge, run-tests, review-request rewritten as this app's procedure for the shared role skills; content-rules moved in from .claude/skills/_shared
 * **Update** rtl-math-direction — refreshed after source change

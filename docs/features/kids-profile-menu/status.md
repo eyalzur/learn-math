@@ -9,9 +9,9 @@
 - [x] Implementation — developer — 2026-12-06
 - [x] Tests — qa — 2026-12-06
 
-**Current phase:** done — waiting for merge (e2e 551 · cloud 51+51 · unit · api 26, all green 2026-12-06)
+**Current phase:** done — מוזג ל-`main` (e2e 551 · cloud 51+51 · unit · api 26, all green 2026-12-06)
 **Branch:** `feature/kids-profile-menu`
-**PR:** not opened yet
+**PR:** https://github.com/eyalzur/learn-math/pull/151 — מוזג 2026-12-06
 
 ## Open questions / blockers
 None (both product questions resolved as recommended: the name is in the menu title; no settings row when there is nothing to set).
