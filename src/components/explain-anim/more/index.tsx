@@ -42,7 +42,7 @@ export function moreSceneFor(a: MoreAnimation): Scene {
     case "similar": return similarScene(a.small, a.k, a.ask);
     case "convert": return convertScene(a.value, a.factor, a.from, a.to, a.dir);
     case "digitSum": return digitSumScene(a.n, a.by, a.ask);
-    case "lengths": return lengthsScene(a.a, a.b, a.ask, a.names);
+    case "lengths": return lengthsScene(a);
     case "power": return powerScene(a.base, a.exp);
   }
 }

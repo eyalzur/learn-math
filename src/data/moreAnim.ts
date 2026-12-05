@@ -73,7 +73,10 @@ export type MoreAnimation =
   | { kind: "convert"; value: number; factor: number; from: string; to: string; dir: "down" | "up" }
   | { kind: "digitSum"; n: number; by: 3 | 9; ask: "sum" | "rem" }
   /** Two lengths built of cubes. ask the length of `a`, or the difference. */
-  | { kind: "lengths"; a: number; b: number; ask: "a" | "diff" | "longer"; names: [string, string] }
+  /** Two objects measured in the same unit: `colors` paint each object, `unit` is what is
+   *  laid under it (cubes — the object is built from them; clips; steps), `captions` say it
+   *  in words that agree with the object's gender. */
+  | { kind: "lengths"; a: number; b: number; ask: "a" | "diff" | "longer"; names: [string, string]; colors?: [string, string]; unit?: "cube" | "clip" | "step"; thing?: "train" | "pencil" | "ribbon" | "rug"; captions?: string[] }
   /** base^exp as repeated multiplication. */
   | { kind: "power"; base: number; exp: number };
 

@@ -1,3 +1,4 @@
+import type { MoreAnimation } from "../../../data/moreAnim";
 import type { Scene } from "../sceneKit";
 import { He, INK, Num, ORANGE, PINK, PURPLE, TONES, YELLOW, YELLOW_L, at, fmt, lin, m, capMarks } from "./kit";
 
@@ -173,37 +174,71 @@ export function arrayScene(total: number, cols: number, ask: "rows" | "rem" | "d
 
 // ------------------------------------------------------------------ lengths in cubes
 
-export function lengthsScene(a: number, b: number, ask: "a" | "diff" | "longer", names: [string, string]): Scene {
+export function lengthsScene(q: Extract<MoreAnimation, { kind: "lengths" }>): Scene {
+  const { a, b, ask, names } = q;
+  const unit = q.unit ?? "cube", thing = q.thing ?? "train";
+  const colors = q.colors ?? [TONES[0], TONES[1]];
   const cell = Math.min(20, 240 / Math.max(a, b));
-  const x0 = 90;
+  const x0 = 70;
   const longer = a >= b ? 0 : 1;
+  const unitWord = { cube: "קוביות", clip: "מהדקים", step: "צעדים" }[unit];
   const captions =
-    ask === "a"
-      ? [`מודדים את ${names[0]} בקוביות.`, `סופרים: ${m(String(a))} קוביות.`]
+    q.captions ??
+    (ask === "a"
+      ? [`מודדים ב${unitWord}.`, `סופרים: ${m(String(a))} ${unitWord}.`]
       : ask === "longer"
-        ? [`מניחים את שניהם אחד מתחת לשני, מאותה התחלה.`, `${names[longer]} ארוך יותר: ${m(String(Math.max(a, b)))} קוביות.`]
-        : [`מניחים אחד מתחת לשני, מאותה התחלה.`, `${names[0]}: ${m(String(a))}. ${names[1]}: ${m(String(b))}.`, `החלק שבולט: ${m(`${Math.max(a, b)} − ${Math.min(a, b)} = ${Math.abs(a - b)}`)} קוביות.`];
+        ? [`מניחים את שניהם אחד מתחת לשני, מאותה התחלה.`, `${names[longer]}: ${m(String(Math.max(a, b)))} ${unitWord}.`]
+        : [`מניחים אחד מתחת לשני, מאותה התחלה.`, `${names[0]}: ${m(String(a))}. ${names[1]}: ${m(String(b))}.`, `החלק שבולט: ${m(`${Math.max(a, b)} − ${Math.min(a, b)} = ${Math.abs(a - b)}`)} ${unitWord}.`]);
+  const ROW = unit === "cube" ? cell + 18 : cell + 34;
   return {
     beats: captions.length,
-    h: ask === "a" ? 70 : 104,
+    h: ask === "a" ? 24 + ROW : 24 + 2 * ROW,
     captions,
     draw: (p) => {
       const t = at(p, 0.2, 1);
-      const row = (n: number, y: number, tone: number, label: string) => (
+      // The object itself, in its own colour. A cube train IS its cubes; anything else is drawn
+      // as the object, with the units laid out under it as they are counted.
+      const object = (n: number, y: number, color: string) => {
+        const w = n * cell;
+        if (thing === "pencil")
+          return (
+            <g>
+              <rect x={x0} y={y + 3} width={w - 10} height={cell - 6} rx={2} fill={color} />
+              <path d={`M ${x0 + w - 10} ${y + 3} L ${x0 + w} ${y + cell / 2} L ${x0 + w - 10} ${y + cell - 3} Z`} fill="#f3d9a6" />
+              <path d={`M ${x0 + w - 3} ${y + cell / 2 - 2} L ${x0 + w} ${y + cell / 2} L ${x0 + w - 3} ${y + cell / 2 + 2} Z`} fill={INK} />
+            </g>
+          );
+        if (thing === "ribbon") return <path d={`M ${x0} ${y + cell / 2} q ${w / 8} -6 ${w / 4} 0 t ${w / 4} 0 t ${w / 4} 0 t ${w / 4} 0`} stroke={color} strokeWidth={7} fill="none" strokeLinecap="round" />;
+        return <rect x={x0} y={y + 2} width={w} height={cell - 4} rx={5} fill={color} opacity={0.85} />;
+      };
+      const units = (n: number, y: number, len: number) =>
+        Array.from({ length: Math.ceil(n * t) }, (_, i) => {
+          const extra = ask === "diff" && p >= 2 && i >= Math.min(a, b);
+          const x = x0 + i * cell;
+          const stroke = extra ? ORANGE : "var(--text-h)";
+          if (unit === "clip") return <rect key={i} x={x + 1.5} y={y + 2} width={cell - 3} height={8} rx={4} fill={extra ? YELLOW : "#fff"} stroke={stroke} strokeWidth={1.3} />;
+          if (unit === "step") return <ellipse key={i} cx={x + cell / 2} cy={y + 7} rx={cell / 2 - 2} ry={5} fill={extra ? YELLOW : "#e9e1f7"} stroke={stroke} strokeWidth={1.2} />;
+          // A cube keeps its train's colour; the part that sticks out gets a thick orange outline
+          // (a yellow fill would vanish on a yellow train).
+          return <rect key={i} x={x + 1.5} y={y + 0.5} width={cell - 3} height={cell - 3} rx={3} fill={colors[len]} stroke={extra ? ORANGE : "#fff"} strokeWidth={extra ? 2.6 : 1} />;
+        });
+      const row = (n: number, y: number, k: number) => (
         <g>
-          <He x={x0 - 8} y={y + cell / 2 + 5} size={12} anchor="start">{label}</He>
-          {Array.from({ length: Math.ceil(n * t) }, (_, i) => {
-            const extra = ask === "diff" && p >= 2 && i >= Math.min(a, b);
-            return <rect key={i} x={x0 + i * cell + 1} y={y} width={cell - 2} height={cell - 2} rx={3} fill={extra ? YELLOW : TONES[tone]} stroke={extra ? ORANGE : "none"} />;
-          })}
+          <He x={x0 - 8} y={y + cell / 2 + 5} size={12} anchor="start">{names[k]}</He>
+          {unit === "cube" ? units(n, y, k) : (
+            <>
+              {object(n, y, colors[k])}
+              {units(n, y + cell + 2, k)}
+            </>
+          )}
           {p >= 1 && <Num x={x0 + n * cell + 10} y={y + cell / 2 + 5} size={13} anchor="start">{n}</Num>}
         </g>
       );
       return (
         <>
-          {row(a, 16, 0, names[0])}
-          {ask !== "a" && row(b, 16 + cell + 18, 1, names[1])}
-          {ask !== "a" && <path d={`M ${x0} 8 V ${16 + 2 * cell + 26}`} stroke={INK} strokeWidth={1.4} strokeDasharray="3 3" />}
+          {row(a, 12, 0)}
+          {ask !== "a" && row(b, 12 + ROW, 1)}
+          {ask !== "a" && <path d={`M ${x0} 4 V ${12 + 2 * ROW - 4}`} stroke={INK} strokeWidth={1.4} strokeDasharray="3 3" />}
         </>
       );
     },

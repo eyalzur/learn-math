@@ -1,4 +1,4 @@
-import { type QDef, type Rng, type TopicDef, bt, ltr, oneOf, pick, randInt } from "./kit";
+import { type QDef, type Rng, type TopicDef, bt, ltr, oneOf, pick, randInt, shuffle } from "./kit";
 
 /** Grade 1 (א׳): six new topics, added after the existing five. Numbers up to 100. */
 
@@ -234,50 +234,86 @@ export const shapes1: TopicDef = {
 
 // ------------------------------------------------------------------ השוואת אורכים ומדידה
 
-/** Two things to compare: how each is called in a sentence, its short label in the picture, and whether the noun is feminine. */
-const PAIRS: { a: string; b: string; la: string; lb: string; fem: boolean }[] = [
-  { a: "החבל הירוק", b: "החבל הכחול", la: "ירוק", lb: "כחול", fem: false },
-  { a: "העיפרון האדום", b: "העיפרון השחור", la: "אדום", lb: "שחור", fem: false },
-  { a: "הרכבת האדומה", b: "הרכבת הצהובה", la: "אדומה", lb: "צהובה", fem: true },
-  { a: "השרשרת הסגולה", b: "השרשרת הלבנה", la: "סגולה", lb: "לבנה", fem: true },
-  { a: "הנחש הכתום", b: "הנחש הוורוד", la: "כתום", lb: "ורוד", fem: false },
+/**
+ * Two things of one kind, measured in a unit that suits them: a train built from cubes is
+ * counted in its cubes; pencils and ribbons are measured with paper clips; rugs with steps.
+ * Sentences say "באורך N", which needs no gender agreement; `fem` is only for "ארוך/ארוכה יותר".
+ */
+type Thing = { kind: "train" | "pencil" | "ribbon" | "rug"; noun: string; plural: string; fem: boolean; unit: "cube" | "clip" | "step" };
+const THINGS: Thing[] = [
+  { kind: "train", noun: "רכבת", plural: "רכבות", fem: true, unit: "cube" },
+  { kind: "pencil", noun: "עיפרון", plural: "עפרונות", fem: false, unit: "clip" },
+  { kind: "ribbon", noun: "סרט", plural: "סרטים", fem: false, unit: "clip" },
+  { kind: "rug", noun: "שטיח", plural: "שטיחים", fem: false, unit: "step" },
 ];
-const longWord = (fem: boolean) => (fem ? "ארוכה" : "ארוך");
+/** Colour words (masculine, feminine) and the colour they paint. Spelled as they read after
+ *  the definite ה- ("הוורוד"), the only way they appear in a sentence. */
+const COLORS: { m: string; f: string; hex: string }[] = [
+  { m: "אדום", f: "אדומה", hex: "#ff5a5a" },
+  { m: "כחול", f: "כחולה", hex: "#5aa9ff" },
+  { m: "ירוק", f: "ירוקה", hex: "#4cc3a5" },
+  { m: "צהוב", f: "צהובה", hex: "#ffc93c" },
+  { m: "סגול", f: "סגולה", hex: "#8b6fe8" },
+  { m: "וורוד", f: "וורודה", hex: "#ff6fae" },
+];
+const UNIT = { cube: { word: "קוביות" }, clip: { word: "מהדקים" }, step: { word: "צעדים" } } as const;
+
+function pairOf(rng: Rng) {
+  const T = pick(THINGS, rng);
+  const [c1, c2] = shuffle(COLORS, rng);
+  const col = (c: (typeof COLORS)[number]) => (T.fem ? c.f : c.m);
+  const lead = T.unit === "cube" ? `בנינו שתי ${T.plural} מקוביות` : `מדדנו שני ${T.plural} ב${UNIT[T.unit].word}`;
+  return {
+    T, u: UNIT[T.unit].word, lead,
+    /** "הרכבת האדומה" */
+    the: [`ה${T.noun} ה${col(c1)}`, `ה${T.noun} ה${col(c2)}`] as [string, string],
+    /** Picture labels stand alone, without ה-: "ורוד", not "וורוד". */
+    short: [col(c1).replace(/^וו/, "ו"), col(c2).replace(/^וו/, "ו")] as [string, string],
+    colors: [c1.hex, c2.hex] as [string, string],
+    long: T.fem ? "ארוכה" : "ארוך",
+    longer: T.fem ? "ארוכה יותר" : "ארוך יותר",
+  };
+}
 
 function longer(rng: Rng): QDef {
-  const P = pick(PAIRS, rng);
+  const P = pairOf(rng);
   const a = randInt(3, 12, rng);
   let b = randInt(3, 12, rng);
   if (b === a) b = a + (a < 12 ? 1 : -1);
-  const L = longWord(P.fem);
+  const k = a > b ? 0 : 1;
   return {
-    prompt: `${P.a} ${L} ${a} קוביות, ו${P.b} ${L} ${b} קוביות. כמה קוביות באורך של ה${P.fem ? "ארוכה" : "ארוך"} מביניהם?`,
+    prompt: `${P.lead}. ${P.the[0]} באורך ${a} ${P.u}, ו${P.the[1]} באורך ${b} ${P.u}. מה האורך של ה${P.T.noun} ה${P.long} יותר?`,
     answer: Math.max(a, b),
-    hints: ["ארוך יותר — זה שיש בו יותר קוביות", `משווים: ${bt(a)} או ${bt(b)}?`],
-    steps: [{ label: "יותר קוביות — ארוך יותר:", math: String(Math.max(a, b)) }],
-    analogy: "שני ילדים בתור — מי שגבוה יותר מגיע עד לסימן גבוה יותר",
-    anim: { kind: "lengths", a, b, ask: "longer", names: [P.la, P.lb] },
+    hints: [`יותר ${P.u} — אורך גדול יותר`, `משווים: ${bt(a)} או ${bt(b)}?`],
+    steps: [{ label: `${P.the[k]} ${P.longer}:`, math: String(Math.max(a, b)) }],
+    analogy: "שני ילדים עומדים גב אל גב — מי שהראש שלו מגיע גבוה יותר, גבוה יותר",
+    anim: {
+      kind: "lengths", a, b, ask: "longer", names: P.short, colors: P.colors, unit: P.T.unit, thing: P.T.kind,
+      captions: ["מניחים את שניהם אחד מתחת לשני, מאותה התחלה.", `${P.the[k]} ${P.longer}: ${ltr(String(Math.max(a, b)))} ${P.u}.`],
+    },
   };
 }
 
 function lengthDiff(rng: Rng, max: number): QDef {
-  const P = pick(PAIRS, rng);
+  const P = pairOf(rng);
   const b = randInt(2, max - 3, rng), a = randInt(b + 1, max, rng);
-  const L = longWord(P.fem);
   return {
-    prompt: `${P.a} ${L} ${a} קוביות, ו${P.b} ${L} ${b} קוביות. בכמה קוביות ${P.a} ${P.fem ? "ארוכה" : "ארוך"} יותר?`,
+    prompt: `${P.lead}. ${P.the[0]} באורך ${a} ${P.u}, ו${P.the[1]} באורך ${b} ${P.u}. בכמה ${P.u} ${P.the[0]} ${P.longer}?`,
     answer: a - b,
-    hints: ["מניחים אחד ליד השני מאותה התחלה, וסופרים מה שבולט", `מ-${bt(b)} עד ${bt(a)} — כמה?`],
+    hints: ["מניחים אחד ליד השני מאותה התחלה, וסופרים כמה בולט", `מ-${bt(b)} עד ${bt(a)} — כמה?`],
     steps: [{ label: "ההפרש:", math: `${a} − ${b} = ${a - b}` }],
     analogy: "כמו להשוות שני עפרונות על השולחן — רואים כמה אחד בולט",
-    anim: { kind: "lengths", a, b, ask: "diff", names: [P.la, P.lb] },
+    anim: {
+      kind: "lengths", a, b, ask: "diff", names: P.short, colors: P.colors, unit: P.T.unit, thing: P.T.kind,
+      captions: ["מניחים אחד מתחת לשני, מאותה התחלה.", `${P.the[0]}: ${ltr(String(a))} ${P.u}. ${P.the[1]}: ${ltr(String(b))} ${P.u}.`, `החלק שבולט: ${ltr(`${a} − ${b} = ${a - b}`)} ${P.u}.`],
+    },
   };
 }
 
 function rulerLen(rng: Rng): QDef {
   const from = randInt(1, 8, rng), to = from + randInt(3, 10, rng);
   return {
-    prompt: `מדדו מחק בסרגל: הוא מתחיל ב-${from} ונגמר ב-${to}. כמה סנטימטרים אורכו?`,
+    prompt: `מדדנו מחק בסרגל: הוא מתחיל ב-${from} ונגמר ב-${to}. כמה סנטימטרים אורכו?`,
     answer: to - from,
     hints: ["סופרים את הקפיצות בסרגל מההתחלה עד הסוף, לא את המספרים", `מ-${bt(from)} עד ${bt(to)} — כמה קפיצות?`],
     steps: [{ label: "מהסוף מורידים את ההתחלה:", math: `${to} − ${from} = ${to - from}` }],
@@ -288,7 +324,7 @@ function rulerLen(rng: Rng): QDef {
 
 export const lengths1: TopicDef = {
   id: "g1-length", grade: "1", title: "השוואת אורכים ומדידה", style: "lengths1",
-  tierNotes: ["מי ארוך יותר (בקוביות)", "בכמה ארוך יותר — עד 10", "בכמה ארוך יותר עד 15, ומדידה בסרגל"],
+  tierNotes: ["מה האורך של הארוך יותר (בקוביות, מהדקים או צעדים)", "בכמה ארוך יותר — עד 10", "בכמה ארוך יותר — עד 15, ומדידה בסרגל"],
   tiers: [longer, (rng) => lengthDiff(rng, 10), (rng) => oneOf(rng, (r) => lengthDiff(r, 15), rulerLen)],
 };
 
