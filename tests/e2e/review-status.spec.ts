@@ -38,7 +38,7 @@ test("grade 1 is reviewed and behaves exactly as before", async ({ page }) => {
   await pickStudent(page);
 
   const cards = page.locator(".topic-card");
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(11); // 5, + 6 from docs/features/all-grades-topics
   await expect(page.locator(".topic-card:disabled")).toHaveCount(0);
   await expect(page.locator(".topic-soon")).toHaveCount(0);
   await expect(page.locator(".topics-notice")).toHaveCount(0);

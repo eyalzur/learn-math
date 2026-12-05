@@ -35,7 +35,7 @@ test("picking Mika offers a choice that includes grade א׳ and grade ב׳, not 
   await createAndSelectStudent(page);
 
   await expect(page.locator("h1")).toHaveText("באיזו כיתה מתרגלים היום?");
-  await expect(page.locator(".grade-card")).toHaveCount(4);
+  await expect(page.locator(".grade-card")).toHaveCount(8); // grades א׳–ח׳ (docs/features/all-grades-topics)
   await expect(page.locator(".grade-card").nth(0)).toContainText("כיתה א׳");
   await expect(page.locator(".grade-card").nth(1)).toContainText("כיתה ב׳");
 });
@@ -45,15 +45,15 @@ test("both grades stay reachable in the same visit — picking one does not lose
 }) => {
   await createAndSelectStudent(page);
   await page.locator(".grade-card").first().click(); // כיתה א׳
-  await expect(page.locator(".topic-card")).toHaveCount(GRADE_1_TOPICS.length);
+  await expect(page.locator(".topic-card")).toHaveCount(GRADE_1_TOPICS.length + 6); // + 6 from docs/features/all-grades-topics
 
   // Back to the grade choice — not stuck inside grade א׳.
   await page.locator(".link-button").first().click();
-  await expect(page.locator(".grade-card")).toHaveCount(4);
+  await expect(page.locator(".grade-card")).toHaveCount(8); // grades א׳–ח׳ (docs/features/all-grades-topics)
 
   // The other grade is right there, still offering its own topics.
   await page.locator(".grade-card").nth(1).click(); // כיתה ב׳
-  await expect(page.locator(".topic-card")).toHaveCount(9); // grade ב׳: 5 + 4 (grade2-new-topics)
+  await expect(page.locator(".topic-card")).toHaveCount(12); // grade ב׳: 5 + 4 (grade2-new-topics) + 3 (all-grades-topics)
   await expect(page.locator(".topic-card", { hasText: "חיבור עד 100" })).toHaveCount(1);
   await expect(page.locator(".topic-card", { hasText: "חיסור עד 100" })).toHaveCount(1);
 });
@@ -62,7 +62,7 @@ test("grade א׳ keeps its original five topics, unchanged by the new grade", as
   await createAndSelectStudent(page);
   await page.locator(".grade-card").first().click();
 
-  await expect(page.locator(".topic-card")).toHaveCount(GRADE_1_TOPICS.length);
+  await expect(page.locator(".topic-card")).toHaveCount(GRADE_1_TOPICS.length + 6); // + 6 from docs/features/all-grades-topics
   for (const title of GRADE_1_TOPICS) {
     await expect(page.locator(".topic-card", { hasText: title })).toHaveCount(1);
   }
@@ -111,10 +111,10 @@ test("you can walk back from the topics screen to the grade choice, and from the
 }) => {
   await createAndSelectStudent(page);
   await page.locator(".grade-card").nth(1).click();
-  await expect(page.locator(".topic-card")).toHaveCount(9); // grade ב׳: 5 + 4 (grade2-new-topics)
+  await expect(page.locator(".topic-card")).toHaveCount(12); // grade ב׳: 5 + 4 (grade2-new-topics) + 3 (all-grades-topics)
 
   await page.locator(".link-button").first().click();
-  await expect(page.locator(".grade-card")).toHaveCount(4);
+  await expect(page.locator(".grade-card")).toHaveCount(8); // grades א׳–ח׳ (docs/features/all-grades-topics)
 
   await page.locator(".link-button").first().click();
   await expect(page.locator(".student-card-wrap")).toHaveCount(1);

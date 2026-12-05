@@ -40,10 +40,10 @@ async function openTopic(page: Page, topic: string) {
 
 // ------------------------------------------------------------------ AC 1: the grade screen
 
-test("grade 2 shows 9 topics: the 5 existing, then the 4 new ones in order", async ({ page }) => {
+test("grade 2 shows the 5 existing topics, then the 4 new ones in order", async ({ page }) => {
   await openGrade2(page);
   const titles = await page.locator(".topic-card").allInnerTexts();
-  expect(titles).toHaveLength(9);
+  expect(titles).toHaveLength(12); // 9, + 3 after them from docs/features/all-grades-topics
   ALL_GRADE_2.forEach((t, i) => expect(titles[i]).toContain(t));
 });
 

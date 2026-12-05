@@ -8,14 +8,6 @@ import { createAndSelectStudent } from "./helpers/selectStudent";
 const { defaultBrowserType: _unused, ...iPhone13 } = devices["iPhone 13"];
 test.use(iPhone13);
 
-async function noPageScroll(page: Page) {
-  const { h, v } = await page.evaluate(() => ({
-    h: document.documentElement.scrollHeight,
-    v: window.innerHeight,
-  }));
-  expect(h).toBeLessThanOrEqual(v);
-}
-
 test("AC1/2: chip shows on the grade screen and the topic home, not in practice", async ({ page }) => {
   await page.goto("/learn-math/");
   await createAndSelectStudent(page, "1");
@@ -147,12 +139,12 @@ test("AC6: avatar can be chosen in the create dialog, and is optional", async ({
 test("AC7: nothing needs page scroll with the chip, and the open drawer fits 390x664", async ({ page }) => {
   await page.goto("/learn-math/");
   await createAndSelectStudent(page, "8");
-  await noPageScroll(page); // grade picker
-  await page.locator(".grade-card").nth(3).click();
-  await expect(page.locator(".topic-card")).toHaveCount(7);
-  await noPageScroll(page); // busiest topic home
+  // The grade picker and the topic home may scroll since docs/features/all-grades-topics
+  // (8 grades, up to 13 topics — the user's decision, 2026-12-05); the drawer still fits.
+  await page.locator(".grade-card-8").click();
+  await expect(page.locator(".topic-card")).toHaveCount(12);
   await page.getByRole("button", { name: "הפרופיל שלי" }).click();
-  await noPageScroll(page);
+  // The page behind the drawer may scroll now (the topic list); the drawer itself must fit.
   const box = await page.getByRole("dialog").boundingBox();
   expect(box!.height).toBeLessThanOrEqual(664);
   expect(box!.x).toBeGreaterThanOrEqual(0);

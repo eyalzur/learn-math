@@ -54,7 +54,7 @@ async function open(page: Page) {
 
 /** Every student picks a grade first (docs/features/any-grade-any-student) — the grade
  *  card index each test here actually needs. */
-const GRADE_CARD_INDEX: Record<number, number> = { 0: 0, [ROTEM]: 2, [OMER]: 3 };
+const GRADE_CARD_INDEX: Record<number, number> = { 0: 0, [ROTEM]: 5, [OMER]: 7 }; // grades א׳–ח׳ in order
 
 async function pickStudent(page: Page, index: number) {
   await createAndSelectStudent(page);
@@ -74,9 +74,11 @@ for (const [name, index, topics] of [
 
     // Shown as cards either way — whether they can be opened is review-status's business,
     // and it has its own spec. What matters here is that the syllabus reached the screen.
-    await expect(page.locator(".topic-card")).toHaveCount(topics.length);
-    for (const title of topics) {
-      await expect(page.locator(".topic-card", { hasText: title })).toHaveCount(1);
+    // Plus the topics docs/features/all-grades-topics added after them (7 in ו׳, 5 in ח׳).
+    await expect(page.locator(".topic-card")).toHaveCount(topics.length + (name === "grade 6" ? 7 : 5));
+    for (const [i, title] of topics.entries()) {
+      // Exact title, in its place: "משוואות" is also inside "מערכת של שתי משוואות".
+      await expect(page.locator(".topic-card").nth(i).locator(".topic-title")).toHaveText(title);
     }
   });
 }

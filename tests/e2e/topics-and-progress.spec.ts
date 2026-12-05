@@ -51,7 +51,7 @@ test("picking a student shows the grade's topics, and a topic leads somewhere to
 
   await expect(page.locator(".topic-picker h1")).toHaveText("מה נתרגל היום?");
   const topics = page.locator(".topic-card");
-  await expect(topics).toHaveCount(5);
+  await expect(topics).toHaveCount(11); // 5, + 6 from docs/features/all-grades-topics
   await expect(topics.first().locator(".topic-title")).not.toBeEmpty();
 
   // A topic card used to show its name and nothing else — the level count told a child
@@ -79,7 +79,7 @@ test("grade 1 has three levels of ten questions for every topic", async ({ page 
   await createAndSelectStudent(page);
   await page.locator(".grade-card").first().click();
   const topicCount = await page.locator(".topic-card").count();
-  expect(topicCount).toBe(5);
+  expect(topicCount).toBe(11); // 5, + 6 from docs/features/all-grades-topics
 
   for (let t = 0; t < topicCount; t++) {
     await page.locator(".topic-card").nth(t).click();
@@ -169,7 +169,7 @@ test("you can walk back from level to topic to student", async ({ page }) => {
   await expect(page.locator(".style-card, .level-card").first()).toBeVisible();
 
   await page.getByRole("button", { name: "← חזרה" }).click();
-  await expect(page.locator(".topic-card")).toHaveCount(5);
+  await expect(page.locator(".topic-card")).toHaveCount(11); // 5, + 6 from docs/features/all-grades-topics
 
   // One more "back" than before this feature: Mika's topics screen now leads to the
   // grade picker first, not straight to switching student — "← חזרה", not "← החלף

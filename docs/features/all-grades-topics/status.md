@@ -29,6 +29,16 @@
   Equivalent fractions count as right unless the question asks to simplify. Mock:
   `previews/fraction-pad/` (https://claude.ai/artifact/YRX5fHWscXPSxZDeYiBRsk).
 
+- 2026-12-05 — negative numbers in Hebrew text are isolated ("לפני −6", reported on the preview).
+- 2026-12-05 — comparison animations ("מה גדול / קטן יותר") show both numbers on the line and
+  walk from 0 to them, ending on the reason (user: "צריך לראות גם את 85 על ציר המספרים").
+- 2026-12-05 — screen size: with 8 grades and up to 13 topics the grade and topic screens no
+  longer fit one phone screen. User: "i do not want the old app at all" — the old app (root
+  address) is to be removed and `/next/` becomes the only kids' app. Until then the old app's
+  grade and topic screens simply scroll (the no-scroll rule is dropped for those two screens).
+  This PR merges first; removing the old app is a separate feature (BACKLOG), starting with
+  the server setup.
+
 ## Open questions / blockers
 None. (Settled 2026-12-05 with "מעולה. תמזג.": minus key only in topics with negative answers;
 new grades ג׳ ד׳ ה׳ ז׳ on the home screen; 10 frozen questions per level; "נכון, אבל אפשר

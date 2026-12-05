@@ -37,7 +37,7 @@ test("a topic card now enters the lesson first, with an immediate skip-to-practi
   page,
 }) => {
   await createAndSelectStudent(page);
-  await page.locator(".grade-card").nth(2).click(); // grade ו׳ (docs/features/any-grade-any-student)
+  await page.locator(".grade-card").nth(5).click(); // grade ו׳ (docs/features/any-grade-any-student)
   await page.locator(".topic-card").first().click();
 
   // Lesson content, not a practice question yet.
@@ -55,7 +55,7 @@ test("a topic card now enters the lesson first, with an immediate skip-to-practi
 
 test("the lesson screen has no answer field and no check button", async ({ page }) => {
   await createAndSelectStudent(page);
-  await page.locator(".grade-card").nth(3).click(); // grade ח׳ (docs/features/any-grade-any-student)
+  await page.locator(".grade-card").nth(7).click(); // grade ח׳ (docs/features/any-grade-any-student)
   await page.locator(".topic-card").first().click();
 
   await expect(page.locator(".answer-input")).toHaveCount(0);
@@ -64,7 +64,7 @@ test("the lesson screen has no answer field and no check button", async ({ page 
 
 test("the lesson screen shows real learning content, not a blank screen", async ({ page }) => {
   await createAndSelectStudent(page);
-  await page.locator(".grade-card").nth(3).click(); // grade ח׳ (docs/features/any-grade-any-student)
+  await page.locator(".grade-card").nth(7).click(); // grade ח׳ (docs/features/any-grade-any-student)
   const topicTitle = await page.locator(".topic-title").first().innerText();
   await page.locator(".topic-card").first().click();
 
@@ -78,7 +78,7 @@ test("the lesson screen shows real learning content, not a blank screen", async 
 
 test("the last page's '→ לתרגול' enters practice for the same topic", async ({ page }) => {
   await createAndSelectStudent(page);
-  await page.locator(".grade-card").nth(2).click(); // grade ו׳ (docs/features/any-grade-any-student)
+  await page.locator(".grade-card").nth(5).click(); // grade ו׳ (docs/features/any-grade-any-student)
   const topicTitle = await page.locator(".topic-title").first().innerText();
   await page.locator(".topic-card").first().click();
 
@@ -97,7 +97,7 @@ test("the last page's '→ לתרגול' enters practice for the same topic", as
 
 test("'דלג לתרגול →' works the same from a middle page, not just the first", async ({ page }) => {
   await createAndSelectStudent(page);
-  await page.locator(".grade-card").nth(3).click(); // grade ח׳ — has multiple lesson pages
+  await page.locator(".grade-card").nth(7).click(); // grade ח׳ — has multiple lesson pages
   const topicTitle = await page.locator(".topic-title").first().innerText();
   await page.locator(".topic-card").first().click();
 
@@ -113,7 +113,7 @@ test("'← חזרה' from the lesson screen returns to the same student's topic 
   page,
 }) => {
   await createAndSelectStudent(page);
-  await page.locator(".grade-card").nth(2).click(); // grade ו׳ (docs/features/any-grade-any-student)
+  await page.locator(".grade-card").nth(5).click(); // grade ו׳ (docs/features/any-grade-any-student)
   const topicsBefore = await page.locator(".topic-title").allInnerTexts();
   await page.locator(".topic-card").first().click();
 
@@ -126,7 +126,7 @@ test("an adaptive topic's lesson pages through one worked example per difficulty
   page,
 }) => {
   await createAndSelectStudent(page);
-  await page.locator(".grade-card").nth(3).click(); // grade ח׳ (docs/features/any-grade-any-student)
+  await page.locator(".grade-card").nth(7).click(); // grade ח׳ (docs/features/any-grade-any-student)
   await page.locator(".topic-card").first().click();
 
   const prev = page.getByRole("button", { name: "← הקודם" });

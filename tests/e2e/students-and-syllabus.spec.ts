@@ -80,7 +80,7 @@ test("picking a student shows that grade's syllabus and three levels", async ({ 
 
   // Grade 1 practises topic by topic, so its first screen lists topics.
   await expect(page.locator(".greeting")).toContainText("מיקה");
-  await expect(page.locator(".topic-card")).toHaveCount(5);
+  await expect(page.locator(".topic-card")).toHaveCount(11); // 5, + 6 from docs/features/all-grades-topics
   await expect(page.locator(".topic-picker")).toContainText("חיבור עד 10");
 });
 
@@ -109,7 +109,7 @@ test("every question in every level belongs to its own grade's syllabus", async 
     }));
   });
 
-  expect(data).toHaveLength(4);
+  expect(data).toHaveLength(8); // grades א׳–ח׳ (docs/features/all-grades-topics)
   const offenders: string[] = [];
   for (const grade of data) {
     for (const questions of grade.levels) {

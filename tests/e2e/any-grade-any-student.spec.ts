@@ -27,7 +27,7 @@ test("every student sees all four grades, not just their chosen one, and none be
     await freshStart(page);
     await expect(page.locator(".grade-card"), `before selecting student ${i}`).toHaveCount(0);
     await createAndSelectStudent(page);
-    await expect(page.locator(".grade-card"), `student ${i}`).toHaveCount(4);
+    await expect(page.locator(".grade-card"), `student ${i}`).toHaveCount(8); // א׳–ח׳ (docs/features/all-grades-topics)
   }
 });
 
@@ -66,7 +66,7 @@ test("remembered position holds at the topic list and the style picker, forgets 
   // Depth 1: topic list — reload returns straight to it.
   await freshStart(page);
   await createAndSelectStudent(page);
-  await page.locator(".grade-card").nth(2).click(); // grade ו׳
+  await page.locator(".grade-card").nth(5).click(); // grade ו׳
   await expect(page.locator(".topic-card").first()).toBeVisible();
   await page.reload();
   await expect(page.locator(".student-card")).toHaveCount(0);
@@ -111,7 +111,7 @@ test("a second student's saved position is just as independently remembered as t
   // for whichever student happens to be first.
   await freshStart(page);
   await createAndSelectStudent(page);
-  await page.locator(".grade-card").nth(3).click(); // grade ח׳ — not his usual grade
+  await page.locator(".grade-card").nth(7).click(); // grade ח׳ — not his usual grade
   await expect(page.locator(".greeting")).toContainText("כיתה ח");
 
   await page.reload();
