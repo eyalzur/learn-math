@@ -2,6 +2,9 @@
 
 ## 2026-12-05
 
+* **Update** rtl-math-direction — refreshed after source change
+* **Update** school-world — refreshed after source change
+* **Update** grade1-explain-animations — refreshed after source change
 * **Update** no-scroll-screens, two-apps-kids-and-parents — old app removal
 * **Creation** all-grades-topics — 57 topics, 8 grades, fraction/minus keys
 

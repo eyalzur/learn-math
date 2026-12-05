@@ -3,12 +3,12 @@ type: Feature
 title: "רמות, ציונים ובחירת כיתה באפליקציות החדשות"
 description: "באפליקציית הילדים החדשה (/next/) שלוש רמות לנושא במקום כוכבים, שיעור של 10 שאלות ברמה קבועה, ציון מ-100, ובחירת כיתה חופשית."
 tags: [feature, levels, grades, kids, parents, api]
-aliases: ["cloud-levels-and-grades", "רמות וציונים", "כוכבים ורמות ב-/next/", "קלה בינונית קשה"]
+x-kb-aliases: ["cloud-levels-and-grades", "רמות וציונים", "כוכבים ורמות ב-/next/", "קלה בינונית קשה"]
 status: stable
 sources:
-  - {resource: ../../docs/features/cloud-levels-and-grades/status.md, hash: "a68c38e5"}
-  - {resource: ../../docs/features/cloud-levels-and-grades/product-spec.md, hash: "85125d28"}
-  - {resource: ../../docs/features/cloud-levels-and-grades/architecture.md, hash: "e20a9ce9"}
+  - {resource: ../../docs/features/cloud-levels-and-grades/status.md, x-kb-hash: "a68c38e5"}
+  - {resource: ../../docs/features/cloud-levels-and-grades/product-spec.md, x-kb-hash: "85125d28"}
+  - {resource: ../../docs/features/cloud-levels-and-grades/architecture.md, x-kb-hash: "e20a9ce9"}
 generated: {by: "claude/sonnet-5-5", at: "2026-11-29T12:00:00Z"}
 ---
 # סיכום

@@ -3,7 +3,7 @@ type: Process
 title: "ה-pipeline של פיצ'ר"
 description: "כל שינוי עובר product → design → architecture → implementation → tests, וכל שלב כותב מסמך ועושה קומיט."
 tags: [process, pipeline, feature]
-aliases: ["/feature", "pipeline", "שישה skills"]
+x-kb-aliases: ["/feature", "pipeline", "שישה skills"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

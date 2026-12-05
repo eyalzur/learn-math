@@ -3,10 +3,10 @@ type: Feature
 title: "המורה מבינה מה נכתב בדף"
 description: "השרת קורא בפועל את דף המחברת (קריאה ראשונה ל-Claude בפרויקט) ומחזיר תיאור קצר של מה שנקרא ומה התשובה שניתנה — בלי ניקוד ובלי דו-שיח, שלב א׳ בלבד."
 tags: [feature, notebook, teacher, understanding]
-aliases: ["notebook-teacher-understanding"]
+x-kb-aliases: ["notebook-teacher-understanding"]
 status: deprecated
 sources:
-  - {resource: ../../docs/features/notebook-teacher-understanding/status.md, hash: "4bfebfe9"}
+  - {resource: ../../docs/features/notebook-teacher-understanding/status.md, x-kb-hash: "4bfebfe9"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 > ⚠️ **הוסר** — מחברת הציור הוחלפה ב-[תרגול בתשובה סופית](/features/scored-answer-practice.md).

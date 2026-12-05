@@ -3,7 +3,7 @@ type: Trap
 title: "ריצות בדיקה מקבילות אינן מדידה"
 description: "reuseExistingServer + workers מרובים = תחרות על שרת אחד. מריצים פעם אחת עם --workers=1."
 tags: [trap, tests, playwright, flaky]
-aliases: ["workers=1", "ריצות מקבילות", "reuseExistingServer", "flake"]
+x-kb-aliases: ["workers=1", "ריצות מקבילות", "reuseExistingServer", "flake"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

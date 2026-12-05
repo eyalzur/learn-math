@@ -3,10 +3,10 @@ type: Feature
 title: "עיצוב חדש — ממתקייה (סגול כהה)"
 description: "מחליפים את העיצוב הוויזואלי של כל האפליקציה בעיצוב \"ממתקייה\" קבוע — רקע סגול כהה, גופנים עגולים, accent צבעוני בוהק."
 tags: [feature, candy, redesign]
-aliases: ["candy-redesign"]
+x-kb-aliases: ["candy-redesign"]
 status: stable
 sources:
-  - {resource: ../../docs/features/candy-redesign/status.md, hash: "e29d7cff"}
+  - {resource: ../../docs/features/candy-redesign/status.md, x-kb-hash: "e29d7cff"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

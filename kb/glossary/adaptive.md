@@ -3,7 +3,7 @@ type: Glossary
 title: "אדפטיבי (תרגול מסתגל)"
 description: "הקושי עולה אחרי 2 תשובות נכונות ברצף ויורד מיד אחרי טעות אחת; מתחיל מהרמה האחרונה בנושא."
 tags: [glossary, adaptive, difficulty]
-aliases: ["אדפטיבי", "מסתגל", "קושי מסתגל", "adaptive"]
+x-kb-aliases: ["אדפטיבי", "מסתגל", "קושי מסתגל", "adaptive"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

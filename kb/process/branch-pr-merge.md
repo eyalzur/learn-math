@@ -3,7 +3,7 @@ type: Process
 title: "בראנץ' ל-PR, ומיזוג רק באישור"
 description: "main נפרס אוטומטית לאתר החי — אין push ישיר; PR נפתח רק אחרי בדיקות ירוקות; ממזגים רק באישור מפורש."
 tags: [process, git, pr, merge]
-aliases: ["pr", "merge", "מיזוג", "main"]
+x-kb-aliases: ["pr", "merge", "מיזוג", "main"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

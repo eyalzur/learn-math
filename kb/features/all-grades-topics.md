@@ -3,17 +3,17 @@ type: Feature
 title: "57 נושאים חדשים ו-8 כיתות"
 description: "57 נושאים אדפטיביים חדשים (כיתות א׳ ב׳ ו׳ ח׳ + ארבע כיתות חדשות ג׳ ד׳ ה׳ ז׳), מקש שבר, מקש מינוס, ואנימציות השוואה."
 tags: [feature, topics, grades, fractions, bidi]
-aliases: ["all-grades-topics", "כל הכיתות", "מקש שבר", "מקש מינוס", "8 כיתות"]
+x-kb-aliases: ["all-grades-topics", "כל הכיתות", "מקש שבר", "מקש מינוס", "8 כיתות"]
 status: stable
 sources:
-  - {resource: ../../docs/features/all-grades-topics/status.md, hash: "2bc4b533"}
-  - {resource: ../../docs/features/all-grades-topics/product-spec.md, hash: "621fd73d"}
-  - {resource: ../../docs/features/all-grades-topics/design.md, hash: "4da5ef93"}
-  - {resource: ../../docs/features/all-grades-topics/architecture.md, hash: "b1813d34"}
-  - {resource: ../../docs/features/all-grades-topics/tests.md, hash: "4313bcc5"}
-  - {resource: ../../src/data/more/kit.ts, hash: "4aeff9a2"}
-  - {resource: ../../src/data/more/topicOf.ts, hash: "a3d87018"}
-  - {resource: ../../src/data/answerCheck.ts, hash: "93ba5f7d"}
+  - {resource: ../../docs/features/all-grades-topics/status.md, x-kb-hash: "2bc4b533"}
+  - {resource: ../../docs/features/all-grades-topics/product-spec.md, x-kb-hash: "621fd73d"}
+  - {resource: ../../docs/features/all-grades-topics/design.md, x-kb-hash: "4da5ef93"}
+  - {resource: ../../docs/features/all-grades-topics/architecture.md, x-kb-hash: "b1813d34"}
+  - {resource: ../../docs/features/all-grades-topics/tests.md, x-kb-hash: "4313bcc5"}
+  - {resource: ../../src/data/more/kit.ts, x-kb-hash: "4aeff9a2"}
+  - {resource: ../../src/data/more/topicOf.ts, x-kb-hash: "a3d87018"}
+  - {resource: ../../src/data/answerCheck.ts, x-kb-hash: "93ba5f7d"}
 generated: {by: "claude/sonnet-5-5", at: "2026-12-05T12:00:00Z"}
 ---
 # מה נבנה

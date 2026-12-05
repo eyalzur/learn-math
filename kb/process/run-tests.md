@@ -3,7 +3,7 @@ type: Process
 title: "מריצים בדיקות לפני שאומרים מוכן"
 description: "build + lint + e2e; הריצה המקומית חייבת --workers=1 ופעם אחת בלבד."
 tags: [process, tests, playwright, e2e]
-aliases: ["בדיקות", "playwright", "test:e2e"]
+x-kb-aliases: ["בדיקות", "playwright", "test:e2e"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

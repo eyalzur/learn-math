@@ -31,6 +31,11 @@ feature slug, the folder path `docs/features/<slug>/`, and the original request/
 your own words (the phase skill will also re-read prior docs from disk itself — don't rely
 only on what you pass it).
 
+`product-manager` is a user-level skill that does not read this project's `_shared/`
+references: when you invoke it, tell it to follow the knowledge-base section of
+`.claude/skills/_shared/references/principles.md` (ask before, record the user's decisions
+after) — every other phase reads that file itself.
+
 1. `product-manager`
 2. `designer`
 3. `tech-lead`

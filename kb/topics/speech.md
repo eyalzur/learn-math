@@ -3,7 +3,7 @@ type: Topic
 title: "הקראה בקול והמרת חשבון למילים"
 description: "speechSynthesis מובנה + נורמליזטור עברי לחשבון; מיקה צריכה הקראה כי היא עוד לומדת לקרוא."
 tags: [topic, speech, tts, hebrew]
-aliases: ["הקראה", "tts", "speechSynthesis"]
+x-kb-aliases: ["הקראה", "tts", "speechSynthesis"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

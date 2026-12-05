@@ -3,7 +3,7 @@ type: Student
 title: "עומר — כיתה ח׳"
 description: "אלגברה, פיתגורס, פונקציות. תרגול לפי רמות."
 tags: [student, grade8, omer]
-aliases: ["עומר", "omer"]
+x-kb-aliases: ["עומר", "omer"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

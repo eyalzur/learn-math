@@ -3,7 +3,7 @@ type: Process
 title: "הרצת סקילי העיצוב (שיפור UI) בלי להתנגש בכללי הפרויקט"
 description: "איך מריצים app-design-system, motion-feedback-rewards ו-ui-ux-polish על שתי האפליקציות החדשות: היקף, ענף, מה אסור לשנות, ומה דורש החלטה של המשתמש."
 tags: [process, design, ui, polish, skills]
-aliases: ["ui-ux-polish", "שיפור UI", "app-design-system", "motion-feedback-rewards", "סקילי עיצוב"]
+x-kb-aliases: ["ui-ux-polish", "שיפור UI", "app-design-system", "motion-feedback-rewards", "סקילי עיצוב"]
 status: draft
 generated: {by: "claude/sonnet-5-5", at: "2026-11-27T22:00:00Z"}
 ---

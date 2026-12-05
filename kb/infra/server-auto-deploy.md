@@ -3,7 +3,7 @@ type: Infra
 title: "פריסת השרת — מה חייב להישמר בכל דיפלוי"
 description: "push ל-main שנוגע ב-server/ נפרס לבד ל-Cloud Run דרך GitHub Actions + Workload Identity Federation."
 tags: [infra, deploy, github-actions]
-aliases: ["service account reset", "דיפלוי איפס חשבון שירות"]
+x-kb-aliases: ["service account reset", "דיפלוי איפס חשבון שירות"]
 status: deprecated
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

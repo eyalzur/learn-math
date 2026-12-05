@@ -3,10 +3,10 @@ type: Feature
 title: "רענון חזותי של 5 מסכים, בהשראת Stitch"
 description: "עיצוב מחדש לבחירת תלמיד/ה, בחירת נושא, תרגול, תוצאה והיסטוריה — בלי שום מערכת ניקוד/תגמול חדשה."
 tags: [feature, stitch, visual, refresh]
-aliases: ["stitch-visual-refresh"]
+x-kb-aliases: ["stitch-visual-refresh"]
 status: stable
 sources:
-  - {resource: ../../docs/features/stitch-visual-refresh/status.md, hash: "884243d4"}
+  - {resource: ../../docs/features/stitch-visual-refresh/status.md, x-kb-hash: "884243d4"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

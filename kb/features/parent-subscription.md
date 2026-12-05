@@ -3,10 +3,10 @@ type: Feature
 title: "שתי אפליקציות: ילדים והורים, שרת וקודי חיבור"
 description: "אפליקציית ילדים ואפליקציית הורים נפרדות להתקנה; הילד יוצר פרופיל ומקליד קוד הורים, ההורה רואה התקדמות. מוזג; השרת מוגדר ופעיל."
 tags: [feature, parents, kids, pwa, api]
-aliases: ["parent-subscription", "מנוי הורים", "הפיצ'ר של שתי האפליקציות"]
+x-kb-aliases: ["parent-subscription", "מנוי הורים", "הפיצ'ר של שתי האפליקציות"]
 status: stable
 sources:
-  - {resource: ../../docs/features/parent-subscription/status.md, hash: "2a15f68a"}
+  - {resource: ../../docs/features/parent-subscription/status.md, x-kb-hash: "2a15f68a"}
 generated: {by: "claude/sonnet-5-5", at: "2026-11-27T22:30:00Z"}
 ---
 # סיכום

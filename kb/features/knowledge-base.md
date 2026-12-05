@@ -3,7 +3,7 @@ type: Feature
 title: "בסיס ידע (KB) בפורמט OKF"
 description: "תיקיית kb/ של קבצי markdown (קובץ=מושג), עם /kb-ask ו-/kb-add, כלים בלי LLM, וקיט להעתקה לכל אפליקציה."
 tags: [feature, kb, okf, knowledge, agents]
-aliases: ["knowledge-base-feature", "בניית ה-KB"]
+x-kb-aliases: ["knowledge-base-feature", "בניית ה-KB"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

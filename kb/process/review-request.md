@@ -3,7 +3,7 @@ type: Process
 title: "בקשת ריוויו — ארבעה שדות, תמיד"
 description: "כל בקשת ריוויו חייבת איפה/איך/מה אמור לקרות/מה לשפוט, ולהיות דף תצוגה ממוקד, לא הדרכה באפליקציה."
 tags: [process, review]
-aliases: ["ריוויו", "review request", "איפה איך"]
+x-kb-aliases: ["ריוויו", "review request", "איפה איך"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

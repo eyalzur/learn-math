@@ -3,10 +3,10 @@ type: Feature
 title: "פרופיל תלמיד ואווטר"
 description: "כל תלמיד/ה בוחר/ת אווטר שמופיע כצ'יפ קטן בצד; לחיצה פותחת מגירת פרופיל (היסטוריה, אווטר, החלפת תלמיד)."
 tags: [feature, student, profile, avatar]
-aliases: ["student-profile-avatar"]
+x-kb-aliases: ["student-profile-avatar"]
 status: stable
 sources:
-  - {resource: ../../docs/features/student-profile-avatar/status.md, hash: "cb70eac9"}
+  - {resource: ../../docs/features/student-profile-avatar/status.md, x-kb-hash: "cb70eac9"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

@@ -3,14 +3,14 @@ type: Feature
 title: "עולם בתי ספר — מסך הבית של אפליקציית הילדים"
 description: "ב-/next/ מסך הבית הוא מפה: כל נושא בית ספר שגדל עם הרמה, סגנון ארכיטקטורה לכל כיתה, פרופסור מפוזר בבועה, ובתוך בית הספר רמה/ציון/היסטוריה/כניסה."
 tags: [feature, kids, ui, gamification, art]
-aliases: ["school-world", "עולם בתי הספר", "הפרופסור המפוזר", "בתי ספר שגדלים"]
+x-kb-aliases: ["school-world", "עולם בתי הספר", "הפרופסור המפוזר", "בתי ספר שגדלים"]
 status: stable
 sources:
-  - {resource: ../../docs/features/school-world/status.md, hash: "3a7211f2"}
-  - {resource: ../../docs/features/school-world/product-spec.md, hash: "3cf90c7d"}
-  - {resource: ../../docs/features/school-world/architecture.md, hash: "1805cf81"}
-  - {resource: ../../docs/design/school-world/README.md, hash: "3fe35556"}
-generated: {by: "claude/opus-5-5", at: "2026-11-29T15:00:00Z"}
+  - {resource: ../../docs/features/school-world/status.md, x-kb-hash: "4dd22e15"}
+  - {resource: ../../docs/features/school-world/product-spec.md, x-kb-hash: "c49282d2"}
+  - {resource: ../../docs/features/school-world/architecture.md, x-kb-hash: "3b57b08d"}
+  - {resource: ../../docs/design/school-world/README.md, x-kb-hash: "75e7b52a"}
+generated: {by: "claude/sonnet-5.5", at: "2026-12-05T18:55:22Z"}
 ---
 # סיכום
 באפליקציית הילדים החדשה בלבד. בנוי מעל [רמות, ציונים ובחירת כיתה](/features/cloud-levels-and-grades.md).
@@ -24,6 +24,7 @@ generated: {by: "claude/opus-5-5", at: "2026-11-29T15:00:00Z"}
   * **הסדר:** הנושא הראשון למטה, ליד הפרופסור. הדרך עולה, והמפה תמיד נפתחת למטה. אחרי עלייה ברמה, המפה גוללת לבניין שגדל.
   * **סוף הדרך:** הדרך נגמרת בשיעור האחרון. אזור חדש יגיע רק כשיתוכנן כמו שצריך.
   * **הכותרת:** שורה אחת קבועה למעלה, בגובה 52px.
+* **8 כיתות (א׳–ח׳), החלטת המשתמש 2026-12-05, #149:** כפתורי הכיתות בכותרת שומרים על גודלם בשורה אחת שגוללת הצידה, והכיתה שנבחרה נגללת לתצוגה (`showChosenGrade` ב-`src/cloud/SchoolWorld.tsx`, `.world-grades` ב-`src/cloud/world.css`). הברכה נשארת גלויה.
 
 # מימוש
 * **קבצים:** `src/cloud/SchoolWorld.tsx`, `src/cloud/world.css`. התמונות מחולקות לפי כיתה ב-`GRADE_ART`, בקובץ `src/cloud/worldArt.ts`.

@@ -3,10 +3,10 @@ type: Feature
 title: "הסבר בארבע שכבות — שיטה ומאונך"
 description: "ההסבר שאחרי טעות מקבל משפט שיטה (\"איך ניגשים לתרגיל כזה\") ותרגיל ערוך במאונך — שלב 1 של מנוע ההסברים, בלי צד שרת."
 tags: [feature, clearer, explanations]
-aliases: ["clearer-explanations"]
+x-kb-aliases: ["clearer-explanations"]
 status: stable
 sources:
-  - {resource: ../../docs/features/clearer-explanations/status.md, hash: "1217e735"}
+  - {resource: ../../docs/features/clearer-explanations/status.md, x-kb-hash: "1217e735"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

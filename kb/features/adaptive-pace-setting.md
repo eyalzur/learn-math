@@ -3,10 +3,10 @@ type: Feature
 title: "קצב התקדמות בקושי — ניתן לכיוון"
 description: "בורר חדש (אטי/רגיל/מהיר) בדיאלוג ⚙️ שקובע כמה תשובות נכונות/שגויות ברצף דרושות כדי שרמת הקושי תעלה/תרד."
 tags: [feature, adaptive, pace, setting]
-aliases: ["adaptive-pace-setting"]
+x-kb-aliases: ["adaptive-pace-setting"]
 status: stable
 sources:
-  - {resource: ../../docs/features/adaptive-pace-setting/status.md, hash: "913ca491"}
+  - {resource: ../../docs/features/adaptive-pace-setting/status.md, x-kb-hash: "913ca491"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

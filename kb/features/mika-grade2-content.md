@@ -3,10 +3,10 @@ type: Feature
 title: "תוכן כיתה ב׳ למיקה"
 description: "מוסיפים למיקה כיתה ב׳ (חיבור וחיסור עד 100), עם בחירה בין כיתה א׳ לכיתה ב׳ בכל תרגול."
 tags: [feature, mika, grade2, content]
-aliases: ["mika-grade2-content"]
+x-kb-aliases: ["mika-grade2-content"]
 status: stable
 sources:
-  - {resource: ../../docs/features/mika-grade2-content/status.md, hash: "3272e773"}
+  - {resource: ../../docs/features/mika-grade2-content/status.md, x-kb-hash: "3272e773"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

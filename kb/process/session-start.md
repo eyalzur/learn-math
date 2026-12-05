@@ -3,7 +3,7 @@ type: Process
 title: "פתיחת סשן: /resume-proj ו-/status"
 description: "מתחילים ב-/resume-proj — מה פתוח, מה חסום על המשתמש, והצעה קונקרטית אחת להתחיל בה."
 tags: [process, session, resume-proj, status]
-aliases: ["resume-proj", "status", "מה פתוח"]
+x-kb-aliases: ["resume-proj", "status", "מה פתוח"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

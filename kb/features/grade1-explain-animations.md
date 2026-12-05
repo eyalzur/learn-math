@@ -3,15 +3,15 @@ type: Feature
 title: "אנימציות הסבר לכיתה א׳ — מחליפות את הציורים הסטטיים ב'איך פותרים?'"
 description: "כל 15 סגנונות השאלות של כיתה א׳ מקבלים אנימציית הסבר שמתחילה רק בלחיצה, במקום ציר המספרים, מסגרת-העשר, רצועת ה-20 והכדורים."
 tags: [feature, grade1, animation, explanation, cubes]
-aliases: ["grade1-explain-animations", "explain-anim", "אנימציית הסבר", "הראו לי"]
+x-kb-aliases: ["grade1-explain-animations", "explain-anim", "אנימציית הסבר", "הראו לי"]
 status: stable
 sources:
-  - {resource: ../../src/data/explainAnimation.ts, hash: "ae9be995"}
-  - {resource: ../../src/data/cubes.ts, hash: "b26312c5"}
-  - {resource: ../../src/components/explain-anim/ExplainAnimation.tsx, hash: "e82dc780"}
-  - {resource: ../../src/data/questionExplanation.ts, hash: "e8dd518f"}
-  - {resource: ../../docs/features/grade1-explain-animations/product-spec.md, hash: "065ef6b8"}
-generated: {by: "claude/sonnet-5.5", at: "2026-12-04T15:00:00Z"}
+  - {resource: ../../src/data/explainAnimation.ts, x-kb-hash: "1902dc08"}
+  - {resource: ../../src/data/cubes.ts, x-kb-hash: "b26312c5"}
+  - {resource: ../../src/components/explain-anim/ExplainAnimation.tsx, x-kb-hash: "05a930dc"}
+  - {resource: ../../src/data/questionExplanation.ts, x-kb-hash: "867361e1"}
+  - {resource: ../../docs/features/grade1-explain-animations/product-spec.md, x-kb-hash: "065ef6b8"}
+generated: {by: "claude/sonnet-5.5", at: "2026-12-05T18:55:22Z"}
 ---
 # מה
 ב"איך פותרים?" (`QuestionExplanation`, אחרי תשובה שגויה ובמסך השיעור) כל סגנון שאלה של כיתה א׳ מקבל אנימציית הסבר. 15 סגנונות: `after, before, bigger, smaller, between, add10, sub10, add20, sub20, tens, units, tenPlusUnits, tenPlus, digitGap, toTwenty` (כולל add10/sub10 האדפטיביים).
@@ -43,6 +43,9 @@ generated: {by: "claude/sonnet-5.5", at: "2026-12-04T15:00:00Z"}
 
 # מלכודת
 צבעים מועברים **במפורש**, לא דרך CSS cascade: צבע CSS של עשרה מחוברת צבע מחדש קובייה מודגשת, והופיע 10+2 במקום 9+3.
+
+# הרחבה
+`explainAnimation` קורא גם סגנונות של כיתה ב׳ ומעלה, ואנימציה שמוגדרת ב-`question.anim` (שאלות מילוליות, כסף, סדרות) קודמת לבחירה לפי סגנון. כל אנימציה נבדקת מול התשובה של השאלה; אי-התאמה = `null`, לעולם לא אנימציה שגויה. `explainAnimation.ts` מייבא מ-`curriculum` רק טיפוס ([תלות מעגלית](/traps/circular-data-imports.md)).
 
 # הבא
 כיתה ב׳ נעשתה: [אנימציות כיתה ב׳](/features/grade2-explain-animations.md).

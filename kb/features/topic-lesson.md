@@ -3,10 +3,10 @@ type: Feature
 title: "שיעור לעומת תרגול — מסך לימוד לכל נושא"
 description: "כל כרטיס נושא מקבל כפתור-אייקון נוסף לצידו — \"שיעור\" — שפותח מסך לימוד חדש; הכרטיס עצמו ממשיך להיכנס לתרגול בדיוק כמו היום."
 tags: [feature, topic, lesson]
-aliases: ["topic-lesson"]
+x-kb-aliases: ["topic-lesson"]
 status: stable
 sources:
-  - {resource: ../../docs/features/topic-lesson/status.md, hash: "50d5f8f4"}
+  - {resource: ../../docs/features/topic-lesson/status.md, x-kb-hash: "50d5f8f4"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

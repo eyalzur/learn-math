@@ -3,7 +3,7 @@ type: Infra
 title: "פריסת האתר ל-GitHub Pages"
 description: "workflow Deploy to GitHub Pages בכל מיזוג ל-main; Source חייב להיות GitHub Actions."
 tags: [infra, pages, deploy, ci]
-aliases: ["pages", "deploy.yml", "פריסה"]
+x-kb-aliases: ["pages", "deploy.yml", "פריסה"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

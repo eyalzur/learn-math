@@ -41,3 +41,35 @@ rely on the orchestrator to do that bookkeeping for you.
   architecture on the fly.
 - `qa` writes tests against the *spec*, not the implementation — see qa's own SKILL.md for
   why this matters.
+
+## The knowledge base (kb/): ask before, record after
+
+`kb/` holds what this project already settled — the user's decisions, traps that cost a
+session, content rules, students, how features work. Each phase uses it at two fixed points.
+Code wins when the KB and the code disagree; fix the KB in the same branch.
+
+**Before starting, ask** (`/kb-ask <area>` — cheap, the agent reads at most 3 files):
+
+| Phase | Ask about |
+|---|---|
+| `product-manager` | the students it is for, past product decisions in the area, related backlog |
+| `designer` | UI/RTL rules, past design decisions for these screens, the students' needs |
+| `tech-lead` | traps and architecture of the files and modules this will touch |
+| `developer` | traps in the exact files being changed (RTL, final letters, circular imports…) |
+| `qa` | content rules and test traps (parallel runs, flaky randomness) |
+
+Use what it returns; when it says "not found" and the phase needs the fact, find it in the
+code or docs.
+
+**When something is settled, record it** (`/kb-add`, one call per item, same branch):
+a decision the user made (quote them, with the date), a trap found the hard way, a content
+rule that changed. Say the user stated it as settled when they did — it is then not a draft.
+Not for: progress (that is `status.md`), open ideas (`docs/BACKLOG.md`), or anything the
+code already says plainly.
+
+**Confirm what you checked.** A concept you checked against the code during the phase and
+found right: `npm run kb -- verify <concept.md> --by claude-code/<your model id>` and drop its
+`status: draft` if it has one (`--by human:<id>` only when the user said they checked it).
+Found it wrong: fix it via `/kb-add`. Rules: `~/.claude/skills/kb/reference/writing-rules.md`.
+
+`merge-pr` closes the loop: the feature's own `kb/features/<slug>.md` goes `status: stable`.

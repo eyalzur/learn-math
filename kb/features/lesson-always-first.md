@@ -3,10 +3,10 @@ type: Feature
 title: "השיעור הוא הכניסה הדיפולטיבית לנושא"
 description: "בחירת נושא נכנסת קודם לשיעור הקיים (לא ישר לתרגול), עם דרך-דילוג מיידית וברורה לתרגול מכל עמוד."
 tags: [feature, lesson, always, first]
-aliases: ["lesson-always-first"]
+x-kb-aliases: ["lesson-always-first"]
 status: stable
 sources:
-  - {resource: ../../docs/features/lesson-always-first/status.md, hash: "47f4c9c4"}
+  - {resource: ../../docs/features/lesson-always-first/status.md, x-kb-hash: "47f4c9c4"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

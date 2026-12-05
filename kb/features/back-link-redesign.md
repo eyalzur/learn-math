@@ -3,10 +3,10 @@ type: Feature
 title: "קישורי-טקסט (חזרה / החלף תלמיד / ההתקדמות שלי) — עיצוב מחדש"
 description: "קישורי-טקסט משניים מפסיקים לקבל בטעות את צל-המדף הכבד של כפתורי-פעולה ראשיים — ממצא מאומת ישירות באפליקציה, לא רק תלונה כללית."
 tags: [feature, back, link, redesign]
-aliases: ["back-link-redesign"]
+x-kb-aliases: ["back-link-redesign"]
 status: stable
 sources:
-  - {resource: ../../docs/features/back-link-redesign/status.md, hash: "662b312c"}
+  - {resource: ../../docs/features/back-link-redesign/status.md, x-kb-hash: "662b312c"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

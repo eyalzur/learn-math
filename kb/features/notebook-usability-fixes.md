@@ -3,10 +3,10 @@ type: Feature
 title: "תיקוני שימושיות במחברת התרגול"
 description: "חמישה תיקונים למסך המחברת:"
 tags: [feature, notebook, usability, fixes]
-aliases: ["notebook-usability-fixes"]
+x-kb-aliases: ["notebook-usability-fixes"]
 status: deprecated
 sources:
-  - {resource: ../../docs/features/notebook-usability-fixes/status.md, hash: "1c107bda"}
+  - {resource: ../../docs/features/notebook-usability-fixes/status.md, x-kb-hash: "1c107bda"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 > ⚠️ **הוסר** — מחברת הציור הוחלפה ב-[תרגול בתשובה סופית](/features/scored-answer-practice.md).

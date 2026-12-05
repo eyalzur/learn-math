@@ -3,10 +3,10 @@ type: Feature
 title: "התקנת האפליקציה כ-PWA באייפון ובאנדרואיד"
 description: "אפשר להתקין את האפליקציה על מסך הבית באייפון ואנדרואיד, עם איקון ושם משלה, ופתיחה בלי סרגל-הכתובת של הדפדפן."
 tags: [feature, pwa, install]
-aliases: ["pwa-install"]
+x-kb-aliases: ["pwa-install"]
 status: stable
 sources:
-  - {resource: ../../docs/features/pwa-install/status.md, hash: "0a71c2f0"}
+  - {resource: ../../docs/features/pwa-install/status.md, x-kb-hash: "0a71c2f0"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 # סיכום

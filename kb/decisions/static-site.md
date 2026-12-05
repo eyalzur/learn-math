@@ -3,7 +3,7 @@ type: Decision
 title: "האתר נשאר סטטי ב-GitHub Pages"
 description: "הקראה, ציורים והסברים רצים בדפדפן; אין שרת לאתר עצמו."
 tags: [decision, pages, static]
-aliases: ["אתר סטטי", "static site"]
+x-kb-aliases: ["אתר סטטי", "static site"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 ---

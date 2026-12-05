@@ -3,7 +3,7 @@ type: Decision
 title: "שתי אפליקציות נפרדות: הורים וילדים"
 description: "אפליקציה אחת לילדים (קוד ← תרגול) ואחת להורים (כניסה ← משק הבית), מותקנות בנפרד; אותו קוד ושרת."
 tags: [decision, parents, kids, pwa]
-aliases: ["אפליקציית הורים", "אפליקציית ילדים", "two apps", "parents app"]
+x-kb-aliases: ["אפליקציית הורים", "אפליקציית ילדים", "two apps", "parents app"]
 status: stable
 generated: {by: "claude/sonnet-5-5", at: "2026-12-05T12:00:00Z"}
 ---

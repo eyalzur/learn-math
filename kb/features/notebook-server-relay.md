@@ -3,10 +3,10 @@ type: Feature
 title: "שרת המחברת — שלב א׳: קבלת מטריצה והפיכתה לתמונה"
 description: "הפיצ'ר הראשון עם רכיב שרת אמיתי (גוגל קלאוד):"
 tags: [feature, notebook, server, relay]
-aliases: ["notebook-server-relay"]
+x-kb-aliases: ["notebook-server-relay"]
 status: deprecated
 sources:
-  - {resource: ../../docs/features/notebook-server-relay/status.md, hash: "d97ff8e5"}
+  - {resource: ../../docs/features/notebook-server-relay/status.md, x-kb-hash: "d97ff8e5"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
 > ⚠️ **הוסר** — מחברת הציור הוחלפה ב-[תרגול בתשובה סופית](/features/scored-answer-practice.md).
