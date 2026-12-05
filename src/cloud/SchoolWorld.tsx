@@ -1,10 +1,10 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import { LEVEL_NAMES, type LevelIndex } from "../data/levels";
 import locked from "../assets/world/school-locked.webp";
 import professor from "../assets/world/professor.webp";
 import bg from "../assets/world/bg-campus.webp";
 import "./world.css";
-import { GRADE_ART, SCHOOL_ART, topicGlyph, type Art } from "./worldArt";
+import { GRADE_ART, SCHOOL_ART, themeOf, topicGlyph, type Art } from "./worldArt";
 
 /**
  * The kids' home screen as a world of schools (mock stage — see docs/design/school-world/).
@@ -15,17 +15,6 @@ import { GRADE_ART, SCHOOL_ART, topicGlyph, type Art } from "./worldArt";
  */
 
 const artOf = (gradeId: string): Art => GRADE_ART[gradeId] ?? SCHOOL_ART;
-
-/** Scrolls the grade row (only the row, never the page — the map keeps its own scroll) so the
- *  chosen grade's button is in view: eight grades do not fit one phone row. */
-function showChosenGrade(button: HTMLButtonElement | null) {
-  const row = button?.parentElement;
-  if (!button || !row || row.scrollWidth <= row.clientWidth) return;
-  const b = button.getBoundingClientRect();
-  const r = row.getBoundingClientRect();
-  if (b.left < r.left) row.scrollLeft -= r.left - b.left + 8;
-  else if (b.right > r.right) row.scrollLeft += b.right - r.right + 8;
-}
 
 export interface WorldLesson {
   at: string;
@@ -49,17 +38,15 @@ export interface WorldTopic {
 export interface SchoolWorldProps {
   /** The child's name — the professor uses it. */
   name: string;
-  /** The header's greeting, e.g. "שלום נועם!". */
-  greeting: string;
-  avatarEmoji: string;
-  grades: { id: string; label: string; letter: string }[];
+  /** The grade on the map — its buildings' style. */
   gradeId: string;
-  onGrade: (id: string) => void;
+  /** The grade's name for the sign on the map, e.g. "כיתה ב׳" (docs/features/kids-profile-menu). */
+  gradeLabel?: string;
+  /** What floats over the map's top-right corner: the avatar and its menu (docs/features/kids-profile-menu). */
+  corner?: ReactNode;
   topics: WorldTopic[];
   /** `null`: resume the lesson under way, or start at the recommended level. */
   onStart: (topicId: string, level: LevelIndex | null) => void;
-  /** ⚙️ in the header — absent when there is nothing to set. */
-  onOpenSettings?: () => void;
   /** Off while the parents'-code panel sits at the bottom. */
   showProfessor?: boolean;
   /** A topic whose school just went up a level: it plays the upgrade and the professor cheers. */
@@ -187,7 +174,7 @@ function SchoolInside({ topic, onClose, onStart, art }: { topic: WorldTopic; onC
   );
 }
 
-export function SchoolWorld({ name, greeting, avatarEmoji, grades, gradeId, onGrade, topics, onStart, celebrate, onOpenSettings, showProfessor = true }: SchoolWorldProps) {
+export function SchoolWorld({ name, gradeId, gradeLabel, corner, topics, onStart, celebrate, showProfessor = true }: SchoolWorldProps) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [bubble, setBubble] = useState(true);
   const open = topics.find((t) => t.id === openId) ?? null;
@@ -218,24 +205,13 @@ export function SchoolWorld({ name, greeting, avatarEmoji, grades, gradeId, onGr
 
   return (
     <div className="world" style={{ ["--bg-art" as string]: `url(${bg})` }}>
-      <header className="world-top">
-        <span className="world-hello">
-          <span className="world-avatar" aria-hidden="true">{avatarEmoji}</span>
-          {greeting}
-        </span>
-        <div className="world-grades" role="group" aria-label="בחירת כיתה">
-          {grades.map((g) => (
-            <button key={g.id} type="button" className={g.id === gradeId ? "on" : ""} ref={g.id === gradeId ? showChosenGrade : undefined} aria-pressed={g.id === gradeId} aria-label={g.label} onClick={() => onGrade(g.id)}>
-              {g.letter}
-            </button>
-          ))}
+      {gradeLabel && (
+        <div className="world-grade-sign" style={{ ["--grade-accent" as string]: themeOf(gradeId).accent, ["--card" as string]: themeOf(gradeId).card }}>
+          <span className="world-grade-sign-name">{gradeLabel}</span>
+          {themeOf(gradeId).name && <span className="world-grade-sign-style">{themeOf(gradeId).name}</span>}
         </div>
-        {onOpenSettings && (
-          <button type="button" className="world-settings" aria-label="הגדרות" onClick={onOpenSettings}>
-            <span aria-hidden="true">⚙️</span>
-          </button>
-        )}
-      </header>
+      )}
+      {corner}
 
       <div className="world-sky" aria-hidden="true" />
       <div className="world-map" style={{ height }}>

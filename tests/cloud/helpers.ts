@@ -23,7 +23,26 @@ export async function createKidProfile(page: Page, name: string, grade = 'כית
   await dialog.locator('.grade-card', { hasText: grade }).click();
   if (avatar) await dialog.getByRole('button', { name: avatar }).click();
   await dialog.getByRole('button', { name: 'יצירה' }).click();
-  await expect(page.getByText(`שלום ${name}!`).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: 'הפרופיל שלי' })).toBeVisible();
+  await expectKidName(page, name);
+}
+
+/** The home screen has no greeting line (docs/features/kids-profile-menu): the child's name is in the
+ *  avatar menu's title. Opens the menu, checks, and closes it again. */
+export async function expectKidName(page: Page, name: string) {
+  await page.getByRole('button', { name: 'הפרופיל שלי' }).click();
+  await expect(page.getByRole('dialog', { name: `שלום, ${name}` })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+}
+
+/** Switches the map's grade through the avatar menu: avatar → בחירת כיתה → the grade's card. */
+export async function chooseGrade(page: Page, label: string) {
+  await page.getByRole('button', { name: 'הפרופיל שלי' }).click();
+  await page.getByRole('button', { name: /בחירת כיתה/ }).click();
+  await page.getByRole('dialog', { name: 'לאיזו כיתה הולכים?' }).getByRole('button', { name: new RegExp(`^${label}`) }).click();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.locator('.world-grade-sign')).toContainText(label);
 }
 
 /** The code the parent reads out for the children. */

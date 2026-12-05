@@ -41,6 +41,7 @@ export function createHttpApi(
     childLink: (code) => C("POST", "/child/link", { code }),
     childMe: () => C("GET", "/child/me"),
     childSetSettings: (s) => C("PUT", "/child/settings", s),
+    childUpdateProfile: (i) => C("PUT", "/child/profile", i),
     childStartSession: (i) => C("POST", "/child/session", i),
     childAnswer: (sid, correct) => C("POST", `/child/session/${encodeURIComponent(sid)}/answer`, { correct }),
     childTopics: () => C("GET", "/child/topics"),

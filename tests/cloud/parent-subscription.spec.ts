@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { API } from './helpers';
 import { gradeById } from '../../src/data/curriculum';
-import { createKidProfile, linkKid, moveClock, parentChildCode, signInAsParent, uniqueEmail } from './helpers';
+import { createKidProfile, expectKidName, linkKid, moveClock, parentChildCode, signInAsParent, uniqueEmail } from './helpers';
 
 test('the two apps are different pages: own look, own name, own install manifest, nothing of the other', async ({ page }) => {
   await page.goto('/learn-math/');
@@ -212,8 +212,8 @@ test('a parent sees a child\'s progress per topic, with the share of right answe
 
 test('a child\'s profile is made with the same dialog as always: a name, a grade card, and a picture of their choice', async ({ page }) => {
   await createKidProfile(page, 'נועה', 'כיתה ב׳', '/learn-math/', 'פנדה');
-  // the picture they chose is in their greeting
-  await expect(page.locator('.world-hello')).toContainText('🐼'); // school-world: the greeting sits in the world's header
+  // the picture they chose is on the avatar button (docs/features/kids-profile-menu)
+  await expect(page.getByRole('button', { name: 'הפרופיל שלי' })).toContainText('🐼');
   // nothing else about the child is asked for
   await expect(page.getByLabel(/מייל|טלפון|תאריך/)).toHaveCount(0);
 });
@@ -267,8 +267,8 @@ test('a new phone: the parent makes a code for the child, the child types it, an
   await expect(newPhone.getByText('הקוד לא נכון')).toBeVisible();
   await newPhone.getByLabel('הקלידו את הקוד שההורים נתנו').fill(deviceCode);
   await newPhone.getByRole('button', { name: 'חיבור', exact: true }).click();
-  await expect(newPhone.getByText(/שלום רותם!/).first()).toBeVisible(); // header + professor's bubble
-  await expect(newPhone.locator('.world-hello')).toContainText('🐼'); // same profile, same picture
+  await expectKidName(newPhone, 'רותם');
+  await expect(newPhone.getByRole('button', { name: 'הפרופיל שלי' })).toContainText('🐼'); // same profile, same picture
   await expect(newPhone.locator('.world-school').first()).toBeEnabled(); // still linked: nothing to type
 
   await oldPhone.reload();
@@ -291,5 +291,5 @@ test('a "new phone" link carries the code: opening it reconnects the child by it
 
   const newPhone = await (await browser.newContext()).newPage();
   await newPhone.goto(`/learn-math/?device=${deviceCode}`);
-  await expect(newPhone.getByText(/שלום מיקה!/).first()).toBeVisible(); // header + professor's bubble
+  await expectKidName(newPhone, 'מיקה');
 });

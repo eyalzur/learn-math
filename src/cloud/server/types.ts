@@ -190,6 +190,8 @@ export interface CloudApi {
   childLink(code: string): Promise<ChildMe>;
   childMe(): Promise<ChildMe>;
   childSetSettings(settings: Partial<ChildSettings>): Promise<ChildSettings>;
+  /** The child changes their name or avatar. */
+  childUpdateProfile(input: { name: string; avatar?: string }): Promise<ChildMe>;
   /** Level, reached level and score for every topic the child has any record in. */
   childTopics(): Promise<TopicLevelView[]>;
   childStartSession(input: { gradeId: string; topicId: string; level?: import("../../data/levels").LevelIndex }): Promise<SessionView>;

@@ -393,6 +393,16 @@ export async function childMe(d: Deps, who: ChildIdentity): Promise<ChildMe> {
   };
 }
 
+/** The child renames themselves or picks another avatar (docs/features/kids-profile-menu). Same
+ *  rules as registration; works before and after a parent links the profile. */
+export async function childUpdateProfile(d: Deps, who: ChildIdentity, input: { name?: unknown; avatar?: unknown }): Promise<ChildMe> {
+  const { c, path } = await requireChild(d, who);
+  const name = cleanName(input.name);
+  const avatar = typeof input.avatar === "string" ? input.avatar.slice(0, 30) : c.avatar;
+  await d.store.set(path, { ...c, name, avatar });
+  return childMe(d, who);
+}
+
 export async function childSetSettings(d: Deps, who: ChildIdentity, patch: Partial<ChildSettings>): Promise<ChildSettings> {
   const { c, path } = await requireChild(d, who);
   const settings: ChildSettings = {

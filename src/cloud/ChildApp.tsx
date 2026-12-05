@@ -10,7 +10,7 @@ import { Practice } from "../components/Practice";
 import { SchoolWorld, type WorldTopic } from "./SchoolWorld";
 import { hasAnySettings } from "../lib/settingsVisibility";
 import { LevelResult } from "./LevelResult";
-import { SettingsDialog } from "../components/SettingsDialog";
+import { KidMenu } from "./KidMenu";
 import { ApiError, type ChildMe, type CloudApi, type FinishResult, type SessionView, type TopicLevelView } from "./server/types";
 
 type Screen =
@@ -38,7 +38,6 @@ export function ChildApp({ api, initialCode, onLeave }: { api: CloudApi; initial
   const [me, setMe] = useState<ChildMe | null>(null);
   const [screen, setScreen] = useState<Screen>({ name: "home" });
   const [stopped, setStopped] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [offline, setOffline] = useState(false);
   const [topics, setTopics] = useState<TopicLevelView[]>([]);
   const [chosenGradeId, setChosenGradeId] = useState<string | null>(null);
@@ -183,11 +182,20 @@ export function ChildApp({ api, initialCode, onLeave }: { api: CloudApi; initial
     <div className="cloud-kids-scope">
       <SchoolWorld
         name={me.child.name}
-        greeting={`שלום ${me.child.name}!`}
-        avatarEmoji={avatarFor({ id: me.child.id, avatar: me.child.avatar }).emoji}
-        grades={grades.map((g) => ({ id: g.id, label: g.label, letter: `${g.shortLabel}׳` }))}
         gradeId={grade.id}
-        onGrade={chooseGrade}
+        gradeLabel={grade.label}
+        corner={
+          <KidMenu
+            name={me.child.name}
+            avatarId={me.child.avatar}
+            avatarEmoji={avatarFor({ id: me.child.id, avatar: me.child.avatar }).emoji}
+            grades={grades.map((g) => ({ id: g.id, label: g.label, letter: `${g.shortLabel}׳` }))}
+            gradeId={grade.id}
+            onGrade={chooseGrade}
+            onSaveProfile={async (name, avatar) => setMe(await api.childUpdateProfile({ name, avatar }))}
+            settings={hasAnySettings(settingsProps) ? settingsProps : undefined}
+          />
+        }
         topics={grade.topicSets.map((t): WorldTopic => {
           const st = statusOf(t.id);
           return {
@@ -205,7 +213,6 @@ export function ChildApp({ api, initialCode, onLeave }: { api: CloudApi; initial
           const topic = grade.topicSets.find((t) => t.id === id);
           if (topic) void start(topic, level ?? undefined);
         }}
-        onOpenSettings={hasAnySettings(settingsProps) ? () => setSettingsOpen(true) : undefined}
         showProfessor={!locked}
         celebrate={celebrate}
       />
@@ -225,7 +232,6 @@ export function ChildApp({ api, initialCode, onLeave }: { api: CloudApi; initial
           }}
         />
       )}
-      {settingsOpen && <SettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} {...settingsProps} />}
       {offlineBar}
     </div>
   );

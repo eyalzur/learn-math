@@ -4,18 +4,17 @@
 
 ## Progress
 - [x] Product spec — product-manager — 2026-12-05
-- [ ] Design — designer — not started
-- [ ] Architecture — tech-lead — not started
-- [ ] Implementation — developer — not started
-- [ ] Tests — qa — not started
+- [x] Design — designer — 2026-12-05 (preview approved: https://claude.ai/artifact/XVxivhuBPrfo3oJRrC2s7f)
+- [x] Architecture — tech-lead — 2026-12-06
+- [x] Implementation — developer — 2026-12-06
+- [x] Tests — qa — 2026-12-06
 
-**Current phase:** designer — waiting for the user's approval of the preview (https://claude.ai/artifact/XVxivhuBPrfo3oJRrC2s7f)
+**Current phase:** done — waiting for merge (e2e 551 · cloud 51+51 · unit · api 26, all green 2026-12-06)
 **Branch:** `feature/kids-profile-menu`
 **PR:** not opened yet
 
 ## Open questions / blockers
-- **Product:** the child's name is no longer on the home screen — recommendation: in the menu header only (non-blocking).
-- **Product:** settings option hidden when there is nothing to set, like the gear today (non-blocking).
+None (both product questions resolved as recommended: the name is in the menu title; no settings row when there is nothing to set).
 
 ## Docs
 - [Product spec](./product-spec.md)

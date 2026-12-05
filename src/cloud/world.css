@@ -37,37 +37,146 @@
   pointer-events: none;
 }
 
-.world-top {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  background: rgba(255, 250, 243, 0.86);
-  backdrop-filter: blur(6px);
-  border-radius: 0 0 18px 18px;
-  box-shadow: 0 4px 14px rgba(63, 42, 79, 0.15);
-}
-.world-hello { flex: 1 0 auto; display: flex; align-items: center; gap: 6px; font-size: 0.95rem; font-weight: 700; min-width: 0; max-width: 45%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.world-avatar { flex: none; font-size: 1.3rem; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 2px 0 var(--w-path-edge); }
-/* Eight grades do not fit one phone row beside the greeting (docs/features/all-grades-topics):
-   the row scrolls sideways — user's decision, 2026-12-05 — and the chosen grade is scrolled
-   into view. Padding keeps the raised "on" button and its focus ring from being clipped. */
-.world-grades { display: flex; gap: 4px; flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 4px 2px; margin: -4px 0; }
-.world-grades::-webkit-scrollbar { display: none; }
 .world button { box-shadow: none !important; }
-.world-settings { width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; font-size: 1.3rem; cursor: pointer; box-shadow: none !important; display: grid; place-items: center; flex: none; }
 .world:has(.world-professor) { padding-bottom: 200px; }
-.world-grades button {
-  width: 40px; height: 40px; padding: 0; border-radius: 50%;
-  border: 2px solid #fff; background: #e9dcf7; color: var(--w-ink);
-  font: inherit; font-size: 1rem; font-weight: 800; cursor: pointer;
-  box-shadow: 0 3px 0 rgba(63, 42, 79, 0.25) !important;
+.world-school:focus-visible, .world-start:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* ---- the avatar in the top-right corner and the dialogs behind it (docs/features/kids-profile-menu).
+   Placed with logical properties: inset-inline-start is the right edge in RTL. Not moved by a
+   transform — the global button:active transform (src/App.css) would replace it. ---- */
+.world .kid-avatar-button, .kid-avatar-button {
+  position: fixed; top: 10px; inset-inline-start: max(10px, calc(50% - 230px)); z-index: 20;
+  width: 56px; height: 56px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1.75rem; line-height: 1; cursor: pointer;
+  background: #fff; border: 3px solid var(--grade-accent, var(--w-accent));
+  box-shadow: 0 4px 12px rgba(63, 42, 79, 0.25) !important;
 }
-.world-grades button.on { background: var(--w-accent); color: #fff; transform: translateY(-2px); }
-.world-grades button:focus-visible, .world-school:focus-visible, .world-start:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.kid-avatar-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* The grade on the map: a sign in the grade's colours, pinned top-left (inline-end in RTL), opposite
+   the avatar. Not a button — panels open only from the avatar (user, 2026-12-05). */
+.world-grade-sign {
+  position: fixed; top: 10px; z-index: 20;
+  min-height: 56px; padding: 6px 14px; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  border-radius: 16px; background: var(--card); border: 3px solid var(--grade-accent);
+  box-shadow: 0 4px 12px rgba(63, 42, 79, 0.25);
+  color: var(--w-ink); pointer-events: none;
+}
+.world-grade-sign-name { font-size: 1.05rem; font-weight: 900; line-height: 1.15; color: var(--grade-accent); }
+.world-grade-sign-style { font-size: 0.8rem; font-weight: 700; line-height: 1.2; }
+/* Wider than the 480px map column: keep both corner pieces on the column, not the window's edges.
+   max() rather than a media query: the containing block is not always the window (a preview frame). */
+.world-grade-sign { inset-inline-end: max(10px, calc(50% - 230px)); }
+
+/* Panels (docs/features/kids-profile-menu): the dim stays while panels change; each panel is a
+   full-screen layer that grows out of the avatar on open, shrinks back into it on close, and slides
+   in reading direction (RTL: forward comes in from the left) when moving between panels. */
+.kid-dim {
+  position: fixed; inset: 0; z-index: 54; background: rgba(40, 24, 52, 0.45);
+  animation: kid-dim-in 220ms ease-out both;
+}
+.kid-dim.out { animation: kid-dim-out 200ms ease-in both; }
+/* Above the lock panel (z 40, cloud.css) and the cloud overlays (50): a child not linked yet uses
+   the menu too. */
+.kid-layer {
+  position: fixed; inset: 0; z-index: 55;
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+  /* The avatar's centre: 10px + 28px from the top and from the right edge. */
+  transform-origin: calc(100% - 38px) 38px;
+}
+.kid-layer[inert] { pointer-events: none; }
+.kid-layer.in-open { animation: kid-grow 320ms cubic-bezier(0.2, 0.9, 0.25, 1.12) both; }
+.kid-layer.out-close { animation: kid-shrink 200ms cubic-bezier(0.5, 0, 0.75, 0.3) both; }
+.kid-layer.in-forward { animation: kid-from-left 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.kid-layer.out-forward { animation: kid-to-right 220ms cubic-bezier(0.4, 0, 0.6, 1) both; }
+.kid-layer.in-back { animation: kid-from-right 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.kid-layer.out-back { animation: kid-to-left 220ms cubic-bezier(0.4, 0, 0.6, 1) both; }
+/* the shared settings dialog brings its own backdrop: the dim under it is ours */
+.kid-layer-settings { padding: 0; }
+.kid-layer-settings .settings-backdrop { background: transparent; }
+@keyframes kid-dim-in { from { opacity: 0; } }
+@keyframes kid-dim-out { to { opacity: 0; } }
+@keyframes kid-grow { from { opacity: 0; transform: scale(0.12); } 40% { opacity: 1; } }
+@keyframes kid-shrink { to { opacity: 0; transform: scale(0.12); } }
+@keyframes kid-from-left { from { opacity: 0; transform: translateX(-56px); } }
+@keyframes kid-to-right { to { opacity: 0; transform: translateX(56px); } }
+@keyframes kid-from-right { from { opacity: 0; transform: translateX(56px); } }
+@keyframes kid-to-left { to { opacity: 0; transform: translateX(-56px); } }
+/* The avatar answers: it dips while its panels are open and pops back when they close. */
+.kid-avatar-button { transition: transform 260ms cubic-bezier(0.2, 0.9, 0.25, 1.4); }
+.kid-avatar-button.open { transform: scale(0.88); }
+@media (prefers-reduced-motion: reduce) {
+  .kid-dim, .kid-dim.out { animation-duration: 1ms; }
+  .kid-layer[class*="in-"] { animation: kid-dim-in 140ms ease-out both; }
+  .kid-layer[class*="out-"] { animation: kid-dim-out 120ms ease-in both; }
+  .kid-avatar-button { transition: none; }
+}
+.kid-dialog {
+  width: 100%; max-width: 380px; max-height: calc(100dvh - 32px);
+  display: flex; flex-direction: column;
+  background: var(--w-plate); color: var(--w-ink);
+  border-radius: 22px; padding: 18px 16px 14px;
+  box-shadow: 0 12px 32px rgba(40, 24, 52, 0.3);
+  outline: none;
+}
+.kid-dialog.wide { max-width: 460px; }
+.kid-dialog-title { margin: 0 0 12px; font-size: 1.25rem; text-align: center; color: var(--w-ink); }
+.kid-dialog-body { overflow-y: auto; min-height: 0; }
+.kid-dialog-actions { display: flex; justify-content: center; margin-top: 12px; }
+
+.kid-primary, .kid-secondary {
+  min-height: 48px; padding: 0 22px; border-radius: 999px; font: inherit; font-weight: 800; cursor: pointer;
+}
+.kid-primary { border: 0; background: var(--w-accent); color: #fff; }
+.kid-primary:disabled { background: #d9cfe0; color: #6b5a78; cursor: default; }
+.kid-secondary { border: 2px solid #e2d6ea; background: #fff; color: var(--w-ink); }
+
+.kid-menu-avatar {
+  align-self: center; width: 72px; height: 72px; margin-bottom: 6px;
+  display: grid; place-items: center; font-size: 2.4rem;
+  border-radius: 50%; background: #fff; box-shadow: 0 3px 0 var(--w-path-edge);
+}
+.kid-menu-rows { display: flex; flex-direction: column; gap: 8px; }
+.kid-menu-row {
+  display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 14px;
+  border: 2px solid #efe3d2; border-radius: 16px; background: #fff;
+  font: inherit; font-size: 1.05rem; font-weight: 700; color: var(--w-ink); text-align: start; cursor: pointer;
+}
+.kid-menu-icon { font-size: 1.5rem; }
+.kid-menu-label { flex: 1; }
+.kid-menu-detail { font-size: 0.9rem; font-weight: 600; color: #6b5a78; }
+.kid-menu-chevron { color: #8a7a96; }
+
+.kid-profile-form { display: flex; flex-direction: column; gap: 10px; }
+.kid-profile-label { font-weight: 800; }
+.kid-profile-name {
+  min-height: 48px; padding: 0 14px; border: 2px solid #e2d6ea; border-radius: 14px;
+  font: inherit; font-size: 1.1rem; background: #fff; color: var(--w-ink);
+}
+.kid-profile-name:focus-visible { outline: 3px solid var(--w-accent); outline-offset: 1px; }
+.kid-profile-actions { display: flex; gap: 10px; justify-content: center; margin-top: 4px; }
+.kid-profile-error { margin: 0; text-align: center; font-weight: 700; color: #a3142f; }
+
+.kid-grade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 2px; }
+.kid-grade-card {
+  position: relative; min-height: 150px; padding: 8px 6px 10px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  border: 3px solid transparent; border-radius: 18px; background: var(--card);
+  font: inherit; color: var(--w-ink); cursor: pointer;
+}
+.kid-grade-card img { width: 100%; height: 92px; object-fit: contain; pointer-events: none; }
+.kid-grade-letter { font-size: 1.5rem; font-weight: 900; line-height: 1.1; color: var(--grade-accent); }
+.kid-grade-style { font-size: 0.85rem; font-weight: 700; }
+.kid-grade-card.here { border-color: var(--grade-accent); }
+.kid-grade-here {
+  position: absolute; top: 6px; inset-inline-start: 6px;
+  padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;
+  background: var(--grade-accent); color: #fff;
+}
+.kid-grade-card:focus-visible, .kid-menu-row:focus-visible, .kid-primary:focus-visible, .kid-secondary:focus-visible {
+  outline: 3px solid var(--w-accent); outline-offset: 2px;
+}
 
 .world-map { position: relative; margin-top: 40px; }
 .world-path { position: absolute; inset: 0; width: 100%; height: 100%; }

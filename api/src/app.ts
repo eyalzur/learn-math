@@ -101,6 +101,7 @@ export function createApp(o: AppOptions) {
   }));
   app.get("/child/me", h(async (q, r) => r.json(await svc.childMe(o.deps, child(q)))));
   app.put("/child/settings", h(async (q, r) => r.json(await svc.childSetSettings(o.deps, child(q), q.body ?? {}))));
+  app.put("/child/profile", h(async (q, r) => r.json(await svc.childUpdateProfile(o.deps, child(q), q.body ?? {}))));
   app.post("/child/session", h(async (q, r) => r.json(await svc.childStartSession(o.deps, child(q), q.body ?? {}))));
   app.post("/child/session/:sid/answer", h(async (q, r) => r.json(await svc.childAnswer(o.deps, child(q), q.params.sid, q.body?.correct === true))));
   app.get("/child/topics", h(async (q, r) => r.json(await svc.childTopics(o.deps, child(q)))));

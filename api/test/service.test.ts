@@ -350,3 +350,20 @@ test("a device code expires after ten minutes", async () => {
   advanceDays(1);
   assert.equal(await code(svc.childReconnect(d, c)), "bad_code");
 });
+
+test("the child updates their name and avatar, before and after a parent links them", async () => {
+  const { d, mom } = setup();
+  const { who } = await svc.childRegister(d, { name: "מיקה", gradeId: "1", avatar: "fox" });
+  let me = await svc.childUpdateProfile(d, who, { name: "  מיקי ", avatar: "panda" });
+  assert.equal(me.child.name, "מיקי");
+  assert.equal(me.child.avatar, "panda");
+  assert.equal(await code(svc.childUpdateProfile(d, who, { name: " ", avatar: "fox" })), "bad_name");
+  assert.equal(await code(svc.childUpdateProfile(d, who, { name: "x".repeat(21) })), "bad_name");
+  await svc.parentHousehold(d, mom);
+  const { code: c } = await svc.parentChildCode(d, mom);
+  await svc.childLink(d, who, c);
+  me = await svc.childUpdateProfile(d, who, { name: "מיקה" });
+  assert.equal(me.child.name, "מיקה");
+  assert.equal(me.child.avatar, "panda", "no avatar sent: the old one stays");
+  assert.equal((await svc.childMe(d, who)).child.name, "מיקה");
+});

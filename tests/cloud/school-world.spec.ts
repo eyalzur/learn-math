@@ -1,5 +1,5 @@
 import { test, expect, type Page, type Browser } from '@playwright/test';
-import { API, createKidProfile, linkKid, parentChildCode, signInAsParent, uniqueEmail } from './helpers';
+import { API, chooseGrade, createKidProfile, linkKid, parentChildCode, signInAsParent, uniqueEmail } from './helpers';
 import { answerQuestion } from '../e2e/helpers/answerQuestion';
 import { gradeById } from '../../src/data/curriculum';
 
@@ -54,22 +54,9 @@ test('M1/M2: the building follows the grade\'s style and the level; the sign sho
   await expect(s).toHaveAttribute('aria-label', `${PLUS100.title}, רמה בינונית · ציון 90`);
   await expect(s.locator('.world-art')).toHaveAttribute('src', /greek-l2/);
   await expect(school(kid, 'חיסור עד 100').locator('.world-art')).toHaveAttribute('src', /greek-l1/);
-  const tabs = kid.getByRole('group', { name: 'בחירת כיתה' });
-  for (const [label, style] of [['כיתה א׳', 'israeli'], ['כיתה ו׳', 'bauhaus'], ['כיתה ח׳', 'classic']]) {
-    await tabs.getByRole('button', { name: label }).click();
+  for (const [label, style] of [['כיתה א׳', 'israeli'], ['כיתה ג׳', 'treehouse'], ['כיתה ד׳', 'wooden'], ['כיתה ה׳', 'library'], ['כיתה ו׳', 'bauhaus'], ['כיתה ז׳', 'observatory'], ['כיתה ח׳', 'classic']]) {
+    await chooseGrade(kid, label);
     await expect(kid.locator('.world-school-open .world-art').first()).toHaveAttribute('src', new RegExp(`${style}-l1`));
-  }
-});
-
-test('M2: the header greets the child and has the eight grades and ⚙️', async ({ browser }) => {
-  const kid = await linkedKid(browser);
-  await expect(kid.getByText('שלום נועם!').first()).toBeVisible();
-  await expect(kid.getByRole('group', { name: 'בחירת כיתה' }).getByRole('button')).toHaveCount(8); // א׳–ח׳ (docs/features/all-grades-topics)
-  // ⚙️ shows only when there is something to set (read-aloud needs speech support in the browser).
-  const gear = kid.getByRole('button', { name: 'הגדרות' });
-  if (await gear.count()) {
-    await gear.click();
-    await expect(kid.getByRole('dialog')).toBeVisible();
   }
 });
 
@@ -193,18 +180,8 @@ test('R3: the map opens at the bottom, also after switching grade', async ({ bro
   const atBottom = () => kid.evaluate(() => Math.abs(window.scrollY + window.innerHeight - document.documentElement.scrollHeight) < 4);
   await expect.poll(atBottom).toBe(true);
   await kid.evaluate(() => window.scrollTo(0, 0));
-  await kid.getByRole('group', { name: 'בחירת כיתה' }).getByRole('button', { name: 'כיתה ו׳' }).click();
+  await chooseGrade(kid, 'כיתה ו׳');
   await expect.poll(atBottom).toBe(true);
-});
-
-test('R6: the header stays at the top while scrolling, in one compact row', async ({ browser }) => {
-  const kid = await linkedKid(browser);
-  const top = kid.locator('.world-top');
-  for (const y of [0, 100000]) {
-    await kid.evaluate((v) => window.scrollTo(0, v), y);
-    await expect.poll(async () => Math.round((await top.boundingBox())!.y)).toBe(0);
-  }
-  expect((await top.boundingBox())!.height).toBeLessThanOrEqual(60);
 });
 
 test('R4: nothing on the map or inside a topic says "בית ספר"', async ({ browser }) => {
@@ -212,21 +189,4 @@ test('R4: nothing on the map or inside a topic says "בית ספר"', async ({ b
   await expect(kid.locator('.world')).not.toContainText(/בית ה?ספר|בתי ה?ספר/);
   await school(kid, PLUS100.title).click();
   await expect(kid.getByRole('dialog', { name: PLUS100.title })).not.toContainText(/בית ה?ספר|בתי ה?ספר/);
-});
-
-test('eight grades: the greeting stays, the grade row scrolls sideways, and the chosen grade is in view', async ({ browser }) => {
-  // docs/features/all-grades-topics — א׳–ח׳ no longer fit one phone row beside the greeting;
-  // the user's decision (2026-12-05) is a row that scrolls sideways, still one row.
-  const kid = await linkedKid(browser, 'כיתה ח׳');
-  await expect(kid.getByText('שלום נועם!').first()).toBeVisible();
-  const row = kid.getByRole('group', { name: 'בחירת כיתה' });
-  await expect(row.getByRole('button')).toHaveCount(8);
-  await expect(row.getByRole('button', { name: 'כיתה ח׳' })).toBeInViewport({ ratio: 1 });
-  const hello = (await kid.locator('.world-hello').boundingBox())!;
-  const grades = (await row.boundingBox())!;
-  expect(hello.width).toBeGreaterThan(80);
-  expect(Math.abs(hello.y - grades.y)).toBeLessThan(20); // same row
-  await row.getByRole('button', { name: 'כיתה א׳' }).click();
-  await expect(row.getByRole('button', { name: 'כיתה א׳' })).toHaveAttribute('aria-pressed', 'true');
-  await expect(row.getByRole('button', { name: 'כיתה א׳' })).toBeInViewport({ ratio: 1 });
 });
