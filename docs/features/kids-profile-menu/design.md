@@ -65,7 +65,13 @@ All accents give ≥ 4.5:1 with white text and with the dark ink on the card col
 - Settings: unchanged ("הגדרות" and its contents).
 
 ## Interaction Flow
-1. Tap the avatar → the menu opens (fade + slight rise, 180ms; none with reduced motion).
+1. Tap the avatar → the menu **grows out of the avatar** (scale from the avatar's centre, 320ms, slight
+   overshoot) over a dim that fades in; the avatar dips (scale 0.88) while panels are open.
+   Animations (user, 2026-12-05: "better animation to open, close and navigate panels"):
+   - **open:** grows out of the avatar; **close** (to the map): shrinks back into it, 200ms, dim fades out;
+   - **forward** (menu → a panel): the new panel slides in from the left (RTL reading direction), the
+     menu slides out to the right, 260/220ms; **back** (panel → menu): the reverse;
+   - the dim stays still while panels change; reduced motion: a short fade only.
 2. Tap a row → the menu is replaced by that dialog (one dialog at a time).
 3. **Back one step** (user, 2026-12-05: "when navigating in the panels, canceling or closing returns to
    the previous one"): closing or cancelling a dialog — its button, a tap on the backdrop, or Escape —
