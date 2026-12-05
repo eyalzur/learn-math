@@ -50,3 +50,7 @@ reads only bare `a + b` / `a − b` prompts, so the new decimal questions — wo
 "לא נכון" line instead. `mistake-diagnosis.spec.ts` scopes its "every question where a point
 can be dropped" check to the topics that existed before; extending the pattern is a follow-up.
 
+Pass as of 2026-12-05: `npm run build` ✓, `npm run lint` ✓ (warnings only), `npm run test:unit` ✓,
+`npx playwright test --workers=1` — 551 passed, 2 skipped (nikud spec green after rebuilding
+`src/data/nikudData.ts` for the reworded grade-1 text).
+

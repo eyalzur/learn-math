@@ -9,9 +9,9 @@
 - [x] Design — designer — 2026-12-05
 - [x] Architecture — tech-lead — 2026-12-05
 - [x] Implementation — developer — 2026-12-05
-- [ ] Tests — qa
+- [x] Tests — qa — 2026-12-05 (551 e2e passed, unit ✓)
 
-**Current phase:** qa
+**Current phase:** done — waiting for merge
 **Branch:** `feature/all-grades-topics`
 **PR:** not opened yet
 
@@ -48,3 +48,4 @@ new grades ג׳ ד׳ ה׳ ז׳ on the home screen; 10 frozen questions per level
 - [Product spec](./product-spec.md)
 - [Design](./design.md)
 - [Architecture](./architecture.md)
+- [Tests](./tests.md)
