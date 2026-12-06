@@ -130,3 +130,7 @@ html[data-app="parents"] body { background: var(--bg); }
 .level-score { font-size: 4rem; font-weight: 800; line-height: 1; margin: 4px 0; color: var(--text-h); }
 .level-message { font-size: 1.3rem; }
 .level-topic-score { font-weight: 600; margin: 0 0 12px; }
+
+/* The kids' app scrolls like an app (docs/features/kids-no-bounce): no rubber-band bounce or scroll
+   chaining at the page's edges — iOS Safari 16+ and the home-screen app honour this on the root. */
+html.kids-app, html.kids-app body { overscroll-behavior: none; }

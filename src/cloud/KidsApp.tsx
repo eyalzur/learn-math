@@ -38,6 +38,12 @@ function KidsScreens({ api }: { api: CloudApi }) {
   // Numbers the buttons for the app-wide "one glows at a time" animation (see App.tsx).
   useEffect(() => startIdleSpotlightObserver(), []);
   useEffect(() => installFeedback(), []);
+  // Feel like an app, not a web page: no rubber-band bounce past the top or bottom of the screen
+  // (user, 2026-12-06 — the bounce showed the page's pink background under the map).
+  useEffect(() => {
+    document.documentElement.classList.add("kids-app");
+    return () => document.documentElement.classList.remove("kids-app");
+  }, []);
   const token = useToken("child");
   const [creating, setCreating] = useState(false);
   const [oldProfile, setOldProfile] = useState(false);
