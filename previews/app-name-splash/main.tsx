@@ -5,6 +5,7 @@ import "../../src/App.css";
 import "../../src/cloud/cloud.css";
 import "./extra.css";
 import { Splash } from "../../src/cloud/Splash";
+import { Professor, type ProfessorMood } from "../../src/cloud/Professor";
 import { SchoolWorld, type WorldTopic } from "../../src/cloud/SchoolWorld";
 import { gradeById } from "../../src/data/curriculum";
 
@@ -12,6 +13,21 @@ import { gradeById } from "../../src/data/curriculum";
 const topics: WorldTopic[] = gradeById("2").topicSets.map((t, i) => ({
   id: t.id, title: t.title, state: "open", level: (i % 3) as 0 | 1 | 2, reached: (i % 3) as 0 | 1 | 2, score: null, lessons: [],
 }));
+
+const MOODS: [ProfessorMood, string][] = [["hello", "אומר שלום"], ["talk", "מדבר"], ["happy", "שמח"], ["jump", "קופץ"], ["sad", "עצוב"], ["ohno", "תופס את הראש"], ["idle", "עומד"]];
+
+function Gallery() {
+  return (
+    <div className="pv-gallery">
+      {MOODS.map(([m, label]) => (
+        <figure key={m}>
+          <Professor mood={m} />
+          <figcaption>{label}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
 
 function Phone() {
   const [run, setRun] = useState(0);
@@ -27,6 +43,8 @@ function Phone() {
           {splash && <Splash key={run} onDone={() => setSplash(false)} />}
         </div>
       </div></div>
+      <h2 className="pv-h">כל המצבים של הפרופסור</h2>
+      <Gallery />
     </div>
   );
 }
