@@ -11,4 +11,4 @@
 `npm run test:cloud`; full: `npm run build && npm run lint && npx playwright test --workers=1`
 
 ## Status
-See below (filled after the full run).
+Pass, 2026-12-07 (local, `--workers=1`): e2e 551 passed · `test:cloud` 62 + 62 passed · `test:unit` pass · build + lint clean.
