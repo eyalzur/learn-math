@@ -5,7 +5,7 @@ import { createKidProfile, expectKidName, linkKid, moveClock, parentChildCode, s
 
 test('the two apps are different pages: own look, own name, own install manifest, nothing of the other', async ({ page }) => {
   await page.goto('/learn-math/');
-  await expect(page.getByRole('heading', { name: 'לומדים חשבון' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'חשבונדו', exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'פרופיל חדש' })).toBeVisible();
   await expect(page.getByLabel('מייל')).toHaveCount(0);
   await expect(page.getByText('הורים')).toHaveCount(0);
@@ -101,6 +101,9 @@ test('when the subscription ends the topics lock; paying opens them; cancelling 
 
   await moveClock(8);
   await kid.reload();
+  // Let the splash end (docs/features/app-name-splash) and the app settle before the parent pays:
+  // otherwise the app's own reload can already see the payment and the ↻ below is gone.
+  await expect(kid.getByRole('status', { name: 'חשבונדו' })).toHaveCount(0);
   await expect(kid.getByText('בקשו מההורים להמשיך')).toBeVisible();
   await expect(kid.locator('.world-school').first()).toBeDisabled();
   await expect(kid.getByText(/₪/)).toHaveCount(0); // children never see prices

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import "./cloud.css";
 import { installFeedback } from "./feedback";
 import { grades } from "../data/curriculum";
@@ -10,6 +10,7 @@ import { useDemoLogins } from "./demoContext";
 import { setToken, useToken } from "./session";
 import type { CloudApi } from "./server/types";
 import { ChildApp } from "./ChildApp";
+import { Splash } from "./Splash";
 
 /** A code that came with the link a parent shared (`?code=1234`) — used once, to link the
  *  profile as soon as it exists. */
@@ -22,6 +23,18 @@ const linkCodeFromUrl = () => new URLSearchParams(window.location.search).get("c
  * (ChildApp). Nothing here is a parent screen, and the parents' app has nothing of this.
  */
 export function KidsApp({ api }: { api: CloudApi }) {
+  // The splash (docs/features/app-name-splash) plays once per opening, over the app loading under it.
+  const [splash, setSplash] = useState(true);
+  const endSplash = useCallback(() => setSplash(false), []);
+  return (
+    <>
+      <KidsScreens api={api} />
+      {splash && <Splash onDone={endSplash} />}
+    </>
+  );
+}
+
+function KidsScreens({ api }: { api: CloudApi }) {
   // Numbers the buttons for the app-wide "one glows at a time" animation (see App.tsx).
   useEffect(() => startIdleSpotlightObserver(), []);
   useEffect(() => installFeedback(), []);
@@ -86,12 +99,12 @@ function Landing({ onStart, onOld, error }: { onStart: () => void; onOld: () => 
     <div className="cloud cloud-landing">
       <div className="cloud-card" style={{ justifyContent: "center", flex: 1 }}>
         <div className="cloud-hero" aria-hidden="true">🧮</div>
-        <h1>לומדים חשבון</h1>
+        <h1>חשבונדו</h1>
         <p className="cloud-lead">תרגילים, כוכבים, וכיף.</p>
         <div className="cloud-error" role="alert">{error}</div>
         <button className="cloud-btn primary" onClick={onStart}>פרופיל חדש</button>
         <button className="cloud-btn" onClick={onOld}>כבר יש לי פרופיל</button>
-        <InstallHint appName="לומדים חשבון" />
+        <InstallHint appName="חשבונדו" />
         {demo && (
           <div className="cloud-demo-logins" role="group" aria-label="כניסה מהירה לדמו">
             <span>🧪 דמו, כניסה מהירה:</span>
