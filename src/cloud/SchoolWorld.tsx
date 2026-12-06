@@ -62,7 +62,7 @@ const xOf = (i: number) => (i % 2 === 0 ? 66 : 34); // % from the left — first
 function professorLine(name: string, topics: WorldTopic[], celebrate: SchoolWorldProps["celebrate"]): string {
   if (celebrate) {
     const t = topics.find((x) => x.id === celebrate.topicId);
-    if (t) return `וואו, ${name}! השיעור ${t.title} גדל — עכשיו רמה ${LEVEL_NAMES[t.level]}!`;
+    if (t) return `וואו, ${name}! ב"${t.title}" עוברים עכשיו לרמה ${LEVEL_NAMES[t.level]}!`;
   }
   const open = topics.filter((t) => t.state === "open");
   if (open.length === 0) return `שלום ${name}! השיעורים עוד סגורים. מקלידים את הקוד של ההורים — ופותחים אותם.`;
@@ -70,7 +70,8 @@ function professorLine(name: string, topics: WorldTopic[], celebrate: SchoolWorl
   const close = open
     .filter((t) => t.level < 2 && t.score !== null)
     .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))[0];
-  if (close) return `שלום ${name}! השיעור ${close.title} כמעט גדל. עוד שיעור טוב אחד — ונבנה קומה!`;
+  // About the level only, never the building (user, 2026-12-06).
+  if (close) return `שלום ${name}! ב"${close.title}" עוד שיעור טוב אחד — ועוברים לרמה ${LEVEL_NAMES[(close.level + 1) as LevelIndex]}!`;
   if (fresh) return `שלום ${name}! יש שיעור שעוד לא ביקרת בו: ${fresh.title}. נציץ פנימה?`;
   return `שלום ${name}! לאיזה שיעור הולכים היום?`;
 }

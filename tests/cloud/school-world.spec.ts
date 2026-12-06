@@ -101,7 +101,7 @@ test('M4: the professor points at the school closest to growing; a tap hides and
   await (await calls(kid)).play(PLUS100.id, 6);
   await kid.reload();
   const bubble = kid.locator('.world-bubble');
-  await expect(bubble).toHaveText(`שלום נועם! השיעור ${PLUS100.title} כמעט גדל. עוד שיעור טוב אחד — ונבנה קומה!`);
+  await expect(bubble).toHaveText(`שלום נועם! ב"${PLUS100.title}" עוד שיעור טוב אחד — ועוברים לרמה בינונית!`);
   await kid.getByRole('button', { name: 'הפרופסור' }).click();
   await expect(bubble).toHaveCount(0);
   await kid.getByRole('button', { name: 'הפרופסור' }).click();
@@ -127,7 +127,7 @@ test('M5: after a lesson that raised the level, back on the map the school upgra
   await expect(up.locator('.world-art')).toHaveAttribute('src', /greek-l2/);
   // docs/features/professor-reactions AC5: he jumps for joy instead of waving.
   await expect(kid.locator('.world-professor .prof-levelup')).toBeVisible();
-  await expect(kid.locator('.world-bubble')).toHaveText(`עלית רמה! 🎉וואו, נועם! השיעור ${PLUS100.title} גדל — עכשיו רמה בינונית!`);
+  await expect(kid.locator('.world-bubble')).toHaveText(`עלית רמה! 🎉וואו, נועם! ב"${PLUS100.title}" עוברים עכשיו לרמה בינונית!`);
 });
 
 test('M6: a child not linked yet sees locked construction sites, the code panel, and no professor', async ({ page }) => {

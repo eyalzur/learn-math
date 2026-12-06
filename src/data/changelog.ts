@@ -19,6 +19,11 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.78.2",
+    icon: "💬",
+    description: "במפה הפרופסור מספר כמה נשאר עד הרמה הבאה: \"עוד שיעור טוב אחד — ועוברים לרמה בינונית!\".",
+  },
+  {
     version: "1.78.1",
     icon: "📱",
     description: "האפליקציה של הילדים מרגישה יותר כמו אפליקציה: כשמגיעים לסוף המפה הגלילה נעצרת, בלי \"קפיצה\" של דפדפן שחושפת רקע ריק.",
