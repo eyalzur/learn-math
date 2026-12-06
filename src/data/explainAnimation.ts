@@ -2,6 +2,7 @@ import type { Question } from "./curriculum";
 import { clockFace } from "./clockFace";
 import { readShapeQuestion, type ShapeQuestion } from "./shapeFacts";
 import { moreDen, moreResult, validMore, type MoreAnimation } from "./moreAnim";
+import { legacyAnimCandidates } from "./legacyAnim";
 
 /**
  * Which explanation animation a question gets — plain numbers only, no React, so it can be
@@ -52,7 +53,9 @@ const inRange = (lo: number, hi: number, ...ns: number[]) => ns.every((n) => Num
 
 export function explainAnimation(question: Question): ExplainAnimation | null {
   const style = (question as { style?: string }).style;
-  if (!style && !question.anim) return null;
+  // The original grade-6 and grade-8 topics carry neither: read the picture from the prompt
+  // (docs/features/legacy-explain-anims), first candidate that ends on the answer wins.
+  if (!style && !question.anim) return legacyAnimCandidates(question).find((c) => valid(c, question.answer)) ?? null;
   const n = (question.prompt.match(/\d+/g) ?? []).map(Number);
   // A generator that knows its picture says so (word problems, money, sequences).
   const anim = question.anim ?? (style ? pick(style, n, question.answer) ?? pickGrade2(style, question, n) : null);

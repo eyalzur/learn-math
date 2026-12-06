@@ -58,20 +58,23 @@ export interface ExplanationBundle {
 
 export function buildExplanation(question: Question): ExplanationBundle {
   const anim = explainAnimation(question);
+  // A picture animation replaces the static drawing of the same thing (a rectangle, an angle, a
+  // fraction bar — docs/features/legacy-explain-anims); lines of working ("steps") keep them.
+  const drawn = anim?.kind;
   return {
     method: methodSentence(question),
     explanation: explainQuestion(question),
-    diagram: fractionDiagram(question),
+    diagram: drawn === "fracOf" || drawn === "fracDiv" || drawn === "fracMixed" ? null : fractionDiagram(question),
     frame: anim ? null : tenFrame(question),
     strip: anim ? null : twentyStrip(question),
     vertical: anim ? null : verticalSum(question),
     line: anim ? null : numberLine(question),
-    geometry: geometryShape(question),
+    geometry: drawn === "rect" || drawn === "shapeArea" ? null : geometryShape(question),
     pythagoras: pythagorasTriangle(question),
     percent: percentStrip(question),
     ratio: ratioStrips(question),
     linear: linearGraph(question),
-    angle: angleShape(question),
+    angle: drawn === "angle" ? null : angleShape(question),
     clock: clockFace(question),
     balls: anim ? null : ballDiagram(question),
     anim,

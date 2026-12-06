@@ -106,7 +106,7 @@ const r6 = (v: number) => Math.round(v * 1e6) / 1e6;
 
 /** Evaluates a line of working: numbers, + − × ÷ ( ) ², ^, and x / y. Null if it is not one. */
 export function evalLine(line: string, x?: number, y?: number): number | null {
-  let s = line.replace(/[⁦⁩]/g, "").replace(/−/g, "-").replace(/×/g, "*").replace(/·/g, "*").replace(/÷/g, "/").replace(/²/g, "^2").replace(/³/g, "^3").replace(/,(?=\d{3})/g, "");
+  let s = line.replace(/[⁦⁩]/g, "").replace(/−/g, "-").replace(/×/g, "*").replace(/·/g, "*").replace(/÷/g, "/").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (e) => "^" + [...e].map((c) => "⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(c)).join("")).replace(/,(?=\d{3})/g, "");
   if ((/x/.test(s) && x === undefined) || (/y/.test(s) && y === undefined)) return null;
   // Implicit multiplication: 3x, 2(x + 1), (a)(b), x(…).
   s = s.replace(/(\d|\)|[xy])\s*(?=[xy(])/g, "$1*").replace(/x/g, `(${x})`).replace(/y/g, `(${y})`);
