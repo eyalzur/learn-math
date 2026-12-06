@@ -13,4 +13,24 @@
 @keyframes prof-hop { 0%, 100% { transform: translateY(0) scale(1.04, 0.96); } 45% { transform: translateY(-22px) scale(0.98, 1.03); } }
 @keyframes prof-droop { 50% { transform: translateY(3px) scale(1, 0.98); } }
 @keyframes prof-shake { 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+/* reactions (docs/features/professor-reactions): a pop in, then a mood-specific motion */
+.prof-thumbs, .prof-point { animation: prof-pop 360ms cubic-bezier(0.2, 0.9, 0.25, 1.5) both, prof-bob 0.9s 360ms ease-in-out infinite; }
+.prof-clap, .prof-dance { animation: prof-pop 360ms cubic-bezier(0.2, 0.9, 0.25, 1.5) both, prof-bob 0.56s 360ms ease-in-out infinite; }
+.prof-shrug, .prof-facepalm, .prof-itsok { animation: prof-pop 360ms ease-out both, prof-droop 2.4s 360ms ease-in-out infinite; }
+.prof-levelup { animation: prof-hop 0.78s cubic-bezier(0.3, 0, 0.4, 1) infinite; }
+@keyframes prof-pop { from { opacity: 0; transform: scale(0.4) translateY(20px); } }
 @media (prefers-reduced-motion: reduce) { .prof { animation: none !important; } }
+
+/* A reaction beside the answer line in practice (docs/features/professor-reactions). Decorative: the
+   app's own "נכון / לא נכון" line is what screen readers read. Small, so the question, keypad and
+   explanation keep their place. */
+.prof-reaction { display: flex; align-items: flex-end; justify-content: center; gap: 6px; margin: 4px auto 0; }
+.prof-reaction-figure { width: 74px; }
+.prof-reaction-bubble {
+  position: relative; margin-bottom: 34px; padding: 5px 12px; border-radius: 16px;
+  background: #fff; border: 2px solid currentColor; font-weight: 700; font-size: 1rem; white-space: nowrap;
+  animation: prof-pop 320ms 160ms cubic-bezier(0.2, 0.9, 0.25, 1.6) both;
+}
+.prof-reaction.cheer .prof-reaction-bubble { color: #1f6b2e; }
+.prof-reaction.comfort .prof-reaction-bubble { color: #6b3f8a; }
+@media (prefers-reduced-motion: reduce) { .prof-reaction-bubble { animation: none; } }

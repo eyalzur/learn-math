@@ -101,3 +101,4 @@ architecture, implementation notes, and tests.
 | שתי תשובות — שני כפתורים | 🟢 done — מוזג ל-main | [status](./two-choice-buttons/status.md) |
 | תפריט פרופיל במפה (`/next/`) | 🟢 done — מוזג ל-main | [status](./kids-profile-menu/status.md) |
 | חשבונדו — שם ומסך פתיחה | 🟢 done — מוזג ל-main | [status](./app-name-splash/status.md) |
+| הפרופסור מגיב בתרגול | 🟢 done — מוזג ל-main | [status](./professor-reactions/status.md) |

@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Lesson } from "../data/style";
 import { useEffect, useRef, useState } from "react";
 import { isHebrewPrompt, promptWithEquals } from "../data/curriculum";
@@ -57,6 +57,9 @@ interface PracticeProps {
   /** A small label beside the title — the lesson's level in the two-app version (see
    *  docs/features/cloud-levels-and-grades/). Absent → the title alone, exactly as before. */
   titleBadge?: { text: string; tone: "easy" | "medium" | "hard" };
+  /** Shown right after right/wrong is decided, under the answer line — the professor's reaction in
+   *  the two-app version (docs/features/professor-reactions/). Absent → nothing, exactly as before. */
+  reaction?: (correct: boolean, questionIndex: number) => ReactNode;
 }
 
 /** One burst-star particle's randomized path — picked once per correct answer in
@@ -101,6 +104,7 @@ export function Practice({
   initialIndex = 0,
   initialCorrectCount = 0,
   titleBadge,
+  reaction,
 }: PracticeProps) {
   const [index, setIndex] = useState(initialIndex);
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
@@ -555,6 +559,8 @@ export function Practice({
           </p>
         </div>
       )}
+
+      {feedback !== null && reaction?.(feedback === "correct", index)}
 
       {feedback === "wrong" && diagnosis !== null && (
         <p className="diagnosis" aria-live="polite">

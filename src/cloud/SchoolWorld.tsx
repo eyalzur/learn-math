@@ -4,6 +4,7 @@ import locked from "../assets/world/school-locked.webp";
 import professor from "../assets/world/professor.webp";
 import bg from "../assets/world/bg-campus.webp";
 import "./world.css";
+import { Professor } from "./Professor";
 import { GRADE_ART, SCHOOL_ART, themeOf, topicGlyph, type Art } from "./worldArt";
 
 /**
@@ -61,7 +62,7 @@ const xOf = (i: number) => (i % 2 === 0 ? 66 : 34); // % from the left — first
 function professorLine(name: string, topics: WorldTopic[], celebrate: SchoolWorldProps["celebrate"]): string {
   if (celebrate) {
     const t = topics.find((x) => x.id === celebrate.topicId);
-    if (t) return `וואו, ${name}! השיעור ${t.title} גדל — עלית לרמה ${LEVEL_NAMES[t.level]}!`;
+    if (t) return `וואו, ${name}! השיעור ${t.title} גדל — עכשיו רמה ${LEVEL_NAMES[t.level]}!`;
   }
   const open = topics.filter((t) => t.state === "open");
   if (open.length === 0) return `שלום ${name}! השיעורים עוד סגורים. מקלידים את הקוד של ההורים — ופותחים אותם.`;
@@ -235,12 +236,14 @@ export function SchoolWorld({ name, gradeId, gradeLabel, corner, topics, onStart
 
       {showProfessor && <div className="world-professor">
         {bubble && (
-          <div className="world-bubble" role="status">
+          <div className={`world-bubble${celebrate ? " levelup" : ""}`} role="status">
+            {celebrate && <strong className="world-bubble-title">עלית רמה! 🎉</strong>}
             {professorLine(name, topics, celebrate)}
           </div>
         )}
-        <button type="button" className="world-professor-btn" aria-label="הפרופסור" onClick={() => setBubble((b) => !b)}>
-          <img src={professor} alt="" />
+        <button type="button" className={`world-professor-btn${celebrate ? " levelup" : ""}`} aria-label="הפרופסור" onClick={() => setBubble((b) => !b)}>
+          {/* A level-up: he jumps for joy (docs/features/professor-reactions); otherwise he waves. */}
+          {celebrate ? <Professor mood="levelup" className="world-professor-anim" /> : <img src={professor} alt="" />}
         </button>
       </div>}
 
