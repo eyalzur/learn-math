@@ -60,6 +60,9 @@ interface PracticeProps {
   /** Shown right after right/wrong is decided, under the answer line — the professor's reaction in
    *  the two-app version (docs/features/professor-reactions/). Absent → nothing, exactly as before. */
   reaction?: (correct: boolean, questionIndex: number) => ReactNode;
+  /** After a wrong answer, start the explanation's animation by itself this many ms after it
+   *  appears (the two-app version). Absent → it waits for "הראו לי", as before. */
+  autoPlayExplanationMs?: number;
 }
 
 /** One burst-star particle's randomized path — picked once per correct answer in
@@ -105,6 +108,7 @@ export function Practice({
   initialCorrectCount = 0,
   titleBadge,
   reaction,
+  autoPlayExplanationMs,
 }: PracticeProps) {
   const [index, setIndex] = useState(initialIndex);
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
@@ -626,6 +630,7 @@ export function Practice({
       {feedback === "wrong" && revealed && explanation !== null && (
         <QuestionExplanation
           bundle={bundle}
+          autoPlayMs={autoPlayExplanationMs}
           speak={
             speechSupported()
               ? { active: speakingBox === "explanation", onToggle: () => toggleSpeech("explanation") }

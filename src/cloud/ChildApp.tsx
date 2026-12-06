@@ -127,6 +127,7 @@ export function ChildApp({ api, initialCode, onLeave }: { api: CloudApi; initial
           initialCorrectCount={session.resume?.correctCount}
           titleBadge={session.level !== null ? { text: `רמה ${LEVEL_NAMES[session.level]}`, tone: LEVEL_TONES[session.level] } : undefined}
           reaction={(correct, i) => <ProfessorReaction correct={correct} index={i} />}
+          autoPlayExplanationMs={1000}
           onAnswered={(correct) => {
             api.childAnswer(session.sessionId, correct).then(
               (r) => {

@@ -104,3 +104,4 @@ architecture, implementation notes, and tests.
 | הפרופסור מגיב בתרגול | 🟢 done — מוזג ל-main | [status](./professor-reactions/status.md) |
 | בלי קפיצת גלילה באפליקציית הילדים | 🟢 done — מוזג ל-main | [status](./kids-no-bounce/status.md) |
 | הפרופסור מדבר על הרמה הבאה | 🟢 done — מוזג ל-main | [status](./professor-level-lines/status.md) |
+| הפרופסור בפינה, ההסבר מתנגן לבד, הפרופסור במסך הסיום | 🟢 done — מוזג ל-main | [status](./professor-corner/status.md) |

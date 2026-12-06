@@ -1,7 +1,7 @@
 import { Professor, type ProfessorMood } from "./Professor";
 
-/** The professor's reaction to one answer (docs/features/professor-reactions): small, beside the
- *  "נכון / לא נכון" line, a pose and a short line that change from question to question. */
+/** The professor's reaction to one answer (docs/features/professor-reactions): a pose and a short line
+ *  that change from question to question. Big, in the bottom-right corner (docs/features/professor-corner). */
 const CHEER: [ProfessorMood, string][] = [
   ["thumbs", "יופי!"],
   ["clap", "כל הכבוד!"],
@@ -27,9 +27,11 @@ export function reactionFor(correct: boolean, index: number): { mood: ProfessorM
 export function ProfessorReaction({ correct, index }: { correct: boolean; index: number }) {
   const { mood, line } = reactionFor(correct, index);
   return (
-    <div className={`prof-reaction ${correct ? "cheer" : "comfort"}`} aria-hidden="true">
-      <Professor key={`${index}-${mood}`} mood={mood} className="prof-reaction-figure" />
-      <span className="prof-reaction-bubble">{line}</span>
-    </div>
+    <>
+      <div className={`prof-reaction ${correct ? "cheer" : "comfort"}`} aria-hidden="true">
+        <Professor key={`${index}-${mood}`} mood={mood} className="prof-reaction-figure" />
+        <span className="prof-reaction-bubble">{line}</span>
+      </div>
+    </>
   );
 }

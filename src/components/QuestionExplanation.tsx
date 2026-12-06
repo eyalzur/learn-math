@@ -17,6 +17,8 @@ interface QuestionExplanationProps {
   /** The 🔊 button in the header — omitted entirely when speech isn't offered here, same
    *  as every other speak button in the app (gated on `speechSupported()` by the caller). */
   speak?: { active: boolean; onToggle: () => void };
+  /** Start the animation by itself this many ms after the panel appears (kids' app). Absent → button only. */
+  autoPlayMs?: number;
 }
 
 /**
@@ -25,7 +27,7 @@ interface QuestionExplanationProps {
  * (docs/features/topic-lesson) can show the identical panel without a wrong answer ever
  * having happened, and so a diagram wired into one screen can't be forgotten in the other.
  */
-export function QuestionExplanation({ bundle, speak }: QuestionExplanationProps) {
+export function QuestionExplanation({ bundle, speak, autoPlayMs }: QuestionExplanationProps) {
   const {
     explanation,
     method,
@@ -64,7 +66,7 @@ export function QuestionExplanation({ bundle, speak }: QuestionExplanationProps)
       {/* Grade-1 questions: the animation stands in for the static pictures below, which
           buildExplanation already left out for them. Keyed by the question so a new
           question starts from the first frame. */}
-      {anim && <ExplainAnimation key={JSON.stringify(anim)} anim={anim} />}
+      {anim && <ExplainAnimation key={JSON.stringify(anim)} anim={anim} autoPlayMs={autoPlayMs} />}
       {diagram && (
         <figure className="fraction-figure">
           <FractionCircle diagram={diagram} label={diagram.caption.replace(/`/g, "")} />
