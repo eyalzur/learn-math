@@ -22,7 +22,7 @@ A survey found 13 topics with no animation at all (every question): grade 6 — 
 2. An animation always ends on the question's own answer (a mismatch shows no animation, never a wrong one).
 3. Where a picture exists for the idea (fraction of a number, rectangle, triangle area, angle, bar chart
    for the mean, column arithmetic, balance, powers), it is used; otherwise the working is shown line by line.
-4. A picture animation replaces the static drawing of the same thing; line-by-line working keeps it.
+4. The topics' existing drawings stay; the animation is added next to them.
 
 ## Out of Scope
 New picture types (e.g. a percent picture): the working is shown line by line instead.

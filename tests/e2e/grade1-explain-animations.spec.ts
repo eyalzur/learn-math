@@ -92,8 +92,8 @@ test("the lesson screen shows the same animation, before any answer", async ({ p
   for (const sel of OLD_PICTURES) await expect(page.locator(sel), sel).toHaveCount(0);
 });
 
-test("a grade without animations is unchanged: no animation block", async ({ page }) => {
-  // Grade 2 got its own animations (grade2-explain-animations); grade ו׳ (third card) has none.
+test("a grade-6 topic keeps its own drawing next to the animation", async ({ page }) => {
+  // Since legacy-explain-anims every grade has animations; in grade ו׳ they are added, replacing nothing.
   await start(page);
   await page.locator(".grade-card").nth(5).click();
   await page.locator(".topic-card").first().click();
@@ -102,7 +102,7 @@ test("a grade without animations is unchanged: no animation block", async ({ pag
   if (await styles.count()) await styles.first().click();
   await answerQuestion(page, "999999");
   await expect(page.locator(".explanation")).toBeVisible();
-  await expect(block(page)).toHaveCount(0);
+  await expect(block(page)).toHaveCount(1);
 });
 
 // ------------------------------------------------------------- the cubes agree with the math

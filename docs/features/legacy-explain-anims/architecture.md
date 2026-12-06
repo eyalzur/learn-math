@@ -9,8 +9,7 @@ the answer.
 - `src/data/legacyAnim.ts` (new) — the readers, one per prompt pattern; `solveLinear` for equations.
 - `src/data/explainAnimation.ts` — calls it for style-less questions.
 - `src/data/moreAnim.ts` — `evalLine` reads any superscript exponent (⁴…⁹), not only ² and ³.
-- `src/data/questionExplanation.ts` — a picture animation (fraction, rectangle, triangle, angle) hides
-  the static drawing of the same thing.
+- `src/data/questionExplanation.ts` — these animations replace no drawing (only style/`anim` ones do).
 - `tests/e2e/legacy-explain-anims.spec.ts` (new) — coverage over all written questions and generators.
 - `previews/legacy-anims/` — every pattern drawn by the real component.
 

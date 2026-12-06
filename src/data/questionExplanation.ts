@@ -58,25 +58,25 @@ export interface ExplanationBundle {
 
 export function buildExplanation(question: Question): ExplanationBundle {
   const anim = explainAnimation(question);
-  // A picture animation replaces the static drawing of the same thing (a rectangle, an angle, a
-  // fraction bar — docs/features/legacy-explain-anims); lines of working ("steps") keep them.
-  const drawn = anim?.kind;
+  // The solution animations added for the style-less grade-6/8 topics (docs/features/legacy-explain-
+  // anims) come in addition to those topics' own drawings: they replace nothing.
+  const replaces = anim !== null && (Boolean((question as { style?: string }).style) || Boolean(question.anim));
   return {
     method: methodSentence(question),
     explanation: explainQuestion(question),
-    diagram: drawn === "fracOf" || drawn === "fracDiv" || drawn === "fracMixed" ? null : fractionDiagram(question),
-    frame: anim ? null : tenFrame(question),
-    strip: anim ? null : twentyStrip(question),
-    vertical: anim ? null : verticalSum(question),
-    line: anim ? null : numberLine(question),
-    geometry: drawn === "rect" || drawn === "shapeArea" ? null : geometryShape(question),
+    diagram: fractionDiagram(question),
+    frame: replaces ? null : tenFrame(question),
+    strip: replaces ? null : twentyStrip(question),
+    vertical: replaces ? null : verticalSum(question),
+    line: replaces ? null : numberLine(question),
+    geometry: geometryShape(question),
     pythagoras: pythagorasTriangle(question),
     percent: percentStrip(question),
     ratio: ratioStrips(question),
     linear: linearGraph(question),
-    angle: drawn === "angle" ? null : angleShape(question),
+    angle: angleShape(question),
     clock: clockFace(question),
-    balls: anim ? null : ballDiagram(question),
+    balls: replaces ? null : ballDiagram(question),
     anim,
   };
 }
