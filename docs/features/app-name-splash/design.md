@@ -19,8 +19,22 @@ The name goes into the shortcut and the title of both apps.
 
 Preview: https://claude.ai/artifact/54jgLWQLmP6Nsngt7vu6nt
 
+### Round 2 (user, 2026-12-06)
+"החשבון דו כאילו כתוב בצורה מכוערת... הספלש סקרין צריך להיות מדהים", and the professor should be
+able to grab his head, jump, be happy, be sad and say hello; on the splash he waves and talks.
+- **Professor poses** from one Gemini pose sheet (`assets/ai-art/gemini/professor/poses-1.jpg`,
+  user's choice: poses + motion now, a full sprite sheet later): hello (two frames: hand and mouth
+  move), talk, happy, jump, sad, "oh no" (hands on head), idle, cut on one canvas and baseline
+  (`src/assets/world/professor/*.webp`), played by a reusable `Professor` component with a CSS
+  motion per mood.
+- **Wordmark:** real letters (user's choice, so the Hebrew is always right) in Playpen Sans Hebrew,
+  one colour per letter, white outline and a stacked shadow; the letters drop in one after another
+  and bob. Math signs drift up around it.
+- **Splash:** the wordmark over the professor, who rises in, waves and talks with a "שלום!" bubble,
+  standing on the grass with a shadow. 1.5 seconds (the top of the user's 1 to 1.5s).
+
 ## Copy
-- Splash: "חשבונדו"
+- Splash: "חשבונדו" · the professor's bubble: "שלום!"
 - Kids' shortcut / title / manifest name: "חשבונדו"
 - Parents' shortcut / title / manifest name: "חשבונדו — הורים"
 
