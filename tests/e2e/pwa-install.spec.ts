@@ -36,8 +36,8 @@ test("the page links a resolvable manifest with the right top-level fields", asy
   expect(response.status()).toBe(200);
 
   const manifest = await response.json();
-  expect(manifest.name).toBe("לומדים חשבון");
-  expect(manifest.short_name).toBe("משחקים במספרים");
+  expect(manifest.name).toBe("חשבונדו");
+  expect(manifest.short_name).toBe("חשבונדו"); // docs/features/app-name-splash
   expect(manifest.start_url).toBe("/learn-math/");
   expect(manifest.scope).toBe("/learn-math/");
   expect(manifest.display).toBe("standalone");
@@ -88,7 +88,7 @@ test("iOS install tags are present with the right values", async ({ page, baseUR
   // without this meta tag it falls back to the full <title>, which gets cut off.
   await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute(
     "content",
-    "משחקים במספרים",
+    "חשבונדו",
   );
 });
 

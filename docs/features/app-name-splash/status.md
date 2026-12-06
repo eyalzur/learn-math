@@ -4,12 +4,12 @@
 
 ## Progress
 - [x] Product spec — product-manager — 2026-12-06
-- [ ] Design — designer — not started
-- [ ] Architecture — tech-lead — not started
-- [ ] Implementation — developer — not started
-- [ ] Tests — qa — not started
+- [x] Design — designer — 2026-12-06 (preview approved: https://claude.ai/artifact/54jgLWQLmP6Nsngt7vu6nt)
+- [x] Architecture — tech-lead — 2026-12-06
+- [x] Implementation — developer — 2026-12-06
+- [x] Tests — qa — 2026-12-06
 
-**Current phase:** designer — waiting for the user's approval of the preview (https://claude.ai/artifact/54jgLWQLmP6Nsngt7vu6nt)
+**Current phase:** done — waiting for merge
 **Branch:** `feature/app-name-splash`
 **PR:** not opened yet
 

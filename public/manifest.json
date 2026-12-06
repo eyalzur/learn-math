@@ -1,6 +1,6 @@
 {
-  "name": "לומדים חשבון",
-  "short_name": "משחקים במספרים",
+  "name": "חשבונדו",
+  "short_name": "חשבונדו",
   "start_url": "/learn-math/",
   "scope": "/learn-math/",
   "display": "standalone",

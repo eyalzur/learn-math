@@ -1,6 +1,6 @@
 {
-  "name": "לומדים חשבון — הורים",
-  "short_name": "הורים",
+  "name": "חשבונדו — הורים",
+  "short_name": "חשבונדו — הורים",
   "start_url": "./parents/",
   "scope": "./parents/",
   "display": "standalone",
