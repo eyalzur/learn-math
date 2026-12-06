@@ -4,12 +4,12 @@
 
 ## Progress
 - [x] Product spec — product-manager — 2026-12-06
-- [x] Design — designer — 2026-12-06 (preview waiting for approval)
-- [ ] Architecture — tech-lead — not started
-- [ ] Implementation — developer — not started
-- [ ] Tests — qa — not started
+- [x] Design — designer — 2026-12-06 (preview approved: https://claude.ai/artifact/GqHf2ksh78VfEVgEJjFQ8C)
+- [x] Architecture — tech-lead — 2026-12-06
+- [x] Implementation — developer — 2026-12-06
+- [x] Tests — qa — 2026-12-06
 
-**Current phase:** designer — preview waiting for the user's approval
+**Current phase:** done — waiting for merge
 **Branch:** `feature/professor-reactions`
 **PR:** not opened yet
 

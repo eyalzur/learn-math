@@ -125,6 +125,8 @@ test('M5: after a lesson that raised the level, back on the map the school upgra
   const up = school(kid, PLUS100.title);
   await expect(up).toHaveClass(/world-upgrading/);
   await expect(up.locator('.world-art')).toHaveAttribute('src', /greek-l2/);
+  // docs/features/professor-reactions AC5: he jumps for joy instead of waving.
+  await expect(kid.locator('.world-professor .prof-levelup')).toBeVisible();
   await expect(kid.locator('.world-bubble')).toHaveText(`עלית רמה! 🎉וואו, נועם! השיעור ${PLUS100.title} גדל — עכשיו רמה בינונית!`);
 });
 
