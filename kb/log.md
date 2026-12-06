@@ -1,5 +1,11 @@
 # Log
 
+## 2026-12-06
+
+* **Creation** traps/splash-blocks-cloud-tests — חשבונדו, splash, Professor
+* **Creation** features/professor-component — חשבונדו, splash, Professor
+* **Creation** features/app-name-splash — חשבונדו, splash, Professor
+
 ## 2026-12-05
 
 * **Update** school-world, cloud-levels-and-grades — old header replaced by avatar menu
