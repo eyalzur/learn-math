@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import type { ExplainAnimation as AnimSpec } from "../../data/explainAnimation";
 import { sceneFor } from "./scenes";
 import { SceneSvg, useScenePlayer } from "./ExplainPlayer";
@@ -12,9 +12,17 @@ import { useNikud } from "../nikudContext";
  * analogy, so the block shows neither. Give it a `key` per question so a new question
  * starts from the first frame.
  */
-export function ExplainAnimation({ anim }: { anim: AnimSpec }) {
+export function ExplainAnimation({ anim, autoPlayMs }: { anim: AnimSpec; autoPlayMs?: number }) {
   const scene = useMemo(() => sceneFor(anim), [anim]);
   const { p, started, done, caption, play } = useScenePlayer(scene);
+  // The kids' app starts it by itself, a moment after the explanation appears (user, 2026-12-06:
+  // "בכישלון אני רוצה שהאנימציה תתחיל מיד אחרי שנייה שאני רואה את ה-UI"). Elsewhere: on the button only.
+  useEffect(() => {
+    if (autoPlayMs === undefined) return;
+    const t = window.setTimeout(play, autoPlayMs);
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoPlayMs]);
   // Each caption line on its own: "sentence\nmaths", vowelled per line as it was built.
   const nikud = useNikud();
   return (
