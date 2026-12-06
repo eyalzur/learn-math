@@ -4,12 +4,12 @@
 
 ## Progress
 - [x] Product spec — product-manager — 2026-12-06
-- [ ] Design — designer — not started
+- [x] Design — designer — 2026-12-06 (preview waiting for approval)
 - [ ] Architecture — tech-lead — not started
 - [ ] Implementation — developer — not started
 - [ ] Tests — qa — not started
 
-**Current phase:** designer
+**Current phase:** designer — preview waiting for the user's approval
 **Branch:** `feature/professor-reactions`
 **PR:** not opened yet
 

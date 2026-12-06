@@ -125,7 +125,7 @@ test('M5: after a lesson that raised the level, back on the map the school upgra
   const up = school(kid, PLUS100.title);
   await expect(up).toHaveClass(/world-upgrading/);
   await expect(up.locator('.world-art')).toHaveAttribute('src', /greek-l2/);
-  await expect(kid.locator('.world-bubble')).toHaveText(`וואו, נועם! השיעור ${PLUS100.title} גדל — עלית לרמה בינונית!`);
+  await expect(kid.locator('.world-bubble')).toHaveText(`עלית רמה! 🎉וואו, נועם! השיעור ${PLUS100.title} גדל — עכשיו רמה בינונית!`);
 });
 
 test('M6: a child not linked yet sees locked construction sites, the code panel, and no professor', async ({ page }) => {

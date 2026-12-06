@@ -11,6 +11,7 @@ import { SchoolWorld, type WorldTopic } from "./SchoolWorld";
 import { hasAnySettings } from "../lib/settingsVisibility";
 import { LevelResult } from "./LevelResult";
 import { KidMenu } from "./KidMenu";
+import { ProfessorReaction } from "./ProfessorReaction";
 import { ApiError, type ChildMe, type CloudApi, type FinishResult, type SessionView, type TopicLevelView } from "./server/types";
 
 type Screen =
@@ -125,6 +126,7 @@ export function ChildApp({ api, initialCode, onLeave }: { api: CloudApi; initial
           initialIndex={session.resume?.index}
           initialCorrectCount={session.resume?.correctCount}
           titleBadge={session.level !== null ? { text: `רמה ${LEVEL_NAMES[session.level]}`, tone: LEVEL_TONES[session.level] } : undefined}
+          reaction={(correct, i) => <ProfessorReaction correct={correct} index={i} />}
           onAnswered={(correct) => {
             api.childAnswer(session.sessionId, correct).then(
               (r) => {
