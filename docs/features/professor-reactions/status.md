@@ -9,9 +9,9 @@
 - [x] Implementation — developer — 2026-12-06
 - [x] Tests — qa — 2026-12-06
 
-**Current phase:** done — waiting for merge
+**Current phase:** done — מוזג ל-`main` (e2e 551 · cloud 58+58 · unit, all green 2026-12-06)
 **Branch:** `feature/professor-reactions`
-**PR:** not opened yet
+**PR:** https://github.com/eyalzur/learn-math/pull/153 — מוזג 2026-12-06
 
 ## Open questions / blockers
 None.

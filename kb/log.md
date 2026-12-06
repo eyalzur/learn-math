@@ -2,6 +2,8 @@
 
 ## 2026-12-06
 
+* **Update** professor-component — poses-2 moods, cutting baseline rule, png gitignore
+* **Creation** professor-reactions — feature PR #153
 * **Creation** traps/splash-blocks-cloud-tests — חשבונדו, splash, Professor
 * **Creation** features/professor-component — חשבונדו, splash, Professor
 * **Creation** features/app-name-splash — חשבונדו, splash, Professor
