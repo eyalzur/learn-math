@@ -9,7 +9,7 @@
 - [ ] Implementation — developer — not started
 - [ ] Tests — qa — not started
 
-**Current phase:** designer
+**Current phase:** designer — waiting for the user's approval of the preview (https://claude.ai/artifact/54jgLWQLmP6Nsngt7vu6nt)
 **Branch:** `feature/app-name-splash`
 **PR:** not opened yet
 

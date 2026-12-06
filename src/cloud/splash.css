@@ -1,0 +1,38 @@
+/* The kids' app's splash (docs/features/app-name-splash). Same sky and grass as the map (world.css). */
+.splash {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.18) 0 2px, transparent 3px) 0 0 / 46px 46px,
+    linear-gradient(#9fd47a, #7fbf5e);
+  transition: opacity 250ms ease-in;
+}
+.splash.leaving { opacity: 0; }
+.splash-sky {
+  position: absolute; inset: 0 0 auto; height: 58%;
+  background: var(--bg-art) center top / cover no-repeat;
+  -webkit-mask-image: linear-gradient(#000 70%, transparent);
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+.splash-name {
+  position: relative; margin: 0;
+  font-family: "Rubik", var(--heading); font-size: clamp(3rem, 16vw, 4.5rem); font-weight: 700; line-height: 1;
+  letter-spacing: 0; color: #3f2a4f;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 3px 0 #fff, 0 -3px 0 #fff, 3px 0 0 #fff, -3px 0 0 #fff, 0 8px 18px rgba(63, 42, 79, 0.3);
+  animation: splash-pop 420ms cubic-bezier(0.2, 0.9, 0.25, 1.3) both;
+}
+.splash-professor {
+  position: relative; width: min(150px, 38vw); height: auto;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.25));
+  transform-origin: bottom center;
+  animation: splash-rise 420ms 120ms cubic-bezier(0.2, 0.9, 0.25, 1.2) both, splash-wave 900ms 540ms ease-in-out both;
+}
+@keyframes splash-pop { from { opacity: 0; transform: scale(0.7); } }
+@keyframes splash-rise { from { opacity: 0; transform: translateY(40px); } }
+@keyframes splash-wave { 30% { transform: rotate(-4deg); } 70% { transform: rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .splash-name, .splash-professor { animation: none; }
+  .splash { transition: none; }
+}

@@ -100,4 +100,4 @@ architecture, implementation notes, and tests.
 | בסיס ידע (KB) בפורמט OKF | 🟢 done — מוזג ל-main | [status](./knowledge-base/status.md) |
 | שתי תשובות — שני כפתורים | 🟢 done — מוזג ל-main | [status](./two-choice-buttons/status.md) |
 | תפריט פרופיל במפה (`/next/`) | 🟢 done — מוזג ל-main | [status](./kids-profile-menu/status.md) |
-| חשבונדו — שם ומסך פתיחה | 🟡 in design | [status](./app-name-splash/status.md) |
+| חשבונדו — שם ומסך פתיחה | 🟡 in design — preview waiting for approval | [status](./app-name-splash/status.md) |
