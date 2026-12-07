@@ -11,4 +11,4 @@
 `npm run test:cloud`; full suite per the project.
 
 ## Status
-Pending the full run.
+Pass, 2026-12-07 (local, `--workers=1`): e2e 553 passed · `test:cloud` 66 + 66 passed · `test:unit` pass · build + lint clean.

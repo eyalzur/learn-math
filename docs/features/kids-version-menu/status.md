@@ -7,9 +7,9 @@
 - [x] Design — designer — 2026-12-07
 - [x] Architecture — tech-lead — 2026-12-07
 - [x] Implementation — developer — 2026-12-07
-- [ ] Tests — qa — in progress
+- [x] Tests — qa — 2026-12-07
 
-**Current phase:** qa
+**Current phase:** waiting for review — preview https://claude.ai/artifact/Hg63Vptek91wdxQNrR331M
 **Branch:** `feature/kids-version-menu`
 **PR:** not opened yet
 
