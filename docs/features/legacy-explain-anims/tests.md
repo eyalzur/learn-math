@@ -9,4 +9,5 @@
 `npx playwright test tests/e2e/legacy-explain-anims.spec.ts --workers=1`; full suite per the project.
 
 ## Status
-See below (filled after the full run).
+Pass, 2026-12-07 (local, `--workers=1`): e2e 553 passed · `test:cloud` 62 + 62 passed · `test:unit` pass · build + lint clean.
+The first run failed 15 tests: the animations had hidden the topics' own drawings (fraction pie, vertical sum, shape, angle). Fixed by keeping them (AC4).

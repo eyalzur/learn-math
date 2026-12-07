@@ -7,11 +7,11 @@
 - [x] Design — designer — 2026-12-07
 - [x] Architecture — tech-lead — 2026-12-07
 - [x] Implementation — developer — 2026-12-07
-- [ ] Tests — qa — in progress
+- [x] Tests — qa — 2026-12-07
 
-**Current phase:** qa
+**Current phase:** done — מוזג ל-`main` (e2e 553 · cloud 62+62 · unit, green 2026-12-07)
 **Branch:** `fix/legacy-explain-anims`
-**PR:** not opened yet
+**PR:** https://github.com/eyalzur/learn-math/pull/157 — מוזג 2026-12-07
 
 ## Open questions / blockers
 None.
