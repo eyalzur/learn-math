@@ -10,7 +10,7 @@
 - [ ] Tests — qa — in progress
 
 **Current phase:** qa
-**Branch:** `feature/google-branding-pages`
+**Branch:** `feature/family-account-delete` (one PR with family-account-delete)
 **PR:** not opened yet
 
 ## Open questions / blockers

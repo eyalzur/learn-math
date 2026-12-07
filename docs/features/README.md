@@ -107,3 +107,4 @@ architecture, implementation notes, and tests.
 | הפרופסור בפינה, ההסבר מתנגן לבד, הפרופסור במסך הסיום | 🟢 done — מוזג ל-main | [status](./professor-corner/status.md) |
 | אנימציית פתרון לכל שאלה (כיתות ו׳ ו-ח׳) | 🟢 done — מוזג ל-main | [status](./legacy-explain-anims/status.md) |
 | דף בית ודף פרטיות (השם "חשבונדו" בכניסה עם גוגל) | 🟡 in tests | [status](./google-branding-pages/status.md) |
+| מחיקת חשבון המשפחה | 🟡 in tests | [status](./family-account-delete/status.md) |
