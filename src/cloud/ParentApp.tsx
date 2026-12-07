@@ -238,15 +238,15 @@ function PrivacyScreen({ back, error, toast, otherParents, onDelete }: {
   const close = () => { setConfirming(false); setTyped(""); };
   return (
     <Shell back={back} error={error} toast={toast} title="פרטיות">
-      <p>נשמרים רק: השם והאימייל של ההורים מחשבון Google, והשם, הדמות, הכיתה, ההגדרות והתרגולים של הילדים.</p>
+      <p>נשמרים רק: השם והאימייל של ההורים מחשבון <bdi>Google</bdi>, והשם, הדמות, הכיתה, ההגדרות והתרגולים של הילדים.</p>
       <p>אין פרסומות, אין כלי מעקב, ולא מעבירים מידע לאף אחד.</p>
       <a className="cloud-link" href={`${import.meta.env.BASE_URL}privacy.html`} target="_blank" rel="noopener">מדיניות הפרטיות המלאה</a>
       <h2>מחיקת החשבון</h2>
       <p>
-        מוחק את כל המשפחה: כל הילדים וההתקדמות שלהם, ואת הכניסה שלכם עם Google.
+        מוחק את כל המשפחה: כל הילדים וההתקדמות שלהם, ואת הכניסה שלכם עם <bdi>Google</bdi>.
         {otherParents > 0 && " גם ההורים האחרים במשפחה יימחקו."} המכשירים של הילדים יתנתקו. אי אפשר לבטל.
       </p>
-      <button className="cloud-btn danger" onClick={() => setConfirming(true)}>מחיקת החשבון</button>
+      <button className="cloud-btn danger-quiet" onClick={() => setConfirming(true)}>מחיקת החשבון</button>
       {confirming && (
         <div className="cloud-overlay" role="dialog" aria-modal="true" aria-label="מחיקת החשבון" onKeyDown={(e) => { if (e.key === "Escape") close(); }}>
           <div className="cloud-dialog">

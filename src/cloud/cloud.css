@@ -42,6 +42,8 @@
 .cloud-btn.success, .cloud-btn.success:disabled { background: var(--success-text); border-color: var(--success-text); color: #fff; opacity: 1; }
 .cloud :is(button, a, input, [role="button"]):focus-visible { outline: 3px solid var(--focus-color); outline-offset: 3px; }
 .cloud-btn.danger { background: #d6336c; border-color: #d6336c; color: #fff; }
+/* A destructive action on a screen is never its loudest thing: outlined; the red fill waits in its confirm. */
+.cloud-btn.danger-quiet { background: #fff; border-color: #d6336c; color: #b0204f; }
 .cloud-btn:disabled { opacity: 0.5; cursor: default; }
 .cloud-link { background: none; border: none; color: var(--text); text-decoration: underline; font: inherit; cursor: pointer; min-height: 44px; }
 .cloud label { display: block; font-weight: 600; margin-bottom: 4px; }
