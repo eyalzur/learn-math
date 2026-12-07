@@ -47,3 +47,11 @@ export function childTokens(secret: string) {
     },
   };
 }
+
+/** Deletes a parent's Firebase sign-in (docs/features/family-account-delete). */
+export async function firebaseLoginDeleter(projectId?: string): Promise<(uid: string) => Promise<void>> {
+  const { initializeApp, getApps } = await import("firebase-admin/app");
+  const { getAuth } = await import("firebase-admin/auth");
+  if (!getApps().length) initializeApp(projectId ? { projectId } : undefined);
+  return (uid) => getAuth().deleteUser(uid);
+}

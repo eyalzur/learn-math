@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { MemoryStore, type Store } from "../../src/cloud/server/store.ts";
 import { createApp } from "./app.ts";
-import { childTokens, devParentVerifier, firebaseParentVerifier } from "./auth.ts";
+import { childTokens, devParentVerifier, firebaseLoginDeleter, firebaseParentVerifier } from "./auth.ts";
 
 const dev = process.env.DEV_AUTH === "1";
 const secret = process.env.CHILD_TOKEN_SECRET ?? (dev ? "dev-secret-not-for-production" : "");
@@ -35,6 +35,7 @@ const app = createApp({
   },
   verifyParent: dev ? devParentVerifier() : await firebaseParentVerifier(process.env.FIREBASE_PROJECT_ID),
   verifyChildToken: tokens.verify,
+  deleteParentLogin: dev ? undefined : await firebaseLoginDeleter(process.env.FIREBASE_PROJECT_ID),
   allowedOrigins: process.env.ALLOWED_ORIGINS?.split(",").filter(Boolean),
   devClock,
   registrationsPerHour: dev && process.env.REGISTRATIONS_PER_HOUR ? Number(process.env.REGISTRATIONS_PER_HOUR) : undefined,

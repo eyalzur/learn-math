@@ -90,6 +90,7 @@ export function createLocalApi(tokens: { parent: () => string | undefined; child
     seedDemo: () => seedDemo(deps),
     parentHousehold: () => svc.parentHousehold(deps, parent()),
     parentDeleteChild: (id) => svc.parentDeleteChild(deps, parent(), id),
+    parentDeleteHousehold: async () => (await svc.parentDeleteHousehold(deps, parent()), { deleted: true as const }),
     parentChildCode: () => svc.parentChildCode(deps, parent()),
     parentDeviceCode: (id) => svc.parentDeviceCode(deps, parent(), id),
     parentDisconnectDevices: (id) => svc.parentDisconnectDevices(deps, parent(), id),

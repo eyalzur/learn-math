@@ -5,7 +5,7 @@ import { MemoryStore } from "../../src/cloud/server/store.ts";
 import { createApp } from "../src/app.ts";
 import { childTokens, devParentVerifier } from "../src/auth.ts";
 
-async function boot() {
+async function boot(deleteParentLogin?: (uid: string) => Promise<void>) {
   const tokens = childTokens("test-secret");
   let n = 0;
   const clock = { offsetMs: 0 };
@@ -14,6 +14,7 @@ async function boot() {
     verifyParent: devParentVerifier(),
     verifyChildToken: tokens.verify,
     devClock: clock,
+    deleteParentLogin,
   });
   const server = app.listen(0);
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
@@ -59,6 +60,23 @@ test("end to end over HTTP: parent, code, child, practice, expiry", async () => 
     assert.equal(blocked.json.error, "subscription_inactive");
     await call(base, "/parent/subscription/pay", mom, "POST");
     assert.equal((await call(base, "/child/session", tok, "POST", { gradeId: "6", topicId: topic })).status, 200);
+  } finally {
+    close();
+  }
+});
+
+test("DELETE /parent/household deletes the family and the parent's sign-in (family-account-delete)", async () => {
+  const gone: string[] = [];
+  const { base, close } = await boot(async (uid) => void gone.push(uid));
+  try {
+    const mom = "dev:mom@example.com";
+    assert.equal((await call(base, "/parent/household", null, "DELETE")).status, 401);
+    await call(base, "/parent/household", mom);
+    const del = await call(base, "/parent/household", mom, "DELETE");
+    assert.equal(del.status, 200);
+    assert.deepEqual(del.json, { deleted: true });
+    assert.deepEqual(gone, ["dev-mom@example.com"]);
+    assert.equal((await call(base, "/parent/household", mom, "DELETE")).status, 404); // nothing left to delete
   } finally {
     close();
   }

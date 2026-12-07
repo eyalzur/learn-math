@@ -367,3 +367,48 @@ test("the child updates their name and avatar, before and after a parent links t
   assert.equal(me.child.avatar, "panda", "no avatar sent: the old one stays");
   assert.equal((await svc.childMe(d, who)).child.name, "מיקה");
 });
+
+// ── docs/features/family-account-delete
+test("deleting the family removes everything of it and nothing of another family", async () => {
+  const { d, mom } = setup();
+  await svc.parentHousehold(d, mom);
+  const dad = { uid: "dad", email: "dad@example.com" };
+  await svc.parentJoin(d, dad, (await svc.parentInvite(d, mom)).code);
+  const a = await kid(d, mom, "רותם");
+  const b = await kid(d, mom, "עומר", "8");
+  await svc.parentChildCode(d, mom); // an open code of this family
+  const other = { uid: "other", email: "other@example.com" };
+  await svc.parentHousehold(d, other);
+  const c = await kid(d, other, "מיקה", "1");
+  const store = d.store as MemoryStore;
+  const otherKeys = Object.keys(store.snapshot()).filter((k) => k.includes("other") || k.includes(c.cid));
+
+  const hid = (await svc.parentHousehold(d, mom)).id;
+  const { parentUids } = await svc.parentDeleteHousehold(d, dad);
+  assert.deepEqual(parentUids.sort(), ["dad", "mom"]);
+  const left = Object.keys(store.snapshot());
+  for (const id of ["mom", "dad", a.cid, b.cid]) assert.equal(left.filter((k) => k.includes(id)).length, 0, id);
+  const codesLeft = left.filter((k) => k.startsWith("connectCodes/")).map((k) => (store.snapshot()[k] as { hid: string }).hid);
+  assert.ok(!codesLeft.includes(hid));
+  assert.ok(!left.some((k) => k.includes(hid)));
+  for (const k of otherKeys) assert.ok(left.includes(k), k);
+  assert.equal(await code(svc.childMe(d, a)), "device_revoked");
+  assert.equal((await svc.childMe(d, c)).linked, true);
+  // Signing in again starts a new, empty family.
+  const fresh = await svc.parentHousehold(d, mom);
+  assert.equal(fresh.children.length, 0);
+});
+
+test("the admin tool finds a family by parent email and deletes it the same way", async () => {
+  const { d, mom } = setup();
+  await svc.parentHousehold(d, mom);
+  await kid(d, mom, "רותם");
+  assert.equal(await svc.familyByEmail(d.store, "nobody@example.com"), undefined);
+  const f = await svc.familyByEmail(d.store, "MOM@example.com ");
+  assert.ok(f);
+  assert.deepEqual(f.children, ["רותם"]);
+  assert.deepEqual(f.parents, [{ uid: "mom", email: "mom@example.com" }]);
+  assert.deepEqual(await svc.adminDeleteHousehold(d.store, f.hid), { parentUids: ["mom"] });
+  assert.equal(await svc.familyByEmail(d.store, "mom@example.com"), undefined);
+  assert.equal(Object.keys((d.store as MemoryStore).snapshot()).length, 0);
+});

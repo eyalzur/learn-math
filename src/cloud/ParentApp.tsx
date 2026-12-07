@@ -213,10 +213,60 @@ export function ParentApp({ api, joinCode, onSignOut }: { api: CloudApi; joinCod
   }
 
   return (
+    <PrivacyScreen
+      back={back}
+      error={error}
+      toast={toast}
+      otherParents={hh.parents.length - 1}
+      onDelete={async () => {
+        const ok = await run(() => api.parentDeleteHousehold());
+        if (ok) onSignOut();
+        return !!ok;
+      }}
+    />
+  );
+}
+
+/** What is kept, in short, with the full policy one tap away — and deleting the whole family account
+ *  (docs/features/family-account-delete): a second step where the parent types "מחק", then sign-out. */
+function PrivacyScreen({ back, error, toast, otherParents, onDelete }: {
+  back: () => void; error: string; toast: string; otherParents: number; onDelete: () => Promise<boolean>;
+}) {
+  const [confirming, setConfirming] = useState(false);
+  const [typed, setTyped] = useState("");
+  const [busy, setBusy] = useState(false);
+  const close = () => { setConfirming(false); setTyped(""); };
+  return (
     <Shell back={back} error={error} toast={toast} title="פרטיות">
-      <p><strong>טיוטה — הנוסח הסופי יגיע.</strong></p>
-      <p>נשמרים רק: כינוי שהילד/ה בוחר/ת, כיתה וקצב ההתקדמות בתרגולים. לא שם מלא, לא תאריך לידה, לא תמונות.</p>
-      <p>רק ההורים בבית רואים את המידע. מחיקת ילד/ה מוחקת את כל המידע עליו/ה.</p>
+      <p>נשמרים רק: השם והאימייל של ההורים מחשבון Google, והשם, הדמות, הכיתה, ההגדרות והתרגולים של הילדים.</p>
+      <p>אין פרסומות, אין כלי מעקב, ולא מעבירים מידע לאף אחד.</p>
+      <a className="cloud-link" href={`${import.meta.env.BASE_URL}privacy.html`} target="_blank" rel="noopener">מדיניות הפרטיות המלאה</a>
+      <h2>מחיקת החשבון</h2>
+      <p>
+        מוחק את כל המשפחה: כל הילדים וההתקדמות שלהם, ואת הכניסה שלכם עם Google.
+        {otherParents > 0 && " גם ההורים האחרים במשפחה יימחקו."} המכשירים של הילדים יתנתקו. אי אפשר לבטל.
+      </p>
+      <button className="cloud-btn danger" onClick={() => setConfirming(true)}>מחיקת החשבון</button>
+      {confirming && (
+        <div className="cloud-overlay" role="dialog" aria-modal="true" aria-label="מחיקת החשבון" onKeyDown={(e) => { if (e.key === "Escape") close(); }}>
+          <div className="cloud-dialog">
+            <p><strong>כל המשפחה תימחק, ואי אפשר לבטל.</strong></p>
+            <label htmlFor="delete-confirm">כדי לאשר, כתבו: מחק</label>
+            <input id="delete-confirm" className="cloud-input" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" />
+            <button
+              className="cloud-btn danger"
+              disabled={typed.trim() !== "מחק" || busy}
+              onClick={async () => {
+                setBusy(true);
+                if (!(await onDelete())) setBusy(false);
+              }}
+            >
+              {busy ? "מוחקים…" : "מחקו את החשבון"}
+            </button>
+            <button className="cloud-btn" autoFocus onClick={close}>ביטול</button>
+          </div>
+        </div>
+      )}
     </Shell>
   );
 }
