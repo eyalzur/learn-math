@@ -7,9 +7,9 @@
 - [x] Design — designer — 2026-12-08
 - [x] Architecture — tech-lead — 2026-12-08
 - [x] Implementation — developer — 2026-12-08
-- [ ] Tests — qa — in progress
+- [x] Tests — qa — 2026-12-08
 
-**Current phase:** qa
+**Current phase:** waiting for review
 **Branch:** `feature/family-account-delete` (with google-branding-pages)
 **PR:** not opened yet
 

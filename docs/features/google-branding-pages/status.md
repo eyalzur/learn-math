@@ -7,9 +7,9 @@
 - [x] Design — designer — 2026-12-07
 - [x] Architecture — tech-lead — 2026-12-07
 - [x] Implementation — developer — 2026-12-07
-- [ ] Tests — qa — in progress
+- [x] Tests — qa — 2026-12-08
 
-**Current phase:** qa
+**Current phase:** waiting for review
 **Branch:** `feature/family-account-delete` (one PR with family-account-delete)
 **PR:** not opened yet
 
