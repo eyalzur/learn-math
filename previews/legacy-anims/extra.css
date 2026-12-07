@@ -1,0 +1,6 @@
+body { background: #fff1f7; margin: 0; }
+.la { max-width: 1240px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 14px; }
+.la h1 { grid-column: 1 / -1; font: 800 1.4rem "Rubik", sans-serif; color: #3f2a4f; margin: 4px 0; }
+.la-card { background: #fff; border-radius: 16px; padding: 10px 12px; box-shadow: 0 2px 8px rgba(63,42,79,.08); }
+.la-q { font: 700 1rem "Rubik", sans-serif; color: #3f2a4f; margin: 0 0 6px; }
+.la-t { font: 600 .8rem "Rubik", sans-serif; color: #8a6f9c; margin: 0 0 6px; }
