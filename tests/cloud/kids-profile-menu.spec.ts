@@ -48,7 +48,9 @@ test('4: the menu has three options in order and closes with its button, outside
   await avatar(kid).click();
   await expect(menu(kid)).toHaveAccessibleName('שלום, נועם');
   const rows = menu(kid).locator('.kid-menu-row');
-  const labels = await rows.locator('.kid-menu-label').allInnerTexts();
+  const all = await rows.locator('.kid-menu-label').allInnerTexts();
+  expect(all.at(-1)).toBe('מה חדש'); // added last by kids-version-menu
+  const labels = all.slice(0, -1);
   expect(labels.slice(0, 2)).toEqual(['עדכון פרופיל', 'בחירת כיתה']);
   if (labels.length === 3) expect(labels[2]).toBe('הגדרות'); // settings only when there is something to set
   await menu(kid).getByRole('button', { name: 'סגירה' }).click();

@@ -4,10 +4,13 @@ import { SettingsDialog } from "../components/SettingsDialog";
 import type { SettingsValues } from "../lib/settingsVisibility";
 import { AVATARS } from "../data/avatars";
 import { GRADE_ART, SCHOOL_ART, themeOf } from "./worldArt";
+import { CHANGELOG } from "../data/changelog";
+import { APP_VERSION } from "../data/version";
 
 /**
  * The avatar in the map's top-right corner and everything behind it (docs/features/kids-profile-menu):
- * a menu — update profile, choose a grade, settings — each opening its own dialog. One dialog at a time.
+ * a menu — update profile, choose a grade, settings, what's new (docs/features/kids-version-menu) — each
+ * opening its own dialog. One dialog at a time.
  * Closing or cancelling goes back one step (user, 2026-12-05): a dialog returns to the menu, the menu to
  * the map — with its button, a tap on the backdrop, or Escape. Picking a grade goes straight to the map.
  */
@@ -25,7 +28,7 @@ export interface KidMenuProps {
   settings?: SettingsValues;
 }
 
-type Open = "none" | "menu" | "profile" | "grade" | "settings";
+type Open = "none" | "menu" | "profile" | "grade" | "settings" | "news";
 /** How a panel arrives or leaves: out of / into the avatar, or sideways in reading direction. */
 type Move = "open" | "close" | "forward" | "back";
 
@@ -79,6 +82,7 @@ export function KidMenu(props: KidMenuProps) {
               <MenuRow icon="🙂" label="עדכון פרופיל" onClick={() => go("profile")} />
               <MenuRow icon="🏫" label="בחירת כיתה" detail={props.grades.find((g) => g.id === gradeId)?.label} onClick={() => go("grade")} />
               {settings && <MenuRow icon="⚙️" label="הגדרות" onClick={() => go("settings")} />}
+              <MenuRow icon="✨" label="מה חדש" detail={<>גרסה <bdi dir="ltr">{APP_VERSION}</bdi></>} onClick={() => go("news")} />
             </div>
           </Shell>
         );
@@ -112,6 +116,25 @@ export function KidMenu(props: KidMenuProps) {
                 );
               })}
             </div>
+          </Shell>
+        );
+      case "news":
+        return (
+          <Shell key={v} {...common} title="מה חדש" titleId="kid-news-title" onClose={back} closeLabel="חזרה">
+            <ul className="kid-news-list">
+              {CHANGELOG.map((e) => (
+                <li key={e.version} className={`kid-news-entry${e.version === APP_VERSION ? " now" : ""}`}>
+                  <span className="kid-news-icon" aria-hidden="true">{e.icon}</span>
+                  <div className="kid-news-text">
+                    <p className="kid-news-head">
+                      גרסה <bdi dir="ltr">{e.version}</bdi>
+                      {e.version === APP_VERSION && <span className="kid-news-now">עכשיו</span>}
+                    </p>
+                    <p className="kid-news-desc">{e.description}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </Shell>
         );
       case "settings":
@@ -151,7 +174,7 @@ export function KidMenu(props: KidMenuProps) {
   );
 }
 
-function MenuRow({ icon, label, detail, onClick }: { icon: string; label: string; detail?: string; onClick: () => void }) {
+function MenuRow({ icon, label, detail, onClick }: { icon: string; label: string; detail?: ReactNode; onClick: () => void }) {
   return (
     <button type="button" className="kid-menu-row" onClick={onClick}>
       <span className="kid-menu-icon" aria-hidden="true">{icon}</span>

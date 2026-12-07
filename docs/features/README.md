@@ -106,3 +106,4 @@ architecture, implementation notes, and tests.
 | הפרופסור מדבר על הרמה הבאה | 🟢 done — מוזג ל-main | [status](./professor-level-lines/status.md) |
 | הפרופסור בפינה, ההסבר מתנגן לבד, הפרופסור במסך הסיום | 🟢 done — מוזג ל-main | [status](./professor-corner/status.md) |
 | אנימציית פתרון לכל שאלה (כיתות ו׳ ו-ח׳) | 🟢 done — מוזג ל-main | [status](./legacy-explain-anims/status.md) |
+| גרסה ו"מה חדש" באפליקציית הילדים | 🟡 in tests | [status](./kids-version-menu/status.md) |
