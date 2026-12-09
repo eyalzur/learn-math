@@ -9,9 +9,9 @@
 - [x] Implementation — developer — 2026-12-08
 - [x] Tests — qa — 2026-12-08
 
-**Current phase:** waiting for review
+**Current phase:** done — מוזג ל-`main`
 **Branch:** `feature/family-account-delete` (with google-branding-pages)
-**PR:** not opened yet
+**PR:** https://github.com/eyalzur/learn-math/pull/159 — מוזג 2026-12-09
 
 ## Open questions / blockers
 None.
