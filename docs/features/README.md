@@ -108,3 +108,4 @@ architecture, implementation notes, and tests.
 | אנימציית פתרון לכל שאלה (כיתות ו׳ ו-ח׳) | 🟢 done — מוזג ל-main | [status](./legacy-explain-anims/status.md) |
 | דף בית ודף פרטיות (השם "חשבונדו" בכניסה עם גוגל) | 🟢 done — מוזג ל-main | [status](./google-branding-pages/status.md) |
 | מחיקת חשבון המשפחה | 🟢 done — מוזג ל-main | [status](./family-account-delete/status.md) |
+| גרסה ו"מה חדש" באפליקציית הילדים | 🟢 done — מוזג ל-main | [status](./kids-version-menu/status.md) |

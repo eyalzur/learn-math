@@ -19,6 +19,11 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.81.0",
+    icon: "✨",
+    description: "בתפריט שנפתח מהתמונה שלכם יש עכשיו \"מה חדש\": רואים באיזו גרסה האפליקציה, ומה השתנה בכל גרסה.",
+  },
+  {
     version: "1.80.0",
     icon: "🔒",
     description: "באפליקציית ההורים, במסך פרטיות: מה נשמר, בקצרה, וקישור למדיניות המלאה. ומשם אפשר גם למחוק את כל חשבון המשפחה — הילדים, ההורים והכניסה עם Google.",

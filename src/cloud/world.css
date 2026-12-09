@@ -114,6 +114,7 @@
 }
 .kid-dialog {
   width: 100%; max-width: 380px; max-height: calc(100dvh - 32px);
+  box-sizing: border-box; /* the padding counts inside max-height: the card keeps its 16px margin */
   display: flex; flex-direction: column;
   background: var(--w-plate); color: var(--w-ink);
   border-radius: 22px; padding: 18px 16px 14px;
@@ -147,6 +148,22 @@
 .kid-menu-label { flex: 1; }
 .kid-menu-detail { font-size: 0.9rem; font-weight: 600; color: #6b5a78; }
 .kid-menu-chevron { color: #8a7a96; }
+
+/* What's new (docs/features/kids-version-menu): the changelog as small cards, the newest on top. */
+.kid-news-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 2px; list-style: none; }
+.kid-news-entry {
+  display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+  border: 2px solid #efe3d2; border-radius: 16px; background: #fff;
+}
+.kid-news-entry.now { border-color: var(--w-accent); }
+.kid-news-icon { flex-shrink: 0; font-size: 1.5rem; line-height: 1.2; }
+.kid-news-text { min-width: 0; }
+.kid-news-head { margin: 0 0 2px; display: flex; align-items: center; gap: 8px; font-weight: 800; }
+.kid-news-now {
+  padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;
+  background: var(--w-accent); color: #fff;
+}
+.kid-news-desc { margin: 0; font-size: 0.95rem; line-height: 1.45; }
 
 .kid-profile-form { display: flex; flex-direction: column; gap: 10px; }
 .kid-profile-label { font-weight: 800; }
