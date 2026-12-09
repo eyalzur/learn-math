@@ -5,7 +5,7 @@ A fourth row in the avatar menu, and a dialog in the same style as the menu's ot
 https://claude.ai/artifact/Hg63Vptek91wdxQNrR331M (previews/kids-version-menu/).
 
 ## Screens / States
-- Menu: rows עדכון פרופיל · בחירת כיתה · הגדרות (when shown) · **מה חדש** — icon ✨, detail "גרסה 1.80.0".
+- Menu: rows עדכון פרופיל · בחירת כיתה · הגדרות (when shown) · **מה חדש** — icon ✨, detail "גרסה 1.81.0".
 - "מה חדש" dialog: title, then one white card per version (emoji · "גרסה X" · description); the current
   version's card has an accent border and a "עכשיו" pill. The list scrolls; "חזרה" is fixed at the bottom.
 

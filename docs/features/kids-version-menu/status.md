@@ -9,9 +9,9 @@
 - [x] Implementation — developer — 2026-12-07
 - [x] Tests — qa — 2026-12-07
 
-**Current phase:** waiting for review — preview https://claude.ai/artifact/Hg63Vptek91wdxQNrR331M
+**Current phase:** done — מוזג ל-`main` (גרסה 1.81.0)
 **Branch:** `feature/kids-version-menu`
-**PR:** not opened yet
+**PR:** https://github.com/eyalzur/learn-math/pull/158 — מוזג 2026-12-09
 
 ## Open questions / blockers
 None.

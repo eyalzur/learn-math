@@ -27,6 +27,7 @@ export function createHttpApi(
   return {
     parentHousehold: () => P("GET", "/parent/household"),
     parentDeleteChild: (id) => P("DELETE", `/parent/children/${id}`),
+    parentDeleteHousehold: () => P("DELETE", "/parent/household"),
     parentChildCode: () => P("POST", "/parent/child-code"),
     parentDeviceCode: (id) => P("POST", `/parent/children/${id}/device-code`),
     parentDisconnectDevices: (id) => P("POST", `/parent/children/${id}/disconnect`),

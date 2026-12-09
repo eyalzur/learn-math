@@ -11,6 +11,8 @@ export interface AppOptions {
   allowedOrigins?: string[];
   /** DEV only: lets a test move the clock to expire a subscription. Never enabled in production. */
   devClock?: { offsetMs: number } | null;
+  /** Deletes a parent's sign-in (their Firebase user) once their family is deleted. Absent in DEV. */
+  deleteParentLogin?: (uid: string) => Promise<void>;
   /** New profiles per address per hour. 20 unless a DEV server raises it (the e2e suites make more). */
   registrationsPerHour?: number;
 }
@@ -47,6 +49,11 @@ export function createApp(o: AppOptions) {
 
   // ── parent
   app.get("/parent/household", h(async (q, r) => r.json(await svc.parentHousehold(o.deps, await parent(q)))));
+  app.delete("/parent/household", h(async (q, r) => {
+    const { parentUids } = await svc.parentDeleteHousehold(o.deps, await parent(q));
+    for (const uid of parentUids) await o.deleteParentLogin?.(uid).catch(() => undefined); // already gone is fine
+    r.json({ deleted: true });
+  }));
   app.delete("/parent/children/:cid", h(async (q, r) => r.json(await svc.parentDeleteChild(o.deps, await parent(q), q.params.cid))));
   app.post("/parent/child-code", h(async (q, r) => r.json(await svc.parentChildCode(o.deps, await parent(q)))));
   app.post("/parent/children/:cid/device-code", h(async (q, r) => r.json(await svc.parentDeviceCode(o.deps, await parent(q), q.params.cid))));
