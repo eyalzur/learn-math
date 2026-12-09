@@ -196,6 +196,50 @@ export async function parentDeleteChild(d: Deps, parent: ParentIdentity, cid: st
   return householdView(d, hid, h);
 }
 
+/** Deletes the whole family (docs/features/family-account-delete): every child with all their records,
+ *  every parent's link, the household and its open codes. The children's devices are signed out by it
+ *  (their index is gone). Returns the parents' ids, so the caller can delete their sign-ins too. */
+export async function parentDeleteHousehold(d: Deps, parent: ParentIdentity): Promise<{ parentUids: string[] }> {
+  const { hid, h } = await householdOf(d, parent);
+  return deleteHousehold(d.store, hid, h);
+}
+
+/** What `deleteHousehold` would remove — shown by the admin tool before it deletes anything. */
+export interface FamilySummary { hid: string; parents: { uid: string; email: string }[]; children: string[]; createdAt: string }
+
+/** The family of the parent with this email (case-insensitive), for the admin tool; undefined if none. */
+export async function familyByEmail(store: Store, email: string): Promise<FamilySummary | undefined> {
+  const want = email.trim().toLowerCase();
+  const parents = await store.list<{ householdId: string; email: string }>("parents");
+  const hit = parents.find((p) => p.data.email?.toLowerCase() === want);
+  if (!hit) return undefined;
+  const hid = hit.data.householdId;
+  const h = await store.get<HouseholdDoc>(hPath(hid));
+  if (!h) return undefined;
+  const kids = await store.list<ChildDoc>(`${hPath(hid)}/children`);
+  return {
+    hid,
+    parents: h.parentUids.map((uid) => ({ uid, email: parents.find((p) => p.id === uid)?.data.email ?? "" })),
+    children: kids.map((k) => k.data.name),
+    createdAt: h.createdAt,
+  };
+}
+
+/** The admin tool's delete: the same as the parent's own button. */
+export async function adminDeleteHousehold(store: Store, hid: string): Promise<{ parentUids: string[] }> {
+  const h = await store.get<HouseholdDoc>(hPath(hid));
+  if (!h) throw new ApiError(404, "no_household");
+  return deleteHousehold(store, hid, h);
+}
+
+async function deleteHousehold(store: Store, hid: string, h: HouseholdDoc): Promise<{ parentUids: string[] }> {
+  for (const k of await store.list<ChildDoc>(`${hPath(hid)}/children`)) await store.delete(`childIndex/${k.id}`);
+  for (const c of await store.list<CodeDoc>("connectCodes")) if (c.data.hid === hid) await store.delete(`connectCodes/${c.id}`);
+  for (const uid of h.parentUids) await store.delete(`parents/${uid}`);
+  await store.deleteTree(hPath(hid));
+  return { parentUids: [...h.parentUids] };
+}
+
 async function newCode(d: Deps, doc: Omit<CodeDoc, "expiresAt">): Promise<{ code: string; expiresAt: string }> {
   const expiresAt = new Date(d.now() + pricing.codeTtlMinutes * 60_000).toISOString();
   for (let i = 0; i < 100; i++) {

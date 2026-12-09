@@ -167,6 +167,8 @@ export interface CloudApi {
   // ── parent
   parentHousehold(): Promise<HouseholdView>;
   parentDeleteChild(childId: string): Promise<HouseholdView>;
+  /** Deletes the whole family and the parents' sign-ins (docs/features/family-account-delete). */
+  parentDeleteHousehold(): Promise<{ deleted: true }>;
   /** The code children type in their own app to join this household. */
   parentChildCode(): Promise<{ code: string; expiresAt: string }>;
   parentDisconnectDevices(childId: string): Promise<HouseholdView>;
