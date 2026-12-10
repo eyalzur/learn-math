@@ -50,9 +50,10 @@ export interface Question {
   /**
    * One sentence tying the maths to something the student already knows, pitched at
    * their age. This is the part that makes a rule stick rather than sound arbitrary,
-   * so every question carries one.
+   * so every question carries one — except grade 8's collect-like-terms questions
+   * ("כנסו איברים"), where the user decided (2026-12-10) an eighth-grader needs none.
    */
-  analogy: string;
+  analogy?: string;
   /**
    * Which kind of exercise this is — the unit a teacher teaches in. See `style.ts` for
    * the names and the grouping.

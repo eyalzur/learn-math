@@ -40,3 +40,8 @@ enforces it everywhere except the exempt set, so the reminder survives as a test
 
 ## Open Questions
 None.
+
+## Implementation Notes
+Built as planned. `makeQuestion` in `adaptiveExpressions.ts` takes `analogy: string | undefined` and sets
+the field only when given; all six fixed "כנסו איברים" questions in `grade8.ts` lost their analogy.
+`speech.ts` needed no change. Version 1.82.0 with a changelog entry. The content rule change is in qa.

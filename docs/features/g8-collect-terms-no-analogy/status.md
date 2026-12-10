@@ -6,10 +6,10 @@
 - [x] Product spec — product-manager — 2026-12-10
 - [x] Design — designer — 2026-12-10
 - [x] Architecture — tech-lead — 2026-12-10
-- [ ] Implementation — developer
+- [x] Implementation — developer — 2026-12-10
 - [ ] Tests — qa
 
-**Current phase:** implementation
+**Current phase:** tests
 **Branch:** `feature/g8-collect-terms-no-analogy`
 **PR:** not opened yet
 

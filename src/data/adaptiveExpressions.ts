@@ -21,10 +21,12 @@ function makeQuestion(
   answer: number,
   hints: [string, string],
   steps: { label: string; math?: string }[],
-  analogy: string,
+  analogy: string | undefined,
   rng: Rng,
 ): Question {
-  return { id: freshId(rng), topic: "ביטויים אלגבריים", prompt, answer, hints, steps, analogy };
+  const q: Question = { id: freshId(rng), topic: "ביטויים אלגבריים", prompt, answer, hints, steps };
+  if (analogy) q.analogy = analogy;
+  return q;
 }
 
 /** Pattern 1 — substitution into `Ax + B`. */
@@ -63,9 +65,8 @@ function combineLikeTerms(rng: Rng): Question {
       { label: `${isAdd ? "מחברים" : "מחסרים"} רק את המקדמים של אותו המשתנה (אצלנו \`${v}\`)` },
       { label: "", math: `${a} ${op} ${b} = ${answer}` },
     ],
-    isAdd
-      ? `${a} שקיות ועוד ${b} שקיות מאותו סוג — כמה שקיות יש בסך הכל?`
-      : `${a} חבילות שמהן הוצאת ${b} מאותו סוג — כמה נשארו?`,
+    // No analogy: an eighth-grader needs none here (user, 2026-12-10).
+    undefined,
     rng,
   );
 }
