@@ -206,6 +206,14 @@ export function legacyAnimCandidates(q: Q): Cand[] {
     return [steps([`${k}${v} ${op} ${m[6]}${v}`, `(${k} ${op} ${c})${v}`, `${op === "+" ? k + c : k - c}${v}`], `פותחים: ${ltr(`${k}(${v} ${m[3]} ${m[4]}) = ${k}${v} ${m[3]} ${k * +m[4]}`)}. המספר לבד לא משנה את המקדם.`, v === "x" ? { x: 1 } : { y: 1 })];
   }
 
+  // The hard level's mixed kinds (adaptiveExpressions.ts hardMix): open every bracket, group, collect.
+  if ((m = p.match(/^פתחו וכנסו: (.+)\. מה (המקדם של ([xy])|המספר החופשי)\?$/))) {
+    const r = openCollectLines(m[1], m[3] ? "coef" : "free", a);
+    // Lines are checked by evaluating them: at 1 for the coefficient (only the terms with the variable are
+    // drawn — the free number does not change it), at 0 for the free number (the whole expression is drawn).
+    if (r) return [steps(r.lines, r.title, { [r.v]: m[3] ? 1 : 0 })];
+  }
+
   // ---------------------------------------------------------------- equations (grade 8) and linear functions
   const solve = (eq: string, title: string): Cand[] => {
     const lines = solveLinear(eq, a);
@@ -466,3 +474,53 @@ function solveLinear(eq: string, x: number): string[] | null {
   else if (lines[lines.length - 1] !== `x = ${show(x)}`) lines.push(`x = ${show(x)}`);
   return lines;
 }
+
+/**
+ * `3(2x + 5) − 4x`, `½(4x + 6) + 3x`, `2(x + 3) + 4(x + 1)`, `3(2x + 5) − 7` → the lines of opening and
+ * collecting: the expression, every bracket opened, the like terms grouped, the collected expression, the
+ * answer. Null for anything it does not read, or when its own arithmetic does not land on `answer`.
+ */
+function openCollectLines(expr: string, ask: "coef" | "free", answer: number): { lines: string[]; title: string; v: "x" | "y" } | null {
+  const v = expr.match(/[xy]/)?.[0] as "x" | "y" | undefined;
+  if (!v) return null;
+  const parts = expr.match(/[+−]?\s*[^+−()]*\([^)]*\)|[+−]?\s*[^+−()\s]+/g);
+  if (!parts || parts.join("").replace(/\s/g, "") !== expr.replace(/\s/g, "")) return null;
+  const num = (s: string) => (s === "½" ? 0.5 : s === "" ? 1 : Number(s));
+  const coefs: number[] = [], consts: number[] = [];
+  for (const raw of parts) {
+    const part = raw.replace(/\s/g, "");
+    const sign = part.startsWith("−") ? -1 : 1;
+    const body = part.replace(/^[+−]/, "");
+    const br = body.match(/^(½|\d*)\((\d*)([xy])([+−])(\d+)\)$/);
+    if (br) {
+      const k = sign * num(br[1]);
+      coefs.push(k * num(br[2]));
+      consts.push(k * (br[4] === "−" ? -1 : 1) * Number(br[5]));
+      continue;
+    }
+    const term = body.match(/^(\d*)([xy])$/);
+    if (term) { coefs.push(sign * num(term[1])); continue; }
+    if (/^\d+$/.test(body)) { consts.push(sign * Number(body)); continue; }
+    return null;
+  }
+  const t = (k: number) => (k === 1 ? v : `${fmt(k)}${v}`);
+  const signed = (xs: string[], vals: number[]) =>
+    xs.map((x, i) => (i === 0 ? (vals[i] < 0 ? `−${x}` : x) : `${vals[i] < 0 ? "−" : "+"} ${x}`)).join(" ");
+  const expanded = signed(
+    [...coefs.map((c) => t(Math.abs(c))), ...consts.map((c) => fmt(Math.abs(c)))],
+    [...coefs, ...consts],
+  );
+  const sumC = coefs.reduce((x, y) => x + y, 0), sumK = consts.reduce((x, y) => x + y, 0);
+  const result = ask === "coef" ? sumC : sumK;
+  if (Math.abs(result - answer) > 1e-9) return null;
+  const title = `פותחים: ${ltr(`${expr} = ${expanded}`)}. אחר כך מכנסים ${ask === "coef" ? `רק את האיברים עם ${ltr(v)} — המספרים לבד לא משנים את המקדם` : `רק את המספרים לבד`}.`;
+  if (ask === "coef") {
+    const xs = signed(coefs.map((c) => t(Math.abs(c))), coefs);
+    const grouped = `(${signed(coefs.map((c) => fmt(Math.abs(c))), coefs)})${v}`;
+    return { lines: [xs, grouped, t(sumC)], title, v };
+  }
+  const groupedFree = `${t(sumC)} + (${signed(consts.map((c) => fmt(Math.abs(c))), consts)})`;
+  const collected = `${t(sumC)} ${sumK < 0 ? "−" : "+"} ${fmt(Math.abs(sumK))}`;
+  return { lines: [expr, expanded, groupedFree, collected, fmt(answer)], title, v };
+}
+

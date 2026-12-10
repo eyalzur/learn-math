@@ -144,6 +144,70 @@ function openAndCombine(rng: Rng): Question {
   );
 }
 
+/**
+ * Pattern 6 — the hard level's variety (user, 2026-12-11: "כשדברים הופכים להיות קשים, צריכים להיות קצת
+ * מסוגים שונים, לא לחזור תמיד על אותו דבר"): a coefficient inside the brackets (`3(2x + 5) + 4x`), a
+ * subtraction after them, two brackets, a half outside (`½(4x + 6) + 3x`), and asking for the free number
+ * instead of the coefficient. Every answer stays a positive whole number.
+ */
+function hardMix(rng: Rng): Question {
+  const v = pick(VARS, rng);
+  const t = (k: number) => (k === 1 ? v : `${k}${v}`);
+  const variant = randInt(1, 5, rng);
+  let expr: string, expanded: string, ask: "coef" | "free", answer: number, collect: string;
+  if (variant === 1) {
+    // A(Dx + B) + Cx
+    const a = randInt(2, 5, rng), d = randInt(2, 4, rng), b = randInt(1, 9, rng), c = randInt(1, 6, rng);
+    expr = `${a}(${t(d)} + ${b}) + ${t(c)}`;
+    expanded = `${t(a * d)} + ${a * b} + ${t(c)}`;
+    collect = `${a * d} + ${c} = ${a * d + c}`;
+    ask = "coef"; answer = a * d + c;
+  } else if (variant === 2) {
+    // A(Dx + B) − Cx, with AD > C
+    const a = randInt(2, 5, rng), d = randInt(2, 4, rng), b = randInt(1, 9, rng), c = randInt(1, a * d - 1, rng);
+    expr = `${a}(${t(d)} + ${b}) − ${t(c)}`;
+    expanded = `${t(a * d)} + ${a * b} − ${t(c)}`;
+    collect = `${a * d} − ${c} = ${a * d - c}`;
+    ask = "coef"; answer = a * d - c;
+  } else if (variant === 3) {
+    // A(x + B) + C(x + E), asking for the free number
+    const a = randInt(2, 5, rng), b = randInt(1, 9, rng), c = randInt(2, 5, rng), e = randInt(1, 9, rng);
+    expr = `${a}(${v} + ${b}) + ${c}(${v} + ${e})`;
+    expanded = `${t(a)} + ${a * b} + ${t(c)} + ${c * e}`;
+    collect = `${a * b} + ${c * e} = ${a * b + c * e}`;
+    ask = "free"; answer = a * b + c * e;
+  } else if (variant === 4) {
+    // ½(Dx + B) + Cx, D and B even
+    const d = 2 * randInt(1, 5, rng), b = 2 * randInt(1, 6, rng), c = randInt(1, 6, rng);
+    expr = `½(${t(d)} + ${b}) + ${t(c)}`;
+    expanded = `${t(d / 2)} + ${b / 2} + ${t(c)}`;
+    collect = `${d / 2} + ${c} = ${d / 2 + c}`;
+    ask = "coef"; answer = d / 2 + c;
+  } else {
+    // A(Dx + B) − E, asking for the free number, AB > E
+    const a = randInt(2, 5, rng), d = randInt(2, 4, rng), b = randInt(2, 9, rng), e = randInt(1, a * b - 1, rng);
+    expr = `${a}(${t(d)} + ${b}) − ${e}`;
+    expanded = `${t(a * d)} + ${a * b} − ${e}`;
+    collect = `${a * b} − ${e} = ${a * b - e}`;
+    ask = "free"; answer = a * b - e;
+  }
+  const what = ask === "coef" ? `המקדם של \`${v}\`` : "המספר החופשי";
+  return makeQuestion(
+    `פתחו וכנסו: \`${expr}\`. מה ${what}?`,
+    answer,
+    [
+      "קודם פותחים כל סוגריים: כופלים את המספר שבחוץ בכל איבר שבפנים",
+      ask === "coef" ? `אחרי הפתיחה אוספים יחד רק את האיברים עם \`${v}\`` : `אחרי הפתיחה אוספים יחד רק את המספרים שאין לידם \`${v}\``,
+    ],
+    [
+      { label: "פותחים סוגריים:", math: expanded },
+      { label: ask === "coef" ? `מכנסים את האיברים עם ${v}:` : "מכנסים את המספרים לבד:", math: collect },
+    ],
+    "כמו הזמנה של כמה ארגזים זהים: כל מה שבתוך הסוגריים נכפל במספר הארגזים",
+    rng,
+  );
+}
+
 export function generateExpressionsQuestion(difficulty: number, rng: Rng = Math.random): Question {
   switch (Math.min(5, Math.max(1, Math.round(difficulty)))) {
     case 1:
@@ -155,7 +219,8 @@ export function generateExpressionsQuestion(difficulty: number, rng: Rng = Math.
     case 4:
       return squareSubstitution(rng);
     default:
-      return openAndCombine(rng);
+      // The top level mixes the classic `A(x + B) + Cx` with harder kinds (hardMix), one in four classic.
+      return rng() < 0.25 ? openAndCombine(rng) : hardMix(rng);
   }
 }
 
