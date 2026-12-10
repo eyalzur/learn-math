@@ -3105,3 +3105,7 @@ body:has(
   font-weight: 700;
   color: var(--accent);
 }
+
+/* A word problem with a formula: the formula on its own line (docs/features/equations-both-sides). */
+.prompt-line { display: block; }
+.prompt-formula { font-size: 1.25em; margin: 2px 0; }

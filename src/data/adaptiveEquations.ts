@@ -110,10 +110,11 @@ function bothSidesEquation(rng: Rng): Question {
   const gap = (a - c) * x;
   const b = randInt(1, 20, rng); // the free term on the A side, kept small and positive
   const d = b + gap; // solved so D = B + (A − C)·x, which makes x the solution
+  const cx = c === 1 ? "x" : `${c}x`; // "x", never "1x"
   return makeQuestion(
-    `${a}x + ${b} = ${c}x + ${d}`,
+    `${a}x + ${b} = ${cx} + ${d}`,
     x,
-    ["מרכזים את המשתנים באגף אחד ואת המספרים בשני", `מורידים \`${c}x\` ו-\`${b}\` משני הצדדים`],
+    ["מרכזים את המשתנים באגף אחד ואת המספרים בשני", `מורידים \`${cx}\` ו-\`${b}\` משני הצדדים`],
     [
       { label: `מורידים ${c}x משני הצדדים:`, math: `${a}x − ${c}x = ${a - c}x` },
       { label: `מורידים ${b} משני הצדדים:`, math: `${d} − ${b} = ${d - b}` },

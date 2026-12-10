@@ -1,5 +1,6 @@
 import type { Question } from "./curriculum";
 import { bareExpression } from "./expression";
+import { equationSteps } from "./equationSteps";
 
 /**
  * A single step of a worked solution.
@@ -229,9 +230,14 @@ function normalizeStep(step: { label: string; math?: string }): ExplanationStep 
 }
 
 export function explainQuestion(question: Question): Explanation | null {
-  const steps = question.steps
-    ? question.steps.map(normalizeStep)
-    : computedSteps(question.prompt);
+  // An equation is always worked one operation at a time, each written on both sides
+  // (docs/features/equations-both-sides) — the same lines as its animation.
+  const solved = equationSteps(question.prompt, question.answer);
+  const steps = solved
+    ? solved.map((s) => ({ label: s.label && `${s.label.replace(/[⁦⁩]/g, "")}:`, math: s.math }))
+    : question.steps
+      ? question.steps.map(normalizeStep)
+      : computedSteps(question.prompt);
 
   if (steps === null || steps.length === 0) return null;
   return { steps, analogy: question.analogy };
