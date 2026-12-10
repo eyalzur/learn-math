@@ -11,7 +11,7 @@
 
 **Current phase:** waiting for review — preview https://claude.ai/artifact/7QoxhYf7FCssb45UQXwZce
 **Branch:** `feature/g8-collect-terms-no-analogy`
-**PR:** not opened yet
+**PR:** https://github.com/eyalzur/learn-math/pull/160
 
 ## Open questions / blockers
 None blocking. Two non-blocking questions with recommendations in the product spec.
