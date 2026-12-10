@@ -5,11 +5,11 @@
 ## Progress
 - [x] Product spec — product-manager — 2026-12-10
 - [x] Design — designer — 2026-12-10
-- [ ] Architecture — tech-lead
+- [x] Architecture — tech-lead — 2026-12-10
 - [ ] Implementation — developer
 - [ ] Tests — qa
 
-**Current phase:** architecture
+**Current phase:** implementation
 **Branch:** `feature/g8-collect-terms-no-analogy`
 **PR:** not opened yet
 
@@ -19,3 +19,4 @@ None blocking. Two non-blocking questions with recommendations in the product sp
 ## Docs
 - [Product spec](./product-spec.md)
 - [Design](./design.md)
+- [Architecture](./architecture.md)
