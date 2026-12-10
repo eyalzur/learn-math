@@ -1,6 +1,7 @@
 import { LEVEL_NAMES, type LevelIndex } from "../data/levels";
 import type { FinishResult } from "./server/types";
 import { Professor, type ProfessorMood } from "./Professor";
+import "./kid-screens.css";
 
 /** The words under the score: what the lesson did to the level (design §4, Copy). */
 function levelMessage(r: Pick<FinishResult, "played" | "before" | "after" | "score">): string | null {
@@ -42,18 +43,57 @@ export function LevelResult({
   onHome: () => void;
 }) {
   const message = levelMessage(result);
+  const up = result.before !== null && result.after !== null && result.after > result.before && result.played === result.before;
+  // The ring (docs/features/kids-practice-result-design): the score as a share of a circle, filled on arrival.
+  const R = 54;
+  const C = 2 * Math.PI * R;
   return (
-    <div className="result">
-      <div className="result-card">
-        <Professor mood={moodFor(result)} className="result-professor" />
-        <div className="level-score" aria-label={`ציון ${result.score}`}>{result.score}</div>
-        <p className="score">{`${result.correct} מתוך ${result.total} נכונות`}</p>
-        {message && <h1 className="level-message">{message}</h1>}
-        {result.topicScore !== null && <p className="level-topic-score">{`ציון בנושא: ${result.topicScore}`}</p>}
-        <div className="actions">
-          <button onClick={onNext}>{nextLevel !== null ? `לשיעור הבא · רמה ${LEVEL_NAMES[nextLevel]}` : "לשיעור הבא"}</button>
-          <button className="secondary" onClick={onHome}>חזרה לנושאים</button>
+    <div className="kr">
+      <div className="kr-card">
+        <Professor mood={moodFor(result)} className="kr-professor" />
+        <div className="kr-ring" role="img" aria-label={`ציון ${result.score}, ${result.correct} מתוך ${result.total} נכונות`}>
+          <svg viewBox="0 0 128 128" aria-hidden="true">
+            <circle className="kr-ring-track" cx="64" cy="64" r={R} />
+            <circle
+              className="kr-ring-fill"
+              cx="64"
+              cy="64"
+              r={R}
+              style={{ strokeDasharray: C, ["--kr-off" as string]: C * (1 - result.score / 100), ["--kr-c" as string]: C }}
+            />
+          </svg>
+          <span className="kr-score" aria-hidden="true">{result.score}</span>
+          <span className="kr-of" aria-hidden="true">
+            <bdi dir="ltr">{result.correct}/{result.total}</bdi> נכונות
+          </span>
         </div>
+        {message && <h1 className="kr-message">{message}</h1>}
+        {result.after !== null && (
+          <ol className="kr-levels" aria-label="הרמה בנושא">
+            {LEVEL_NAMES.map((name, i) => (
+              <li
+                key={name}
+                className={`kr-level${i === result.after ? " now" : ""}${i < result.after! ? " done" : ""}${up && i === result.after ? " up" : ""}`}
+                aria-current={i === result.after ? "step" : undefined}
+              >
+                {name}
+              </li>
+            ))}
+          </ol>
+        )}
+        {result.topicScore !== null && (
+          <p className="kr-topic">
+            ציון בנושא <b>{result.topicScore}</b>
+          </p>
+        )}
+      </div>
+      <div className="kr-dock">
+        <button type="button" className="kr-next" onClick={onNext}>
+          {nextLevel !== null ? `לשיעור הבא · רמה ${LEVEL_NAMES[nextLevel]}` : "לשיעור הבא"}
+        </button>
+        <button type="button" className="link-button kr-home" onClick={onHome}>
+          חזרה לנושאים
+        </button>
       </div>
     </div>
   );

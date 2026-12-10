@@ -1,0 +1,102 @@
+/* docs/features/kids-practice-result-design — the practice screen and the end of a lesson speak one
+   language: content scrolls, and the one thing to do next lives in a dock fixed to the bottom
+   (user, 2026-12-11: "הכפתור הבא צריך להיות דבוק לי למטה תמיד, והגלילה בפנוכו"; "שפה אחידה"). */
+
+/* ---------------------------------------------------------------- the dock, shared */
+.practice-dock,
+.kr-dock {
+  position: fixed;
+  bottom: 0;
+  z-index: 6;
+  left: max(0px, calc(50% - 240px));
+  right: max(0px, calc(50% - 240px));
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: #fff;
+  border-radius: 26px 26px 0 0;
+  box-shadow: 0 -6px 24px rgba(92, 42, 82, 0.12);
+}
+.practice-dock-next,
+.kr-next {
+  width: 100%;
+  min-height: 56px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  border-radius: 18px;
+}
+
+/* ---------------------------------------------------------------- practice */
+/* Room under the last line of the explanation for the dock. */
+.practice:has(.practice-dock) { padding-bottom: 170px; }
+/* The professor on the dock's start (right) edge, his line beside him, "הבא" under the line. The reaction's
+   own fixed strip dissolves into the dock's grid (display: contents). */
+.practice-dock {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  grid-template-areas: "prof bubble" "prof next";
+  column-gap: 10px;
+  row-gap: 8px;
+  align-items: end;
+}
+.practice-dock .prof-reaction { display: contents; }
+.practice-dock .prof-reaction-figure { grid-area: prof; width: 84px; margin-top: -40px; align-self: end; }
+.practice-dock .prof-reaction-bubble {
+  grid-area: bubble; justify-self: start; margin: 0; font-size: 1.05rem; padding: 6px 14px; box-shadow: none;
+}
+.practice-dock-next { grid-area: next; }
+/* A right answer moves on by itself: no button, no sheet — the professor and his line only. */
+.practice-dock.correct { background: transparent; box-shadow: none; grid-template-areas: "prof bubble"; }
+.practice-dock.correct .prof-reaction-bubble { align-self: center; }
+
+/* ---------------------------------------------------------------- the end of a lesson */
+.kr {
+  min-height: 100svh;
+  box-sizing: border-box;
+  padding: 24px 16px calc(150px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.kr-card {
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  padding: 8px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.kr-professor { width: 120px; margin-top: -40px; }
+.kr-ring { position: relative; width: 168px; height: 168px; display: grid; place-items: center; }
+.kr-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.kr-ring-track { fill: none; stroke: var(--border); stroke-width: 12; }
+.kr-ring-fill {
+  fill: none; stroke: var(--accent); stroke-width: 12; stroke-linecap: round;
+  stroke-dashoffset: var(--kr-off);
+  animation: kr-fill 900ms 150ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes kr-fill { from { stroke-dashoffset: var(--kr-c); } }
+.kr-score { font: 800 3.4rem/1 var(--sans); color: var(--text-h); margin-top: -14px; }
+.kr-of { position: absolute; top: 62%; font-weight: 600; color: var(--text); font-size: 1rem; }
+.kr-message { margin: 2px 0 0; font: 700 1.3rem/1.35 var(--heading); color: var(--text-h); text-align: center; text-wrap: balance; }
+.kr-levels { list-style: none; display: flex; gap: 6px; padding: 4px; margin: 4px 0 0; background: var(--bg); border-radius: 999px; }
+.kr-level {
+  padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; color: var(--text);
+}
+.kr-level.done { color: var(--text-h); }
+.kr-level.done::before { content: "✓ "; }
+.kr-level.now { background: var(--accent); color: #fff; font-weight: 800; box-shadow: 0 3px 0 #e0559a; }
+.kr-level.up { animation: kr-up 600ms 900ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes kr-up { from { transform: scale(0.6); opacity: 0.3; } }
+.kr-topic { margin: 0; color: var(--text); font-size: 0.95rem; }
+.kr-topic b { color: var(--text-h); }
+.kr-dock { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+.kr-home { align-self: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kr-ring-fill, .kr-level.up { animation: none; }
+}
