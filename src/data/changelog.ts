@@ -19,6 +19,11 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.82.0",
+    icon: "🎯",
+    description: "מסך התרגול: כפתור \"הבא\" תמיד למטה, וההסבר נגלל מעליו. מסך סוף השיעור חדש: עיגול ציון, פס רמות, וחגיגה אחרת לכל תוצאה.",
+  },
+  {
     version: "1.81.0",
     icon: "✨",
     description: "בתפריט שנפתח מהתמונה שלכם יש עכשיו \"מה חדש\": רואים באיזו גרסה האפליקציה, ומה השתנה בכל גרסה.",

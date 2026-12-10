@@ -61,7 +61,7 @@ async function finishOnScreen(kid: Page, right: number, level?: number) {
   await answerQuestion(kid, right >= 1 ? last.answer : 999999);
   const next = kid.getByRole('button', { name: /הבא|לתוצאה|סיום/ });
   if (await next.isVisible().catch(() => false)) await next.click();
-  await expect(kid.locator('.level-score')).toBeVisible();
+  await expect(kid.locator('.kr-score')).toBeVisible();
 }
 
 test('M1: choosing another grade (avatar menu) shows its topics, and reopening returns to it', async ({ browser }) => {
@@ -162,10 +162,10 @@ test('M4: a replay of a lower level never moves the recommended level', async ({
 test('M5: the end screen shows the score out of 100, the right count, what happened to the level, and the topic score', async ({ browser }) => {
   const { kid } = await linkedKid(browser);
   await finishOnScreen(kid, 10);
-  await expect(kid.locator('.level-score')).toHaveText('100');
-  await expect(kid.getByText('10 מתוך 10 נכונות')).toBeVisible();
+  await expect(kid.locator('.kr-score')).toHaveText('100');
+  await expect(kid.getByRole('img', { name: 'ציון 100, 10 מתוך 10 נכונות' })).toBeVisible();
   await expect(kid.getByText('עלית לרמה בינונית!')).toBeVisible();
-  await expect(kid.getByText('ציון בנושא: 100')).toBeVisible();
+  await expect(kid.locator('.kr-topic')).toHaveText('ציון בנושא 100');
   await expect(kid.locator('.result-star')).toHaveCount(0);
   await kid.getByRole('button', { name: 'לשיעור הבא · רמה בינונית' }).click();
   await expect(kid.getByText('שאלה 1 מתוך 10')).toBeVisible();
@@ -176,7 +176,7 @@ test('M5: staying and going down are worded gently, and "חזרה לנושאים
   const { kid } = await linkedKid(browser);
   await (await api(kid)).play(PLUS100.id, 10); // בינונית
   await finishOnScreen(kid, 6);
-  await expect(kid.locator('.level-score')).toHaveText('60');
+  await expect(kid.locator('.kr-score')).toHaveText('60');
   await expect(kid.getByText('נשארת ברמה בינונית', { exact: true })).toBeVisible();
   await expect(kid.getByText('8 נכונות בשיעור הבא — ועולים!')).toBeVisible();
   await kid.getByRole('button', { name: 'חזרה לנושאים' }).click();
