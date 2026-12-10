@@ -177,11 +177,13 @@ test('M5: staying and going down are worded gently, and "חזרה לנושאים
   await (await api(kid)).play(PLUS100.id, 10); // בינונית
   await finishOnScreen(kid, 6);
   await expect(kid.locator('.level-score')).toHaveText('60');
-  await expect(kid.getByText('נשארת ברמה בינונית. 8 נכונות בשיעור הבא — ועולים!')).toBeVisible();
+  await expect(kid.getByText('נשארת ברמה בינונית', { exact: true })).toBeVisible();
+  await expect(kid.getByText('8 נכונות בשיעור הבא — ועולים!')).toBeVisible();
   await kid.getByRole('button', { name: 'חזרה לנושאים' }).click();
   await expect(card(kid, PLUS100.title)).toContainText('ציון 80');
   await finishOnScreen(kid, 3);
-  await expect(kid.getByText('חוזרים לרמה קלה כדי לחזק את הבסיס.')).toBeVisible();
+  await expect(kid.getByText('חוזרים לרמה קלה', { exact: true })).toBeVisible();
+  await expect(kid.getByText('כדי לחזק את הבסיס.')).toBeVisible();
 });
 
 test('M6 (school-world M3): inside a school — recommended level chosen, lower ones open, higher ones locked', async ({ browser }) => {

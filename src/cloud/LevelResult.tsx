@@ -3,16 +3,27 @@ import type { FinishResult } from "./server/types";
 import { Professor, type ProfessorMood } from "./Professor";
 import "./kid-screens.css";
 
-/** The words under the score: what the lesson did to the level (design §4, Copy). */
-function levelMessage(r: Pick<FinishResult, "played" | "before" | "after" | "score">): string | null {
+/** The words under the score (design §4, Copy): a headline, and the next step on its own line
+ *  (user, 2026-12-11: "8 תשובות נכונות בשיעור הבא ועולים צריך להיות בשורה נפרדת"). */
+function levelMessage(r: Pick<FinishResult, "played" | "before" | "after" | "score">): { title: string; sub?: string } | null {
   const { played, before, after, score } = r;
   if (played === null || before === null || after === null) return null;
-  if (played < before) return `תרגלת ברמה ${LEVEL_NAMES[played]}. הרמה שלך בנושא נשארת ${LEVEL_NAMES[before]}.`;
-  if (after > before) return `עלית לרמה ${LEVEL_NAMES[after]}!`;
-  if (after < before) return `חוזרים לרמה ${LEVEL_NAMES[after]} כדי לחזק את הבסיס.`;
-  if (score >= 80) return "אלופים! הצלחת ברמה הקשה ביותר.";
-  if (score <= 40) return "נשארת ברמה קלה. בשיעור הבא זה יהיה קל יותר!";
-  return `נשארת ברמה ${LEVEL_NAMES[after]}. 8 נכונות בשיעור הבא — ועולים!`;
+  if (played < before) return { title: `תרגלת ברמה ${LEVEL_NAMES[played]}`, sub: `הרמה שלך בנושא נשארת ${LEVEL_NAMES[before]}.` };
+  if (after > before) return { title: `עלית לרמה ${LEVEL_NAMES[after]}!` };
+  if (after < before) return { title: `חוזרים לרמה ${LEVEL_NAMES[after]}`, sub: "כדי לחזק את הבסיס." };
+  if (score >= 80) return { title: "אלופים!", sub: "הצלחת ברמה הקשה ביותר." };
+  if (score <= 40) return { title: "נשארת ברמה קלה", sub: "בשיעור הבא זה יהיה קל יותר!" };
+  return { title: `נשארת ברמה ${LEVEL_NAMES[after]}`, sub: "8 נכונות בשיעור הבא — ועולים!" };
+}
+
+/** Which celebration the card gets: each outcome has its own colour and motion (user, 2026-12-11: "כל
+ *  דבר צריך אולי עם אנימציה אחרת קצת, גלואינג אחר"). */
+function toneFor(r: FinishResult): "perfect" | "up" | "stay" | "down" {
+  const same = r.before !== null && r.after !== null && r.played === r.before;
+  if (r.score >= 100) return "perfect";
+  if (same && r.after! > r.before!) return "up";
+  if (same && r.after! < r.before!) return "down";
+  return "stay";
 }
 
 /** The professor at the top of the card instead of an emoji (docs/features/professor-corner): he
@@ -43,12 +54,13 @@ export function LevelResult({
   onHome: () => void;
 }) {
   const message = levelMessage(result);
+  const tone = toneFor(result);
   const up = result.before !== null && result.after !== null && result.after > result.before && result.played === result.before;
   // The ring (docs/features/kids-practice-result-design): the score as a share of a circle, filled on arrival.
   const R = 54;
   const C = 2 * Math.PI * R;
   return (
-    <div className="kr">
+    <div className={`kr kr-${tone}`}>
       <div className="kr-card">
         <Professor mood={moodFor(result)} className="kr-professor" />
         <div className="kr-ring" role="img" aria-label={`ציון ${result.score}, ${result.correct} מתוך ${result.total} נכונות`}>
@@ -62,12 +74,22 @@ export function LevelResult({
               style={{ strokeDasharray: C, ["--kr-off" as string]: C * (1 - result.score / 100), ["--kr-c" as string]: C }}
             />
           </svg>
+          {(tone === "perfect" || tone === "up") && (
+            <span className="kr-sparkles" aria-hidden="true">
+              {Array.from({ length: 8 }, (_, i) => <i key={i} style={{ ["--i" as string]: i }} />)}
+            </span>
+          )}
           <span className="kr-score" aria-hidden="true">{result.score}</span>
           <span className="kr-of" aria-hidden="true">
             <bdi dir="ltr">{result.correct}/{result.total}</bdi> נכונות
           </span>
         </div>
-        {message && <h1 className="kr-message">{message}</h1>}
+        {message && (
+          <div className="kr-words">
+            <h1 className="kr-message">{message.title}</h1>
+            {message.sub && <p className="kr-sub">{message.sub}</p>}
+          </div>
+        )}
         {result.after !== null && (
           <ol className="kr-levels" aria-label="הרמה בנושא">
             {LEVEL_NAMES.map((name, i) => (
