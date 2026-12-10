@@ -109,3 +109,4 @@ architecture, implementation notes, and tests.
 | דף בית ודף פרטיות (השם "חשבונדו" בכניסה עם גוגל) | 🟢 done — מוזג ל-main | [status](./google-branding-pages/status.md) |
 | מחיקת חשבון המשפחה | 🟢 done — מוזג ל-main | [status](./family-account-delete/status.md) |
 | גרסה ו"מה חדש" באפליקציית הילדים | 🟢 done — מוזג ל-main | [status](./kids-version-menu/status.md) |
+| משוואות: "משני הצדדים", לא "מעבירים לצד השני" | 🟡 waiting for review | [status](./equations-both-sides/status.md) |

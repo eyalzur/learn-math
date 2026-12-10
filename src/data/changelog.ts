@@ -19,6 +19,11 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.81.1",
+    icon: "⚖️",
+    description: "במשוואות ההסבר אומר מה באמת עושים: \"מורידים 14 משני הצדדים\", ולא \"מעבירים לצד השני ומשנים סימן\".",
+  },
+  {
     version: "1.81.0",
     icon: "✨",
     description: "בתפריט שנפתח מהתמונה שלכם יש עכשיו \"מה חדש\": רואים באיזו גרסה האפליקציה, ומה השתנה בכל גרסה.",
