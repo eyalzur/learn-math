@@ -2,6 +2,8 @@ import { test, expect } from "@playwright/test";
 import { grades, type Question } from "../../src/data/curriculum";
 import { generateEquationsQuestion } from "../../src/data/adaptiveEquations";
 import { generateLinearFunctionQuestion } from "../../src/data/adaptiveLinearFunction";
+import { equations7 } from "../../src/data/more/grade7";
+import { generatorOf } from "../../src/data/more/kit";
 import { explainQuestion } from "../../src/data/explain";
 import { explainAnimation } from "../../src/data/explainAnimation";
 
@@ -13,7 +15,8 @@ function everything(): Question[] {
   let s = 7;
   const rng = () => ((s = (s * 16807) % 2147483647) / 2147483647);
   const written = grades.flatMap((g) => g.topicSets.flatMap((t) => t.levels.flatMap((l) => l.questions)));
-  const generated = Array.from({ length: 600 }, (_, i) => [generateEquationsQuestion(1 + (i % 5), rng), generateLinearFunctionQuestion(1 + (i % 5), rng)]).flat();
+  const g7 = generatorOf(equations7);
+  const generated = Array.from({ length: 600 }, (_, i) => [generateEquationsQuestion(1 + (i % 5), rng), generateLinearFunctionQuestion(1 + (i % 5), rng), g7(1 + (i % 3), rng)]).flat();
   return [...written, ...generated].filter((q) => q.prompt.includes("=") || /משוו|פונקציה|ישר/.test(q.topic ?? ""));
 }
 
