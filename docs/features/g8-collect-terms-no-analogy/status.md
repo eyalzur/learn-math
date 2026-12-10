@@ -7,9 +7,9 @@
 - [x] Design — designer — 2026-12-10
 - [x] Architecture — tech-lead — 2026-12-10
 - [x] Implementation — developer — 2026-12-10
-- [ ] Tests — qa
+- [x] Tests — qa — 2026-12-10
 
-**Current phase:** tests
+**Current phase:** waiting for review — preview https://claude.ai/artifact/7QoxhYf7FCssb45UQXwZce
 **Branch:** `feature/g8-collect-terms-no-analogy`
 **PR:** not opened yet
 
@@ -20,3 +20,4 @@ None blocking. Two non-blocking questions with recommendations in the product sp
 - [Product spec](./product-spec.md)
 - [Design](./design.md)
 - [Architecture](./architecture.md)
+- [Tests](./tests.md)

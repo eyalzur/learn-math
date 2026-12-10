@@ -156,7 +156,7 @@ export interface Topic {
    * count as approval — a new topic with no decision would arrive as `undefined` and any
    * reasonable check would treat it as fine. The content that most needs reading is
    * exactly the content nobody has read yet. Required means the compiler refuses a topic
-   * whose status nobody decided, the same reason `analogy` is required.
+   * whose status nobody decided, the same reason `hints` is required.
    */
   reviewed: boolean;
   levels: Level[];
