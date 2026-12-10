@@ -32,7 +32,8 @@ function moodFor(r: FinishResult): ProfessorMood {
   const same = r.before !== null && r.after !== null && r.played === r.before;
   if (r.score >= 100 || (same && r.after! > r.before!)) return "levelup";
   if (same && r.after! < r.before!) return "itsok";
-  if (r.score >= 60) return "clap";
+  // Stayed at the level: a thumbs-up — "good, keep going", not a celebration (user, 2026-12-11).
+  if (r.score >= 60) return "thumbs";
   return "itsok";
 }
 
