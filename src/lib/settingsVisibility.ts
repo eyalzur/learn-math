@@ -14,6 +14,9 @@ export interface SettingsValues {
   onPaceLevelChange?: (levelId: string) => void;
   nikudMode?: string;
   onNikudModeChange?: (mode: string) => void;
+  /** Whether explanations end with the 💡 analogy (docs/features/analogy-setting). */
+  analogies?: boolean;
+  onAnalogiesChange?: (value: boolean) => void;
 }
 
 /**
@@ -26,5 +29,6 @@ export function hasAnySettings(props: SettingsValues): boolean {
   const showReadAloud = props.readAloud !== undefined && props.onReadAloudChange !== undefined && speechSupported();
   const showPaceLevel = props.paceLevel !== undefined && props.onPaceLevelChange !== undefined;
   const showNikud = props.nikudMode !== undefined && props.onNikudModeChange !== undefined;
-  return showReadAloud || showPaceLevel || showNikud;
+  const showAnalogies = props.analogies !== undefined && props.onAnalogiesChange !== undefined;
+  return showReadAloud || showPaceLevel || showNikud || showAnalogies;
 }

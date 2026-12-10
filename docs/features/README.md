@@ -110,4 +110,4 @@ architecture, implementation notes, and tests.
 | מחיקת חשבון המשפחה | 🟢 done — מוזג ל-main | [status](./family-account-delete/status.md) |
 | גרסה ו"מה חדש" באפליקציית הילדים | 🟢 done — מוזג ל-main | [status](./kids-version-menu/status.md) |
 | כינוס איברים בכיתה ח' — בלי דוגמה | 🟡 waiting for review | [status](./g8-collect-terms-no-analogy/status.md) |
-| הגדרה: דוגמאות בהסבר | 🟡 implementation | [status](./analogy-setting/status.md) |
+| הגדרה: דוגמאות בהסבר | 🟡 tests | [status](./analogy-setting/status.md) |

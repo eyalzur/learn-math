@@ -33,6 +33,9 @@ interface PracticeProps {
   onExit: () => void;
   /** This student has every new question read to them without asking. */
   readAloud: boolean;
+  /** Whether the explanation after a wrong answer ends with the 💡 analogy (on screen and read
+   *  aloud). Absent: shown. docs/features/analogy-setting. */
+  showAnalogy?: boolean;
   /** Whose preferences `readAloud` above belongs to — needed to read/write the
    *  "stop auto-read-aloud?" ask's own per-student suppression window (see
    *  `preferences.ts`'s `isAutoReadPromptSuppressed`/`suppressAutoReadPrompt`). */
@@ -101,6 +104,7 @@ export function Practice({
   onFinish,
   onExit,
   readAloud,
+  showAnalogy = true,
   studentId,
   onDisableReadAloud,
   onAnswered,
@@ -150,7 +154,9 @@ export function Practice({
   /** Every diagram/explanation extractor for this question, computed once — see
    *  questionExplanation.ts. The lesson screen (docs/features/topic-lesson) builds the
    *  identical bundle for the same question, off the same function. */
-  const bundle = buildExplanation(question);
+  const built = buildExplanation(question);
+  const bundle =
+    showAnalogy || !built.explanation ? built : { ...built, explanation: { ...built.explanation, analogy: undefined } };
   const { explanation } = bundle;
   /** Shown proactively above the problem, not gated behind a hint — null for anything
    *  but a small bare addition/subtraction expression. See quantityDots.ts. */

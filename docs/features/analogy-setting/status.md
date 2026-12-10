@@ -6,10 +6,10 @@
 - [x] Product spec — product-manager — 2026-12-11
 - [x] Design — designer — 2026-12-11
 - [x] Architecture — tech-lead — 2026-12-11
-- [ ] Implementation — developer
+- [x] Implementation — developer — 2026-12-11
 - [ ] Tests — qa
 
-**Current phase:** implementation
+**Current phase:** tests
 **Branch:** `feature/analogy-setting`
 **PR:** not opened yet
 

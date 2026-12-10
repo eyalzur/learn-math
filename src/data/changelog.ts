@@ -19,6 +19,11 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.83.0",
+    icon: "💡",
+    description: "בהגדרות יש עכשיו \"דוגמאות בהסבר\": אם ההסבר אחרי טעות נגמר בדוגמה מהחיים. מכיתה ו׳ ומעלה היא כבויה בהתחלה.",
+  },
+  {
     version: "1.82.0",
     icon: "✂️",
     description: "בכיתה ח׳, בשאלות כינוס איברים, ההסבר אחרי טעות בלי הדוגמה — רק הציור והשלבים.",

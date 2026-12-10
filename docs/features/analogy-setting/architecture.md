@@ -31,3 +31,8 @@ One explicit value for all grades (not per grade): simpler, matches "by settings
 
 ## Open Questions
 None.
+
+## Implementation Notes
+Built as planned. The settings row reuses the read-aloud row's markup (`read-aloud-setting` + switch) with an
+extra `analogies-setting` class. Stacked on `feature/g8-collect-terms-no-analogy` (which made `analogy`
+optional). Version 1.83.0.
