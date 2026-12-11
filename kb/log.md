@@ -1,5 +1,15 @@
 # Log
 
+## 2026-12-11
+
+* **Update** professor-reactions, analogy-required, ui-polish — links/notes for 2026-12-11 decisions
+* **Creation** features/expressions-hard-variety — user decisions 2026-12-11
+* **Creation** features/power-substitution-steps — user decisions 2026-12-11
+* **Creation** features/kids-practice-result-design — user decisions 2026-12-11
+* **Creation** features/analogy-setting — user decisions 2026-12-11
+* **Creation** features/prompt-formula-lines — user decisions 2026-12-11
+* **Creation** decisions/equations-both-sides — user decisions 2026-12-11
+
 ## 2026-12-06
 
 * **Update** professor-component — poses-2 moods, cutting baseline rule, png gitignore

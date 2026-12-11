@@ -220,6 +220,17 @@ test("old progress: a saved adaptive difficulty maps to a level, and an old 20-q
   assert.equal(next.questions.length, 10);
 });
 
+test("the analogies choice is kept in the settings; absent until chosen, a non-boolean is ignored", async () => {
+  const { d, who } = await connected("6");
+  assert.equal((await svc.childMe(d, who)).settings.analogies, undefined);
+  assert.equal((await svc.childSetSettings(d, who, { analogies: true })).analogies, true);
+  assert.equal((await svc.childSetSettings(d, who, { analogies: "no" as unknown as boolean })).analogies, true);
+  assert.equal((await svc.childSetSettings(d, who, { analogies: false })).analogies, false);
+  assert.equal((await svc.childMe(d, who)).settings.analogies, false);
+  const { analogiesOnByDefault } = await import("../../src/data/analogyDefault.ts");
+  assert.deepEqual(["1", "2", "3", "4", "5", "6", "7", "8"].map(analogiesOnByDefault), [true, true, true, true, true, false, false, false]);
+});
+
 test("the last chosen grade is kept in the settings; an unknown grade is ignored", async () => {
   const { d, who } = await connected("6");
   assert.equal((await svc.childSetSettings(d, who, { lastGradeId: "2" })).lastGradeId, "2");
