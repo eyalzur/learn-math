@@ -182,7 +182,7 @@ export function QuestionExplanation({ bundle, speak, autoPlayMs }: QuestionExpla
           {step.math && <span className="explanation-math">{step.math}</span>}
         </p>
       ))}
-      <p className="explanation-analogy">💡 {segmented(explanation.analogy)}</p>
+      {explanation.analogy && <p className="explanation-analogy">💡 {segmented(explanation.analogy)}</p>}
     </div>
   );
 }

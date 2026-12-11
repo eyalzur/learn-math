@@ -19,9 +19,14 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
-    version: "1.81.1",
+    version: "1.82.1",
     icon: "🪜",
     description: "בכיתה ח׳, בהצבה עם חזקה, ההסבר עושה פעולה אחת בכל שלב: קודם החזקה, אחר כך הכפל, ובסוף החיבור.",
+  },
+  {
+    version: "1.82.0",
+    icon: "✂️",
+    description: "בכיתה ח׳, בשאלות כינוס איברים, ההסבר אחרי טעות בלי הדוגמה — רק הציור והשלבים.",
   },
   {
     version: "1.81.0",
