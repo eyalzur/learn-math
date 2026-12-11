@@ -115,8 +115,11 @@ function squareSubstitution(rng: Rng): Question {
     ["קודם החזקה, ורק אחריה שאר הפעולות", `\`${x}\` בריבוע הוא \`${xSquared}\`${withCoefficient ? `, כפול \`${a}\`` : ""}, ואז ועוד \`${b}\``],
     [
       { label: `מציבים ${x} במקום ${v}` },
+      // One operation per line, in order (user, 2026-12-11: the power first, then the multiplication,
+      // "לא בצעד אחד").
       { label: "החזקה:", math: `${x}² = ${xSquared}` },
-      { label: "", math: `${a} × ${xSquared} + ${b} = ${answer}` },
+      ...(withCoefficient ? [{ label: "הכפל:", math: `${a} × ${xSquared} = ${a * xSquared}` }] : []),
+      { label: "", math: `${a * xSquared} + ${b} = ${answer}` },
     ],
     `שטח ריבוע בצלע ${x}, ${withCoefficient ? `כפול ${a}, ` : ""}ועוד ${b} — כמה זה בסך הכל?`,
     rng,
