@@ -109,4 +109,8 @@ architecture, implementation notes, and tests.
 | דף בית ודף פרטיות (השם "חשבונדו" בכניסה עם גוגל) | 🟢 done — מוזג ל-main | [status](./google-branding-pages/status.md) |
 | מחיקת חשבון המשפחה | 🟢 done — מוזג ל-main | [status](./family-account-delete/status.md) |
 | גרסה ו"מה חדש" באפליקציית הילדים | 🟢 done — מוזג ל-main | [status](./kids-version-menu/status.md) |
-| תרגול וסיום שיעור — עיצוב חדש | 🟡 waiting for merge | [status](./kids-practice-result-design/status.md) |
+| כינוס איברים בכיתה ח' — בלי דוגמה | 🟢 done — מוזג ל-main | [status](./g8-collect-terms-no-analogy/status.md) |
+| הצבה עם חזקה — פעולה אחת בכל שלב | 🟢 done — מוזג ל-main | [status](./power-substitution-steps/status.md) |
+| ביטויים אלגבריים ברמה קשה — יותר סוגים | 🟢 done — מוזג ל-main | [status](./expressions-hard-variety/status.md) |
+| משוואות: "משני הצדדים", לא "מעבירים לצד השני" | 🟢 done — מוזג ל-main | [status](./equations-both-sides/status.md) |
+| תרגול וסיום שיעור — עיצוב חדש | 🟢 done — מוזג ל-main | [status](./kids-practice-result-design/status.md) |

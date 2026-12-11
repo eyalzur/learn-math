@@ -54,7 +54,8 @@ function additiveEquation(rng: Rng): Question {
       isPlus ? `מורידים \`${a}\` משני האגפים` : `מוסיפים \`${a}\` לשני האגפים`,
     ],
     [
-      { label: `מעבירים את ה-${a} לצד השני ומשנים סימן` },
+      // Not "מעבירים לצד השני ומשנים סימן": the same thing is done to both sides (user, 2026-12-11).
+      { label: isPlus ? `מורידים ${a} משני הצדדים` : `מוסיפים ${a} לשני הצדדים` },
       { label: "", math: isPlus ? `x = ${c} − ${a}` : `x = ${c} + ${a}` },
       { label: "", math: `x = ${x}` },
     ],
@@ -93,7 +94,7 @@ function twoStepEquation(rng: Rng): Question {
     x,
     ["קודם מסלקים את המספר החופשי, ורק אז מחלקים במקדם", isPlus ? `מורידים \`${b}\` משני האגפים, ואז מחלקים ב-\`${a}\`` : `מוסיפים \`${b}\` לשני האגפים, ואז מחלקים ב-\`${a}\``],
     [
-      { label: `מעבירים את ה-${b}:`, math: isPlus ? `${a}x = ${c} − ${b}` : `${a}x = ${c} + ${b}` },
+      { label: isPlus ? `מורידים ${b} משני הצדדים:` : `מוסיפים ${b} לשני הצדדים:`, math: isPlus ? `${a}x = ${c} − ${b}` : `${a}x = ${c} + ${b}` },
       { label: `מחלקים ב-${a}:`, math: `x = ${x}` },
     ],
     `${a} חבילות זהות ${isPlus ? "ועוד" : "שמהן הורדת"} ${b} פריטים בודדים, יחד ${c} — כמה פריטים בכל חבילה?`,
@@ -109,13 +110,14 @@ function bothSidesEquation(rng: Rng): Question {
   const gap = (a - c) * x;
   const b = randInt(1, 20, rng); // the free term on the A side, kept small and positive
   const d = b + gap; // solved so D = B + (A − C)·x, which makes x the solution
+  const cx = c === 1 ? "x" : `${c}x`; // "x", never "1x"
   return makeQuestion(
-    `${a}x + ${b} = ${c}x + ${d}`,
+    `${a}x + ${b} = ${cx} + ${d}`,
     x,
-    ["מרכזים את המשתנים באגף אחד ואת המספרים בשני", `מעבירים \`${c}x\` שמאלה ו-\`${b}\` ימינה`],
+    ["מרכזים את המשתנים באגף אחד ואת המספרים בשני", `מורידים \`${cx}\` ו-\`${b}\` משני הצדדים`],
     [
-      { label: "מעבירים את ה-x לצד אחד:", math: `${a}x − ${c}x = ${a - c}x` },
-      { label: "ואת המספרים לשני:", math: `${d} − ${b} = ${d - b}` },
+      { label: `מורידים ${c}x משני הצדדים:`, math: `${a}x − ${c}x = ${a - c}x` },
+      { label: `מורידים ${b} משני הצדדים:`, math: `${d} − ${b} = ${d - b}` },
       { label: `מחלקים ב-${a - c}:`, math: `x = ${x}` },
     ],
     `שתי תוכניות מחיר שמגיעות לאותו סכום אחרי כמות מסוימת של יחידות — אחרי כמה יחידות זה קורה?`,
@@ -143,7 +145,7 @@ function bracketsEquation(rng: Rng): Question {
     ],
     [
       { label: `מחלקים ב-${a}:`, math: `x + ${b} = ${x + b}` },
-      { label: `מעבירים את ה-${b}:`, math: `x = ${x + b} − ${b}` },
+      { label: `מורידים ${b} משני הצדדים:`, math: `x = ${x + b} − ${b}` },
       { label: "", math: `x = ${x}` },
     ],
     `${a} חבילות זהות שבכל אחת אותו מספר פריטים ועוד ${b} מתנות, בסך הכל ${c} — כמה פריטים בכל חבילה?`,

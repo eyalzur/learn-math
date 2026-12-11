@@ -1,3 +1,4 @@
+import { solveEquation } from "../equationSteps";
 import { type QDef, type Rng, type TopicDef, bt, compareOnLine, ltr, num, oneOf, pick, r2, randInt, sn } from "./kit";
 
 /** Grade 7 (ז׳) — a new grade, nine topics. Signed numbers, first algebra, geometry. */
@@ -179,16 +180,22 @@ function eqQ(rng: Rng, kind: 1 | 2 | 3): QDef {
   };
 }
 
+/** The animation of docs/features/equations-both-sides: one operation per step, written on both sides. */
+function bothSidesAnim(eq: string, x: number): QDef["anim"] {
+  const lines = solveEquation(eq)!;
+  return { kind: "steps", lines: lines.map((l) => l.math), x, notes: lines.map((l, i) => (i === 0 ? "x בשני הצדדים. נשאיר אותו רק בצד אחד." : l.label ? `${l.label}.` : i === lines.length - 1 ? ltr(l.math) : `מחשבים כל צד: ${ltr(l.math)}`)) };
+}
+
 function eqBothSides(rng: Rng): QDef {
   const x = randInt(2, 9, rng), a = randInt(3, 7, rng), c = randInt(1, a - 1, rng), b = randInt(1, 10, rng);
   const d = a * x + b - c * x;
   return {
     prompt: `פתרו: ${bt(`${a}x + ${b} = ${c === 1 ? "" : c}x + ${d}`)}`,
     answer: x,
-    hints: ["מעבירים את כל ה-x לצד אחד ואת המספרים לצד השני", `מורידים ${bt(`${c === 1 ? "" : c}x`)} משני הצדדים`],
+    hints: ["עושים אותו דבר בשני הצדדים, עד שה-x לבד בצד אחד", `מורידים ${bt(`${c === 1 ? "" : c}x`)} משני הצדדים`],
     steps: [{ label: `מורידים ${c === 1 ? "" : c}x:`, math: `${a - c === 1 ? "" : a - c}x + ${b} = ${d}` }, { label: `מורידים ${b}:`, math: `${a - c === 1 ? "" : a - c}x = ${d - b}` }, { label: "", math: `x = ${x}` }],
     analogy: "כמו לסדר מאזניים: קודם מורידים קופסאות זהות משני הצדדים",
-    anim: { kind: "steps", lines: [`${a}x + ${b} = ${c === 1 ? "" : c}x + ${d}`, `${a - c === 1 ? "" : a - c}x + ${b} = ${d}`, `${a - c === 1 ? "" : a - c}x = ${d - b}`, `x = ${x}`], x, notes: ["x בשני הצדדים. מעבירים לצד אחד.", `מורידים ${ltr(`${c === 1 ? "" : c}x`)} משני הצדדים.`, `מורידים ${ltr(String(b))} משני הצדדים.`, a - c > 1 ? `מחלקים ב-${ltr(String(a - c))}: ${ltr(`x = ${x}`)}.` : `${ltr(`x = ${x}`)}`] },
+    anim: bothSidesAnim(`${a}x + ${b} = ${c === 1 ? "" : c}x + ${d}`, x),
   };
 }
 

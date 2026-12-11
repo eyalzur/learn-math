@@ -1,5 +1,6 @@
 import type { ExplainAnimation } from "./explainAnimation";
 import type { Frac, MoreAnimation } from "./moreAnim";
+import { solveEquation, solvedX } from "./equationSteps";
 
 /**
  * Explanation animations for the original grade-6 and grade-8 topics (fractions, decimals,
@@ -190,7 +191,9 @@ export function legacyAnimCandidates(q: Q): Cand[] {
     const c = m[1] ? +m[1] : 1, v = m[2], sq = !!m[3], op = m[4], b = +m[5], val = +m[6];
     const term = c * (sq ? val * val : val);
     const sub = `${c !== 1 ? `${c} × ` : ""}${val < 0 ? `(${val})` : val}${sq ? "²" : ""}`;
-    const lines = [`${m[1]}${v}${m[3]} ${op} ${b}`, `${sub} ${op} ${b}`, `${term} ${op} ${b}`, fmt(a)];
+    // A coefficient on a square gets its own line: 2 × 4² + 7 → 2 × 16 + 7 → 32 + 7 (user, 2026-12-11).
+    const powered = sq && c !== 1 ? [`${c} × ${val * val} ${op} ${b}`] : [];
+    const lines = [`${m[1]}${v}${m[3]} ${op} ${b}`, `${sub} ${op} ${b}`, ...powered, `${term} ${op} ${b}`, fmt(a)];
     return [steps(lines, `מציבים ${ltr(`${v} = ${val}`)}, ${sq ? "קודם חזקה, אחר כך כפל" : "קודם כפל"}, ובסוף ${op === "+" ? "חיבור" : "חיסור"}.`, v === "x" ? { x: val } : { y: val })];
   }
   if ((m = p.match(/^כנסו איברים: (\d*)([xy]) ([+−]) (\d*)([xy])\. מה המקדם של [xy]\?$/))) {
@@ -206,10 +209,21 @@ export function legacyAnimCandidates(q: Q): Cand[] {
     return [steps([`${k}${v} ${op} ${m[6]}${v}`, `(${k} ${op} ${c})${v}`, `${op === "+" ? k + c : k - c}${v}`], `פותחים: ${ltr(`${k}(${v} ${m[3]} ${m[4]}) = ${k}${v} ${m[3]} ${k * +m[4]}`)}. המספר לבד לא משנה את המקדם.`, v === "x" ? { x: 1 } : { y: 1 })];
   }
 
+  // The hard level's mixed kinds (adaptiveExpressions.ts hardMix): open every bracket, group, collect.
+  if ((m = p.match(/^פתחו וכנסו: (.+)\. מה (המקדם של ([xy])|המספר החופשי)\?$/))) {
+    const r = openCollectLines(m[1], m[3] ? "coef" : "free", a);
+    // Lines are checked by evaluating them: at 1 for the coefficient (only the terms with the variable are
+    // drawn — the free number does not change it), at 0 for the free number (the whole expression is drawn).
+    if (r) return [steps(r.lines, r.title, { [r.v]: m[3] ? 1 : 0 })];
+  }
+
   // ---------------------------------------------------------------- equations (grade 8) and linear functions
   const solve = (eq: string, title: string): Cand[] => {
-    const lines = solveLinear(eq, a);
-    return lines ? [steps(lines, title, { x: a })] : [];
+    const lines = solveEquation(eq.replace(/-(?=\d)/g, "−"));
+    if (!lines || Math.abs(solvedX(lines) - a) > 1e-9) return [];
+    const notes = lines.map((l, i) => (i === 0 ? title : l.label ? `${l.label}.` : i === lines.length - 1 ? ltr(l.math) : `מחשבים כל צד: ${ltr(l.math)}`));
+    const anim: MoreAnimation = { kind: "steps", lines: lines.map((l) => l.math), title, x: a, notes };
+    return [anim];
   };
   if ((m = p.match(/^(\d*)x ([+−]) (\d+) = (-?\d+)$/)) && m[2] === "+" && +m[4] > +m[3] && (m[1] ? +m[1] : 1) <= 6) {
     const c = m[1] ? +m[1] : 1;
@@ -375,7 +389,12 @@ export function legacyAnimCandidates(q: Q): Cand[] {
   if ((m = p.match(/^כמה זה (.+) כאשר x שווה (-?\d+)\?$/)) && /^[\dx²³()+− ]+$/.test(m[1])) {
     const ex = m[1], v = +m[2];
     const sub = ex.replace(/(\d)x/g, `$1 × ${v}`).replace(/x/g, String(v));
-    return [steps([ex, sub, fmt(a)], `מציבים ${ltr(`x = ${v}`)}: קודם סוגריים וחזקות, אחר כך כפל, ובסוף חיבור וחיסור.`, { x: v })];
+    // One operation kind per line: powers, then products, then the sum (user, 2026-12-11: "לא בצעד אחד").
+    const SUPV: Record<string, number> = { "²": 2, "³": 3 };
+    const powered = sub.replace(/(\d+)([²³])/g, (_, b: string, e: string) => String(Number(b) ** SUPV[e]));
+    const multiplied = powered.replace(/(\d+) × (\d+)/g, (_, x: string, y: string) => String(Number(x) * Number(y)));
+    const middle = [...new Set([powered, multiplied])].filter((l) => l !== sub && l !== fmt(a) && /[+−×]/.test(l));
+    return [steps([ex, sub, ...middle, fmt(a)], `מציבים ${ltr(`x = ${v}`)}: קודם סוגריים וחזקות, אחר כך כפל, ובסוף חיבור וחיסור.`, { x: v })];
   }
   if ((m = p.match(/^√(\d+) \+ √(\d+)$/))) {
     const r1 = Math.sqrt(+m[1]), r2 = Math.sqrt(+m[2]);
@@ -432,37 +451,52 @@ export function legacyAnimCandidates(q: Q): Cand[] {
   return [];
 }
 
-/** "4(x + 6) = 66", "5x + 12 = 2x + 30", "x − 2 = 1" solved line by line, or null when it is not that shape. */
-function solveLinear(eq: string, x: number): string[] | null {
-  const norm = eq.replace(/−/g, "-").replace(/\s+/g, "");
-  const [L, R] = norm.split("=");
-  if (!L || !R) return null;
-  // A side is a sum of terms: k(x ± b), ax, or a number.
-  const side = (s: string): [number, number] | null => {
-    const terms = s.match(/[+-]?(?:\d*\(x[+-]\d+\)|\d*x|\d+(?:\.\d+)?)/g) ?? [];
-    if (terms.join("") !== s) return null;
-    let ax = 0, c = 0;
-    for (const t of terms) {
-      let m = t.match(/^([+-]?\d*)\(x([+-]\d+)\)$/);
-      if (m) { const k = m[1] === "" || m[1] === "+" ? 1 : m[1] === "-" ? -1 : +m[1]; ax += k; c += k * +m[2]; continue; }
-      if ((m = t.match(/^([+-]?\d*)x$/))) { ax += m[1] === "" || m[1] === "+" ? 1 : m[1] === "-" ? -1 : +m[1]; continue; }
-      c += +t;
+/**
+ * `3(2x + 5) − 4x`, `½(4x + 6) + 3x`, `2(x + 3) + 4(x + 1)`, `3(2x + 5) − 7` → the lines of opening and
+ * collecting: the expression, every bracket opened, the like terms grouped, the collected expression, the
+ * answer. Null for anything it does not read, or when its own arithmetic does not land on `answer`.
+ */
+function openCollectLines(expr: string, ask: "coef" | "free", answer: number): { lines: string[]; title: string; v: "x" | "y" } | null {
+  const v = expr.match(/[xy]/)?.[0] as "x" | "y" | undefined;
+  if (!v) return null;
+  const parts = expr.match(/[+−]?\s*[^+−()]*\([^)]*\)|[+−]?\s*[^+−()\s]+/g);
+  if (!parts || parts.join("").replace(/\s/g, "") !== expr.replace(/\s/g, "")) return null;
+  const num = (s: string) => (s === "½" ? 0.5 : s === "" ? 1 : Number(s));
+  const coefs: number[] = [], consts: number[] = [];
+  for (const raw of parts) {
+    const part = raw.replace(/\s/g, "");
+    const sign = part.startsWith("−") ? -1 : 1;
+    const body = part.replace(/^[+−]/, "");
+    const br = body.match(/^(½|\d*)\((\d*)([xy])([+−])(\d+)\)$/);
+    if (br) {
+      const k = sign * num(br[1]);
+      coefs.push(k * num(br[2]));
+      consts.push(k * (br[4] === "−" ? -1 : 1) * Number(br[5]));
+      continue;
     }
-    return [ax, c];
-  };
-  const l = side(L), r = side(R);
-  if (!l || !r) return null;
-  const A = l[0] - r[0], C = r[1] - l[1];
-  if (A === 0) return null;
-  const show = (n: number) => fmt(n).replace(/^-/, "−");
-  const ax = (k: number) => (k === 1 ? "x" : k === -1 ? "−x" : `${show(k)}x`);
-  const pretty = eq.replace(/-(?=\d)/g, "−").replace(/\s*=\s*/, " = ");
-  const lines = [pretty];
-  const hasParen = /\(/.test(L);
-  const expr = ([k, c]: [number, number]) => (k === 0 ? show(c) : c === 0 ? ax(k) : `${ax(k)} ${c < 0 ? "−" : "+"} ${show(Math.abs(c))}`);
-  if (hasParen) lines.push(`${expr(l)} = ${expr(r)}`);
-  if (r[0] !== 0 || l[1] !== 0) lines.push(`${ax(A)} = ${show(C)}`);
-  if (A !== 1) lines.push(`x = ${show(x)}`);
-  else if (lines[lines.length - 1] !== `x = ${show(x)}`) lines.push(`x = ${show(x)}`);
-  return lines;
+    const term = body.match(/^(\d*)([xy])$/);
+    if (term) { coefs.push(sign * num(term[1])); continue; }
+    if (/^\d+$/.test(body)) { consts.push(sign * Number(body)); continue; }
+    return null;
+  }
+  const t = (k: number) => (k === 1 ? v : `${fmt(k)}${v}`);
+  const signed = (xs: string[], vals: number[]) =>
+    xs.map((x, i) => (i === 0 ? (vals[i] < 0 ? `−${x}` : x) : `${vals[i] < 0 ? "−" : "+"} ${x}`)).join(" ");
+  const expanded = signed(
+    [...coefs.map((c) => t(Math.abs(c))), ...consts.map((c) => fmt(Math.abs(c)))],
+    [...coefs, ...consts],
+  );
+  const sumC = coefs.reduce((x, y) => x + y, 0), sumK = consts.reduce((x, y) => x + y, 0);
+  const result = ask === "coef" ? sumC : sumK;
+  if (Math.abs(result - answer) > 1e-9) return null;
+  const title = `פותחים: ${ltr(`${expr} = ${expanded}`)}. אחר כך מכנסים ${ask === "coef" ? `רק את האיברים עם ${ltr(v)} — המספרים לבד לא משנים את המקדם` : `רק את המספרים לבד`}.`;
+  if (ask === "coef") {
+    const xs = signed(coefs.map((c) => t(Math.abs(c))), coefs);
+    const grouped = `(${signed(coefs.map((c) => fmt(Math.abs(c))), coefs)})${v}`;
+    return { lines: [xs, grouped, t(sumC)], title, v };
+  }
+  const groupedFree = `${t(sumC)} + (${signed(consts.map((c) => fmt(Math.abs(c))), consts)})`;
+  const collected = `${t(sumC)} ${sumK < 0 ? "−" : "+"} ${fmt(Math.abs(sumK))}`;
+  return { lines: [expr, expanded, groupedFree, collected, fmt(answer)], title, v };
 }
+
