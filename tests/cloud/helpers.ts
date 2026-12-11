@@ -53,7 +53,7 @@ export async function parentChildCode(page: Page): Promise<string> {
 }
 
 export async function linkKid(page: Page, code: string) {
-  await page.getByLabel('הקלידו את הקוד של ההורים').fill(code);
+  await page.getByLabel('מקלידים את הקוד של ההורים').fill(code);
   await page.getByRole('button', { name: 'חיבור', exact: true }).click();
 }
 

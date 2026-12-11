@@ -570,7 +570,8 @@ export function Practice({
               </span>
             ))}
           <p className={`feedback ${feedback}`}>
-            {feedback === "correct" ? "נכון מאוד! 🎉" : <>לא נכון. התשובה היא <bdi dir="ltr">{answerText(question)}</bdi></>}
+            {/* Kids app (dock): no "לא נכון." — the professor already carries the feeling (UX review 2026-12-11). */}
+            {feedback === "correct" ? "נכון מאוד! 🎉" : <>{dock ? "" : "לא נכון. "}התשובה היא <bdi dir="ltr">{answerText(question)}</bdi></>}
           </p>
         </div>
       )}
@@ -595,7 +596,7 @@ export function Practice({
       {feedback === "wrong" && diagnosis !== null && diagnosis.followUp !== undefined && (
         <div className="followup">
           <div className="followup-header">
-            <h3>בואי נבדוק משהו</h3>
+            <h3>נבדוק משהו קטן</h3>
             {speechSupported() && (
               <button
                 type="button"

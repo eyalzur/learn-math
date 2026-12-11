@@ -20,6 +20,7 @@ type Screen =
   | { name: "practice"; session: SessionView; questions: Question[] }
   | { name: "result"; result: FinishResult; topic: Topic };
 
+const CODE_TEXT = "מקלידים את הקוד של ההורים";
 const STOP_TEXT = "בקשו מההורים להמשיך";
 
 const gradeOrNull = (id: string | undefined) => {
@@ -44,6 +45,9 @@ export function ChildApp({ api, initialCode, onLeave }: { api: CloudApi; initial
   const [topics, setTopics] = useState<TopicLevelView[]>([]);
   const [chosenGradeId, setChosenGradeId] = useState<string | null>(null);
   /** A school that just went up a level: the map plays the upgrade when the child gets back to it. */
+  /** Bumped when the map's grade sign is tapped: the menu opens on the grade list. */
+  const [gradeTick, setGradeTick] = useState(0);
+
   const [celebrate, setCelebrate] = useState<{ topicId: string; from: LevelIndex } | null>(null);
 
   const load = useCallback(async () => {
@@ -193,6 +197,7 @@ export function ChildApp({ api, initialCode, onLeave }: { api: CloudApi; initial
         name={me.child.name}
         gradeId={grade.id}
         gradeLabel={grade.label}
+        onGradeSign={() => setGradeTick((n) => n + 1)}
         corner={
           <KidMenu
             name={me.child.name}
@@ -201,6 +206,7 @@ export function ChildApp({ api, initialCode, onLeave }: { api: CloudApi; initial
             grades={grades.map((g) => ({ id: g.id, label: g.label, letter: `${g.shortLabel}׳` }))}
             gradeId={grade.id}
             onGrade={chooseGrade}
+            openGrade={gradeTick}
             onSaveProfile={async (name, avatar) => setMe(await api.childUpdateProfile({ name, avatar }))}
             settings={hasAnySettings(settingsProps) ? settingsProps : undefined}
           />
@@ -302,7 +308,7 @@ function LockPanel({
           <strong>{STOP_TEXT}</strong>
           <div className="cloud-row">
             {speechSupported() && <button className="cloud-btn" onClick={() => speak([STOP_TEXT])} aria-label="הקראה">🔊</button>}
-            <button className="cloud-btn" onClick={onRefresh} aria-label="בדקו שוב">↻</button>
+            <button className="cloud-btn" onClick={onRefresh}>↻ בודקים שוב</button>
           </div>
         </>
       ) : (
@@ -313,7 +319,11 @@ function LockPanel({
           }}
           style={{ display: "flex", flexDirection: "column", gap: 8 }}
         >
-          <label htmlFor="parent-code" style={{ fontWeight: 600, textAlign: "center" }}>הקלידו את הקוד של ההורים</label>
+          {/* A child who can't read yet hears it (UX review 2026-12-11). */}
+          <div className="cloud-row" style={{ justifyContent: "center", alignItems: "center", flexWrap: "nowrap" }}>
+            <label htmlFor="parent-code" style={{ fontWeight: 600, textAlign: "center" }}>{CODE_TEXT}</label>
+            {speechSupported() && <button type="button" className="cloud-btn" style={{ flex: "none", width: 48, padding: 0 }} onClick={() => speak([CODE_TEXT])} aria-label="הקראה">🔊</button>}
+          </div>
           <input
             id="parent-code"
             className="cloud-input cloud-code-input"

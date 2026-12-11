@@ -15,6 +15,8 @@
   border-radius: 26px 26px 0 0;
   box-shadow: 0 -6px 24px rgba(92, 42, 82, 0.12);
 }
+/* One primary button across the kids app — the map's "נכנסים לשיעור": deep pink under white text (5.39:1;
+   the light #ff6fae it had was 2.6:1), a pressable bottom edge. UX review 2026-12-11. */
 .practice-dock-next,
 .kr-next {
   width: 100%;
@@ -22,7 +24,15 @@
   font-size: 1.25rem;
   font-weight: 800;
   border-radius: 18px;
+  border: 0;
+  background: #c4257a;
+  color: #fff;
+  box-shadow: 0 5px 0 #8c1a57;
 }
+.practice-dock-next:active, .kr-next:active { transform: translateY(3px); box-shadow: 0 2px 0 #8c1a57; }
+/* The kids app: a wrong answer is said calmly — the professor carries the feeling, not red text. */
+.practice:has(.practice-dock) .feedback.wrong { color: var(--text-h); }
+.practice:has(.practice-dock) .speak-button { min-width: 44px; min-height: 44px; }
 
 /* ---------------------------------------------------------------- practice */
 /* Room under the last line of the explanation for the dock. */
