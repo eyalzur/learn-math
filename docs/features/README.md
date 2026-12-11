@@ -113,3 +113,4 @@ architecture, implementation notes, and tests.
 | הצבה עם חזקה — פעולה אחת בכל שלב | 🟢 done — מוזג ל-main | [status](./power-substitution-steps/status.md) |
 | ביטויים אלגבריים ברמה קשה — יותר סוגים | 🟢 done — מוזג ל-main | [status](./expressions-hard-variety/status.md) |
 | משוואות: "משני הצדדים", לא "מעבירים לצד השני" | 🟢 done — מוזג ל-main | [status](./equations-both-sides/status.md) |
+| הגדרה: דוגמאות בהסבר | 🟢 done — מוזג ל-main | [status](./analogy-setting/status.md) |

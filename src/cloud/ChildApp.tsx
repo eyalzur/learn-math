@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { analogiesOnByDefault } from "../data/analogyDefault";
 import { gradeById, grades, type Question, type Topic } from "../data/curriculum";
 import { LEVEL_NAMES, LEVEL_TONES, lessonScore, type LevelIndex } from "../data/levels";
 import type { Lesson } from "../data/style";
@@ -84,9 +85,12 @@ export function ChildApp({ api, initialCode, onLeave }: { api: CloudApi; initial
   const locked = stopped || !me.subscription.active;
   const readAloud = me.settings.readAloud;
   const setSettings = async (patch: Partial<ChildMe["settings"]>) => setMe({ ...me, settings: await api.childSetSettings(patch) });
+  const analogies = me.settings.analogies ?? analogiesOnByDefault(grade.id);
   const settingsProps = {
     readAloud,
     onReadAloudChange: (v: boolean) => void setSettings({ readAloud: v }),
+    analogies,
+    onAnalogiesChange: (v: boolean) => void setSettings({ analogies: v }),
   };
 
   function chooseGrade(gradeId: string) {
@@ -121,6 +125,7 @@ export function ChildApp({ api, initialCode, onLeave }: { api: CloudApi; initial
         <Practice
           lesson={lesson}
           readAloud={readAloud}
+          showAnalogy={analogies}
           studentId={me.child.id}
           onDisableReadAloud={() => settingsProps.onReadAloudChange(false)}
           initialIndex={session.resume?.index}

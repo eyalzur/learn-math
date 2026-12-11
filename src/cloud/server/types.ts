@@ -90,6 +90,8 @@ export interface HistoryEntry {
 export interface ChildSettings {
   readAloud: boolean;
   pace: "slow" | "medium" | "fast";
+  /** Whether explanations end with the 💡 analogy. Absent: by grade (docs/features/analogy-setting). */
+  analogies?: boolean;
   /** The grade the child last chose on the home screen — reopening returns to it. */
   lastGradeId?: string;
 }

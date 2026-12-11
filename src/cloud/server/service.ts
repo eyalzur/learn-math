@@ -455,6 +455,8 @@ export async function childSetSettings(d: Deps, who: ChildIdentity, patch: Parti
   };
   const lastGradeId = typeof patch.lastGradeId === "string" && topicGradeExists(patch.lastGradeId) ? patch.lastGradeId : c.settings.lastGradeId;
   if (lastGradeId !== undefined) settings.lastGradeId = lastGradeId;
+  const analogies = typeof patch.analogies === "boolean" ? patch.analogies : c.settings.analogies;
+  if (analogies !== undefined) settings.analogies = analogies;
   await d.store.set(path, { ...c, settings });
   return settings;
 }

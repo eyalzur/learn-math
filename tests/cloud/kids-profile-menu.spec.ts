@@ -129,7 +129,12 @@ test('13: a child not linked yet can open the menu, rename and switch grade; top
   await page.getByRole('dialog', { name: 'הפרופיל שלי' }).getByLabel('שם', { exact: true }).fill('ביחד');
   await page.getByRole('button', { name: 'שמירה' }).click();
   await expect(menu(page)).toHaveAccessibleName('שלום, ביחד');
-  await page.keyboard.press('Escape');
+  // Close every layer (the profile dialog, then the menu) before the next tap — with the 💡 setting the
+  // menu now also has "הגדרות", and a tap while its layer is still closing lands on it.
+  await expect(async () => {
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.kid-layer')).toHaveCount(0, { timeout: 500 });
+  }).toPass();
   await chooseGrade(page, 'כיתה ג׳');
   await expect(page.locator('.world-school').first()).toBeDisabled();
 });

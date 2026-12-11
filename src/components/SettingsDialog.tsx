@@ -23,15 +23,18 @@ export function SettingsDialog({
   onPaceLevelChange,
   nikudMode,
   onNikudModeChange,
+  analogies,
+  onAnalogiesChange,
   open,
   onClose,
 }: SettingsDialogProps) {
   const showReadAloud = readAloud !== undefined && onReadAloudChange !== undefined && speechSupported();
   const showPaceLevel = paceLevel !== undefined && onPaceLevelChange !== undefined;
   const showNikud = nikudMode !== undefined && onNikudModeChange !== undefined;
+  const showAnalogies = analogies !== undefined && onAnalogiesChange !== undefined;
 
   if (!open) return null;
-  if (!showReadAloud && !showPaceLevel && !showNikud) return null;
+  if (!showReadAloud && !showPaceLevel && !showNikud && !showAnalogies) return null;
 
   return (
     /* Same anatomy as the notebook's confirm dialog, but `dialog` rather than `alertdialog`
@@ -69,6 +72,28 @@ export function SettingsDialog({
               >
                 <span className="read-aloud-knob" />
                 <span className="visually-hidden">להקריא את השאלות בקול</span>
+              </button>
+            </div>
+          )}
+
+          {showAnalogies && (
+            <div className="read-aloud-setting analogies-setting">
+              <span className="read-aloud-icon" aria-hidden="true">
+                💡
+              </span>
+              <span className="read-aloud-text">
+                <span className="read-aloud-title">דוגמאות בהסבר</span>
+                <span className="read-aloud-note">אחרי טעות: דוגמה מהחיים, מתחת לשלבים</span>
+              </span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={analogies}
+                className={`read-aloud-switch ${analogies ? "on" : "off"}`}
+                onClick={() => onAnalogiesChange!(!analogies)}
+              >
+                <span className="read-aloud-knob" />
+                <span className="visually-hidden">דוגמאות בהסבר</span>
               </button>
             </div>
           )}
