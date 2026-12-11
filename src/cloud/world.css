@@ -260,14 +260,12 @@
 }
 @keyframes world-here { 0%, 100% { opacity: 0.55; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.06); } }
 
-/* Opening a school (docs/features/school-open-motion): played from SchoolWorld.tsx with the Web Animations
-   API, one of five motions on trial. The dim is its own layer, so only its opacity animates. */
-.world-ghost { position: fixed; z-index: 60; object-fit: contain; transform-origin: 0 0; pointer-events: none; filter: drop-shadow(0 8px 8px rgba(63, 42, 79, 0.3)); }
-.world-school-lifted .world-art { visibility: hidden; }
+/* Opening a school: a soft fade, played from SchoolWorld.tsx (docs/features/school-open-motion). The dim
+   is its own layer, so only opacity and transform animate. */
 .world-sheet-dim { position: absolute; inset: 0; background: rgba(40, 20, 55, 0.5); }
 /* While the map scrolls to the school, the sheet is laid out but unseen, and nothing is dimmed yet. */
-.world-sheet-backdrop.world-sheet-measure { pointer-events: none; }
-.world-sheet-measure .world-sheet, .world-sheet-measure .world-sheet-dim { visibility: hidden; }
+.world-sheet-backdrop.world-sheet-scroll { pointer-events: none; }
+.world-sheet-scroll .world-sheet, .world-sheet-scroll .world-sheet-dim { visibility: hidden; }
 
 /* A half-way school: the map zooms into it and fades out, and the lesson opens where it stopped. */
 .world-map { transition: transform 420ms cubic-bezier(0.5, 0, 0.75, 0), opacity 420ms ease-in; }

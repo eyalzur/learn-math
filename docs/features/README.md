@@ -117,3 +117,4 @@ architecture, implementation notes, and tests.
 | תרגול וסיום שיעור — עיצוב חדש | 🟢 done — מוזג ל-main | [status](./kids-practice-result-design/status.md) |
 | מפה: "ממשיכים", "מחכה לך", זום לתוך בית | 🟢 done — מוזג ל-main | [status](./map-continue-zoom/status.md) |
 | סבב UI על אפליקציית הילדים (סבב 1) | 🟢 done — מוזג ל-main | [status](./kids-ui-pass/status.md) |
+| פתיחת בית ספר במפה: החלפה רכה | 🟡 ממתין ל-PR | [status](./school-open-motion/status.md) |

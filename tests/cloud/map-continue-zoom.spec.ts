@@ -57,26 +57,25 @@ test('M2: the half-way school goes straight back into the lesson, at that questi
   await expect(kid.locator('.progress')).toHaveText('שאלה 4 מתוך 10');
 });
 
-test('M3: opening a school, its building flies from the map into the sheet; closing flies it back', async ({ browser }) => {
+test('M3 (school-open-motion): opening a school, the map scrolls to it and the sheet fades in; nothing flies; closing fades it out', async ({ browser }) => {
   const kid = await linkedKid(browser);
-  // The flight lasts 380ms: record that the flying copy appeared rather than racing to see it.
+  // The fade lasts 400ms: record that it played rather than racing to see it.
   await kid.evaluate(() => {
-    new MutationObserver(() => { if (document.querySelector('.world-ghost')) (window as unknown as { flew: boolean }).flew = true; })
-      .observe(document.body, { childList: true });
+    new MutationObserver(() => { if (document.querySelector('.world-sheet-in')) (window as unknown as { faded: boolean }).faded = true; })
+      .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true });
   });
   await school(kid, PLUS100.title).click();
-  await expect(school(kid, PLUS100.title)).toHaveClass(/world-school-lifted/);
-  await expect.poll(() => kid.evaluate(() => (window as unknown as { flew?: boolean }).flew === true)).toBe(true);
-  await expect(kid.getByRole('dialog')).toBeVisible();
-  await expect(kid.locator('.world-ghost')).toHaveCount(0);
+  await expect.poll(() => kid.evaluate(() => (window as unknown as { faded?: boolean }).faded === true)).toBe(true);
   await expect(kid.locator('.world-sheet-open')).toHaveCount(1);
+  await expect(kid.getByRole('dialog')).toBeVisible();
+  // The building stays where it is on the map; no copy of it moves anywhere.
+  await expect(school(kid, PLUS100.title).locator('.world-art')).toBeVisible();
+  await expect(kid.locator('.world-ghost')).toHaveCount(0);
   await kid.getByRole('button', { name: 'סגירה' }).click();
   await expect(kid.getByRole('dialog')).toHaveCount(0);
-  await expect(kid.locator('.world-ghost')).toHaveCount(0);
-  await expect(school(kid, PLUS100.title)).not.toHaveClass(/world-school-lifted/);
 });
 
-test('M3: with reduced motion nothing flies — the sheet opens and closes at once', async ({ browser }) => {
+test('M3: with reduced motion nothing moves — the sheet opens and closes at once', async ({ browser }) => {
   const kid = await linkedKid(browser, 'reduce');
   await school(kid, PLUS100.title).click();
   await expect(kid.getByRole('dialog')).toBeVisible({ timeout: 300 });
