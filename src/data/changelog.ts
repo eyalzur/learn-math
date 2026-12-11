@@ -19,6 +19,11 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.82.0",
+    icon: "✂️",
+    description: "בכיתה ח׳, בשאלות כינוס איברים, ההסבר אחרי טעות בלי הדוגמה — רק הציור והשלבים.",
+  },
+  {
     version: "1.81.0",
     icon: "✨",
     description: "בתפריט שנפתח מהתמונה שלכם יש עכשיו \"מה חדש\": רואים באיזו גרסה האפליקציה, ומה השתנה בכל גרסה.",

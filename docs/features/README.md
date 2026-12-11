@@ -109,3 +109,4 @@ architecture, implementation notes, and tests.
 | דף בית ודף פרטיות (השם "חשבונדו" בכניסה עם גוגל) | 🟢 done — מוזג ל-main | [status](./google-branding-pages/status.md) |
 | מחיקת חשבון המשפחה | 🟢 done — מוזג ל-main | [status](./family-account-delete/status.md) |
 | גרסה ו"מה חדש" באפליקציית הילדים | 🟢 done — מוזג ל-main | [status](./kids-version-menu/status.md) |
+| כינוס איברים בכיתה ח' — בלי דוגמה | 🟢 done — מוזג ל-main | [status](./g8-collect-terms-no-analogy/status.md) |
