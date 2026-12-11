@@ -56,9 +56,33 @@ export interface SchoolWorldProps {
   celebrate?: { topicId: string; from: LevelIndex } | null;
 }
 
-/** How long the map zooms into a school before its sheet opens or its lesson starts (docs/features/map-continue-zoom). */
+/** How long the map zooms into a half-way school before its lesson opens (docs/features/map-continue-zoom). */
 export const ZOOM_MS = 420;
 const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** How long the building flies between the map and the sheet, and the sheet opens or closes. */
+const FLY_MS = 380;
+const EASE = "cubic-bezier(0.2, 0, 0, 1)";
+
+/**
+ * The building flies from one place on screen to another (a shared-element transition): a copy of its
+ * picture is laid over everything at `to`, and moved there from `from`. Same picture, same size on the
+ * map and in the sheet, so it only moves — no scaling, no blur, no jump.
+ */
+function fly(src: string, from: DOMRect, to: DOMRect): Promise<void> {
+  const g = document.createElement("img");
+  g.src = src;
+  g.alt = "";
+  g.className = "world-ghost";
+  Object.assign(g.style, { left: `${to.left}px`, top: `${to.top}px`, width: `${to.width}px`, height: `${to.height}px` });
+  document.body.appendChild(g);
+  const s = from.width / to.width;
+  const a = g.animate(
+    [{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${s})` }, { transform: "none" }],
+    { duration: FLY_MS, easing: EASE },
+  );
+  return a.finished.then(() => g.remove(), () => g.remove());
+}
 
 /** "שאלה 4 מתוך 10": the question an unfinished lesson goes back to. */
 const resumeAt = (t: WorldTopic) => (t.progress ? `שאלה ${t.progress.answered + 1} מתוך ${t.progress.total}` : "");
@@ -77,7 +101,8 @@ function professorLine(name: string, topics: WorldTopic[], celebrate: SchoolWorl
   if (open.length === 0) return `שלום ${name}! השיעורים עוד סגורים. מקלידים את הקוד של ההורים — ופותחים אותם.`;
   // A lesson left half-way comes first: one tap goes straight back into it.
   const halfway = open.find((t) => t.inProgress);
-  if (halfway) return `שלום ${name}! עצרנו באמצע "${halfway.title}"${halfway.progress ? ` — ממשיכים מ${resumeAt(halfway)}?` : ". ממשיכים?"}`;
+  // The sign already says from which question; the bubble only names the topic (UX review: no triple signal).
+  if (halfway) return `שלום ${name}! עצרנו באמצע "${halfway.title}". ממשיכים?`;
   const fresh = open.find((t) => t.lessons.length === 0);
   const close = open
     .filter((t) => t.level < 2 && t.score !== null)
@@ -89,7 +114,7 @@ function professorLine(name: string, topics: WorldTopic[], celebrate: SchoolWorl
   return `שלום ${name}! לאיזה שיעור הולכים היום?`;
 }
 
-function School({ topic, index, row, onOpen, upgrading, zooming, art: set }: { topic: WorldTopic; index: number; row: number; onOpen: (el: HTMLElement) => void; upgrading: { from: LevelIndex } | null; zooming: boolean; art: Art }) {
+function School({ topic, index, row, onOpen, upgrading, zooming, lifted, art: set }: { topic: WorldTopic; index: number; row: number; onOpen: (el: HTMLElement) => void; upgrading: { from: LevelIndex } | null; zooming: boolean; lifted: boolean; art: Art }) {
   const halfway = topic.state === "open" && !!topic.inProgress;
   const art = topic.state === "open" ? set[topic.level] : locked;
   const label =
@@ -98,97 +123,155 @@ function School({ topic, index, row, onOpen, upgrading, zooming, art: set }: { t
       : topic.state === "locked"
         ? "נעול"
         : halfway
-          ? topic.progress ? resumeAt(topic) : "ממשיכים מאיפה שעצרנו"
+          ? topic.progress ? `ממשיכים משאלה ${topic.progress.answered + 1}` : "ממשיכים מאיפה שעצרנו"
           : topic.score === null
-            ? `רמה ${LEVEL_NAMES[topic.level]} · מחכה לך`
+            ? "מחכה לך"
             : `רמה ${LEVEL_NAMES[topic.level]} · ציון ${topic.score}`;
   return (
     <button
       type="button"
-      className={`world-school world-school-${topic.state}${upgrading ? " world-upgrading" : ""}${halfway ? " world-school-halfway" : ""}${zooming ? " world-school-zoom" : ""}`}
+      className={`world-school world-school-${topic.state}${upgrading ? " world-upgrading" : ""}${halfway ? " world-school-halfway" : ""}${zooming ? " world-school-zoom" : ""}${lifted ? " world-school-lifted" : ""}`}
       data-topic={topic.id}
       style={{ left: `${xOf(index)}%`, top: 40 + row * ROW, ["--i" as string]: index }}
       onClick={(e) => onOpen(e.currentTarget)}
       disabled={topic.state !== "open"}
-      aria-label={`${topic.title}, ${halfway && topic.progress ? "ממשיכים מ" : ""}${label}`}
+      aria-label={`${topic.title}, ${halfway && topic.progress ? `ממשיכים מ${resumeAt(topic)}` : label}`}
     >
       <span className="world-school-art">
+        {/* Half-way: a soft glow under the building — "you are here". */}
+        {halfway && <span className="world-here" aria-hidden="true" />}
         {upgrading && <img className="world-art-old" src={set[upgrading.from]} alt="" />}
         <img className="world-art" src={art} alt="" />
         {upgrading && <span className="world-sparkles" aria-hidden="true">✨🎉✨</span>}
       </span>
-      {/* Half-way: a tap goes straight back into the lesson, no sheet — the ▶ flag says so. */}
-      {halfway && <span className="world-resume-flag" aria-hidden="true"><span className="world-resume-play">▶</span>ממשיכים</span>}
-      <span className="world-badge" aria-hidden="true">{topicGlyph(topic.title)}</span>
+      {topicGlyph(topic.title) && <span className="world-badge" aria-hidden="true">{topicGlyph(topic.title)}</span>}
       <span className="world-plate">
         <span className="world-plate-title">{topic.title}</span>
-        <span className={`world-plate-sub level-tone-${topic.level}`}>{label}</span>
+        {halfway ? (
+          // One signal, on the sign itself: "▶ continue" and how far the lesson got. A tap goes straight in.
+          <>
+            <span className="world-plate-sub world-plate-resume"><span className="world-resume-play" aria-hidden="true">▶</span>{label}</span>
+            {topic.progress && (
+              <span className="world-plate-bar" aria-hidden="true">
+                <span style={{ width: `${(100 * topic.progress.answered) / topic.progress.total}%` }} />
+              </span>
+            )}
+          </>
+        ) : (
+          <span className={`world-plate-sub level-tone-${topic.level}`}>{label}</span>
+        )}
       </span>
     </button>
   );
 }
 
-function SchoolInside({ topic, onClose, onStart, art }: { topic: WorldTopic; onClose: () => void; onStart: (l: LevelIndex) => void; art: Art }) {
+/** Scrolls the page to `top` over a fixed time (smooth scrolling has no duration to wait for). */
+function scrollPage(top: number): Promise<void> {
+  const start = window.scrollY, d = top - start;
+  if (Math.abs(d) < 2) return Promise.resolve();
+  const ms = Math.min(520, 240 + Math.abs(d) * 0.35);
+  return new Promise((done) => {
+    const t0 = performance.now();
+    const step = (now: number) => {
+      const k = Math.min(1, (now - t0) / ms);
+      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; // ease in-out
+      window.scrollTo(0, start + d * e);
+      if (k < 1) requestAnimationFrame(step);
+      else done();
+    };
+    requestAnimationFrame(step);
+  });
+}
+
+function SchoolInside({ topic, from, onLift, onClosed, onStart, art }: { topic: WorldTopic; from: DOMRect | null; onLift: (up: boolean) => void; onClosed: () => void; onStart: (l: LevelIndex) => void; art: Art }) {
   const [chosen, setChosen] = useState<LevelIndex>(topic.level);
+  const heroRef = useRef<HTMLImageElement>(null);
+  const animated = !!from && !reducedMotion();
+  // measure: laid out unseen, to learn where the picture will be · in: opening · open · out: closing
+  const [phase, setPhase] = useState<"measure" | "in" | "open" | "out">(animated ? "measure" : "open");
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
+
+  // Opening (user, 2026-12-11): the map first scrolls until the building is level with the sheet's
+  // picture; then the sheet opens and the building only slides sideways into it. The lowest schools
+  // can't scroll that far, so they also rise the rest of the way.
+  useLayoutEffect(() => {
+    if (!animated || !from || !heroRef.current) {
+      onLift(true);
+      return;
+    }
+    const hero = heroRef.current.getBoundingClientRect();
+    const dy = from.top + from.height / 2 - (hero.top + hero.height / 2);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const before = window.scrollY;
+    void scrollPage(Math.max(0, Math.min(max, before + dy))).then(() => {
+      if (phaseRef.current !== "measure") return;
+      const moved = window.scrollY - before;
+      const start = new DOMRect(from.left, from.top - moved, from.width, from.height);
+      onLift(true);
+      setPhase("in");
+      void fly(art[topic.level], start, heroRef.current?.getBoundingClientRect() ?? hero).then(() => setPhase((p) => (p === "in" ? "open" : p)));
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  /** Closing: the reverse — the sheet wipes down and the building flies back to its place on the map. */
+  const close = () => {
+    if (phaseRef.current === "out" || phaseRef.current === "measure") return;
+    setPhase("out");
+    const target = document.querySelector(`.world-school[data-topic="${CSS.escape(topic.id)}"] .world-art`)?.getBoundingClientRect();
+    if (reducedMotion() || !heroRef.current || !target) {
+      onLift(false);
+      return onClosed();
+    }
+    void fly(art[topic.level], heroRef.current.getBoundingClientRect(), target).then(() => {
+      onLift(false);
+      onClosed();
+    });
+  };
+  const closeRef = useRef(close);
+  closeRef.current = close;
+
   useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const k = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
-  }, [onClose]);
-  const fmt = (iso: string) => new Date(iso).toLocaleDateString("he-IL", { day: "numeric", month: "numeric" });
+  }, []);
+  // One job: start a lesson. So the sheet holds only what that needs (user, 2026-12-11: the lesson
+  // history "מיותר", "עמוס"): where you stand in one line, the level to practise, and the button,
+  // which stays at the bottom however short the screen (docs/features/map-continue-zoom).
   return (
-    <div className="world-sheet-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()}>
+    <div className={`world-sheet-backdrop world-sheet-${phase}`} onClick={(e) => e.target === e.currentTarget && close()}>
       <div className="world-sheet" role="dialog" aria-modal="true" aria-labelledby="world-sheet-title">
-        <button type="button" className="world-sheet-close" aria-label="סגירה" onClick={onClose}>✕</button>
+        <button type="button" className="world-sheet-close" aria-label="סגירה" onClick={close}>✕</button>
         <div className="world-sheet-hero">
-          <img src={art[topic.level]} alt="" />
-          <span className="world-badge world-badge-big" aria-hidden="true">{topicGlyph(topic.title)}</span>
+          <img ref={heroRef} src={art[topic.level]} alt="" />
         </div>
         <h2 id="world-sheet-title">{topic.title}</h2>
-        <div className="world-sheet-stats">
-          <div>
-            <span className="world-stat-big">{LEVEL_NAMES[topic.level]}</span>
-            <span className="world-stat-label">הרמה שלך</span>
-          </div>
-          <div>
-            <span className="world-stat-big">{topic.score ?? "—"}</span>
-            <span className="world-stat-label">ציון בנושא</span>
-          </div>
-        </div>
+        <p className="world-sheet-sub">
+          {topic.score === null ? "השיעור הראשון מחכה לך" : <>ציון <b>{topic.score}</b></>}
+        </p>
 
-        <h3>הבניינים של השיעור</h3>
-        <div className="world-levels" role="radiogroup" aria-label="באיזו רמה מתרגלים?">
+        <h3 id="world-levels-title">באיזו רמה?</h3>
+        <div className="world-levels" role="radiogroup" aria-labelledby="world-levels-title">
           {([0, 1, 2] as LevelIndex[]).map((l) => {
             const open = l <= topic.reached;
             return (
               <label key={l} className={`world-level${open ? "" : " world-level-locked"}${chosen === l ? " world-level-on" : ""}`}>
-                <input type="radio" name="world-level" checked={chosen === l} disabled={!open} onChange={() => setChosen(l)} aria-label={open ? `רמה ${LEVEL_NAMES[l]}` : `רמה ${LEVEL_NAMES[l]}, נעולה`} />
+                <input type="radio" name="world-level" checked={chosen === l} disabled={!open} onChange={() => setChosen(l)} aria-label={open ? `רמה ${LEVEL_NAMES[l]}${l === topic.level ? ", הרמה שלך" : ""}` : `רמה ${LEVEL_NAMES[l]}, נעולה`} />
                 <img src={art[l]} alt="" />
                 <span>{LEVEL_NAMES[l]}</span>
-                <span className="world-level-mark" aria-hidden="true">{!open ? "🔒" : l === topic.level ? "הרמה שלך" : "✓"}</span>
+                <span className="world-level-mark" aria-hidden="true">{!open ? "🔒" : l === topic.level ? "הרמה שלך" : ""}</span>
               </label>
             );
           })}
         </div>
 
-        <h3>השיעורים האחרונים</h3>
-        {topic.lessons.length === 0 ? (
-          <p className="world-empty">עוד לא היו שיעורים כאן. השיעור הראשון מחכה!</p>
-        ) : (
-          <ul className="world-history">
-            {topic.lessons.slice(0, 5).map((s, i) => (
-              <li key={i}>
-                <span>{fmt(s.at)}</span>
-                <span>{s.level !== null ? `רמה ${LEVEL_NAMES[s.level]}` : ""}</span>
-                <span className="world-history-score">{s.score}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-
-        <button type="button" className="world-start" onClick={() => onStart(chosen)}>
-          {`נכנסים לשיעור · רמה ${LEVEL_NAMES[chosen]}`}
-        </button>
+        <div className="world-sheet-dock">
+          <button type="button" className="world-start" onClick={() => onStart(chosen)}>
+            {`נכנסים לשיעור · רמה ${LEVEL_NAMES[chosen]}`}
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -196,6 +279,10 @@ function SchoolInside({ topic, onClose, onStart, art }: { topic: WorldTopic; onC
 
 export function SchoolWorld({ name, gradeId, gradeLabel, corner, topics, onStart, celebrate, showProfessor = true }: SchoolWorldProps) {
   const [openId, setOpenId] = useState<string | null>(null);
+  // Where the opened school's building was on screen: the sheet's picture flies in from there.
+  const [openFrom, setOpenFrom] = useState<DOMRect | null>(null);
+  // The opened school's building has left the map for the sheet (hidden on the map meanwhile).
+  const [lifted, setLifted] = useState(false);
   const [bubble, setBubble] = useState(true);
   // The school being zoomed into, and the point of the map the zoom grows from.
   const [zoom, setZoom] = useState<{ id: string; x: number; y: number; dx: number; dy: number } | null>(null);
@@ -209,11 +296,18 @@ export function SchoolWorld({ name, gradeId, gradeLabel, corner, topics, onStart
     zoomTimer.current = window.setTimeout(() => setZoom(null), 1500);
   };
 
-  /** Zoom into the school, then open its sheet — or, half-way, go straight back into its lesson. */
+  /**
+   * A school opens its sheet, its building flying up into it. Half-way, there is no sheet: the map zooms
+   * into the school and fades out, and the lesson opens where it stopped.
+   */
   function enter(t: WorldTopic, el: HTMLElement) {
-    if (zoom) return;
+    if (zoom || openId) return;
+    if (!t.inProgress) {
+      setOpenFrom(el.querySelector(".world-art")?.getBoundingClientRect() ?? null);
+      setOpenId(t.id);
+      return;
+    }
     const go = () => {
-      if (!t.inProgress) return setOpenId(t.id);
       onStart(t.id, null);
       unzoomLater();
     };
@@ -222,7 +316,7 @@ export function SchoolWorld({ name, gradeId, gradeLabel, corner, topics, onStart
     const m = map.getBoundingClientRect();
     const art = (el.querySelector(".world-school-art") ?? el).getBoundingClientRect();
     const cx = art.left + art.width / 2, cy = art.top + art.height / 2;
-    // Grow from the school's centre while moving it to the middle of the screen, where the sheet's picture will be.
+    // Grow from the school's centre while moving it to the middle of the screen.
     setZoom({ id: t.id, x: cx - m.left, y: cy - m.top, dx: window.innerWidth / 2 - cx, dy: window.innerHeight * 0.3 - cy });
     zoomTimer.current = window.setTimeout(go, ZOOM_MS);
   }
@@ -231,9 +325,16 @@ export function SchoolWorld({ name, gradeId, gradeLabel, corner, topics, onStart
 
   // The map starts at the bottom, where the first topic is (Revision 2, R3) — unless an upgrade is shown.
   useLayoutEffect(() => {
-    if (!celebrate) window.scrollTo(0, document.documentElement.scrollHeight);
+    if (celebrate) return;
+    const toBottom = () => window.scrollTo(0, document.documentElement.scrollHeight);
+    toBottom();
+    // Safari lays the page out once more after the first paint (fonts, pictures): the first scroll
+    // stopped short and the professor's bubble covered the first school. Scroll again once it settles.
+    const f = requestAnimationFrame(() => requestAnimationFrame(toBottom));
+    const t = window.setTimeout(toBottom, 400);
+    return () => { cancelAnimationFrame(f); window.clearTimeout(t); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gradeId, topics.length]);
+  }, [gradeId, topics.length, showProfessor]); // the professor's room at the bottom changes the height
 
   // An upgrade is shown where it happens: bring that school into view.
   useEffect(() => {
@@ -281,6 +382,7 @@ export function SchoolWorld({ name, gradeId, gradeLabel, corner, topics, onStart
             row={topics.length - 1 - i}
             onOpen={(el) => enter(t, el)}
             zooming={zoom?.id === t.id}
+            lifted={lifted && openId === t.id}
             art={artOf(gradeId)}
             upgrading={celebrate && celebrate.topicId === t.id ? { from: celebrate.from } : null}
           />
@@ -304,15 +406,10 @@ export function SchoolWorld({ name, gradeId, gradeLabel, corner, topics, onStart
         <SchoolInside
           topic={open}
           art={artOf(gradeId)}
-          onClose={() => {
-            setOpenId(null);
-            setZoom(null); // the map zooms back out behind the closing sheet
-          }}
-          onStart={(l) => {
-            setOpenId(null);
-            onStart(open.id, l);
-            unzoomLater();
-          }}
+          from={openFrom}
+          onLift={setLifted}
+          onClosed={() => setOpenId(null)}
+          onStart={(l) => onStart(open.id, l)}
         />
       )}
     </div>

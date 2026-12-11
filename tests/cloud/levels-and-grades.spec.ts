@@ -96,11 +96,10 @@ test('M1: level and score are kept per grade and topic — another grade is unto
   for (const c of await kid.locator('.world-school:not([disabled])').all()) await expect(c).toContainText('מחכה לך');
 });
 
-test('M2: a topic never practised shows "רמה קלה" and "מחכה לך" (school-world wording), no stars and no 0', async ({ browser }) => {
+test('M2: a topic never practised shows only "מחכה לך" (map-continue-zoom: no level before the first lesson), no stars and no 0', async ({ browser }) => {
   const { kid } = await linkedKid(browser);
   const c = card(kid, PLUS100.title);
-  await expect(c).toContainText('רמה קלה');
-  await expect(c).toContainText('מחכה לך');
+  await expect(c.locator('.world-plate-sub')).toHaveText('מחכה לך');
   await expect(c).not.toContainText('⭐');
   await expect(c).not.toContainText('ציון 0');
 });

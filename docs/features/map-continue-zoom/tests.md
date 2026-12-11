@@ -9,4 +9,4 @@
 `PAYWALL=0 npx playwright test -c playwright.cloud.config.ts --workers=1 map-continue-zoom school-world levels-and-grades`
 
 ## Status
-2026-12-11: 36/36.
+2026-12-11: 37/37 (map-continue-zoom, school-world, levels-and-grades). The full local run was stopped because the machine ran low on memory; CI runs the whole suite.

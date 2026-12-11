@@ -69,6 +69,7 @@ export function topicGlyph(title: string): string {
     [/חיבור וחיסור/, "±"],
     [/חיבור/, "+"],
     [/חיסור/, "−"],
+    [/כפל וחילוק/, "×÷"],
     [/כפל|חילוק/, "×"],
     [/שעון|זמן/, "🕐"],
     [/צורות|גופים|שטח|היקף/, "▲"],
@@ -87,6 +88,7 @@ export function topicGlyph(title: string): string {
     [/עשרות|יחידות/, "10"],
     [/מספרים/, "123"],
   ];
-  return rules.find(([re]) => re.test(title))?.[1] ?? "★";
+  // No glyph rather than a "★" that means nothing (UX review 2026-12-11).
+  return rules.find(([re]) => re.test(title))?.[1] ?? "";
 }
 

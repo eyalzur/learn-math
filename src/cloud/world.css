@@ -38,7 +38,7 @@
 }
 
 .world button { box-shadow: none !important; }
-.world:has(.world-professor) { padding-bottom: 200px; }
+.world:has(.world-professor) { padding-bottom: 270px; } /* the bubble never covers the first school */
 .world-school:focus-visible, .world-start:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
 /* ---- the avatar in the top-right corner and the dialogs behind it (docs/features/kids-profile-menu).
@@ -214,7 +214,7 @@
   animation-delay: calc(var(--i) * 70ms);
 }
 .world-school:disabled { cursor: default; }
-.world-school-art { position: relative; width: 150px; height: 150px; display: grid; place-items: end center; }
+.world-school-art { isolation: isolate; position: relative; width: 150px; height: 150px; display: grid; place-items: end center; }
 .world-school-art img { width: 150px; height: 150px; object-fit: contain; filter: drop-shadow(0 6px 6px rgba(63, 42, 79, 0.25)); transition: transform 0.15s; }
 .world-school:not(:disabled):hover .world-art,
 .world-school:not(:disabled):active .world-art { transform: translateY(-4px) scale(1.04); }
@@ -222,18 +222,19 @@
 
 .world-badge {
   position: absolute; top: 2px; right: 6px;
-  min-width: 46px; height: 46px; padding: 0 8px; border-radius: 23px; box-sizing: border-box;
+  min-width: 42px; height: 42px; padding: 0 8px; border-radius: 12px; box-sizing: border-box;
   display: grid; place-items: center;
-  background: var(--w-accent); border: 3px solid #fff; color: #fff;
-  font-family: Rubik, var(--heading); font-weight: 700; font-size: 1.45rem; line-height: 1; direction: ltr;
-  box-shadow: 0 3px 0 rgba(63, 42, 79, 0.2);
+  /* A cream sign like the plate, not a magenta circle: that read as a close/zoom button (UX review 2026-12-11). */
+  background: var(--w-plate); border: 2px solid var(--w-path-edge); color: var(--w-ink);
+  font-family: Rubik, var(--heading); font-weight: 700; font-size: 1.3rem; line-height: 1; direction: ltr;
+  box-shadow: 0 2px 0 var(--w-path-edge);
 }
 .world-plate {
   margin-top: -6px;
   display: flex; flex-direction: column; align-items: center;
   padding: 6px 12px; border-radius: 14px;
   background: var(--w-plate); box-shadow: 0 3px 0 var(--w-path-edge);
-  max-width: 172px;
+  max-width: 188px;
 }
 .world-plate-title { font-weight: 800; font-size: 1rem; line-height: 1.2; text-align: center; }
 .world-plate-sub { font-size: 0.82rem; font-weight: 700; }
@@ -242,36 +243,51 @@
 .level-tone-2 { color: var(--w-hard); }
 .world-school-soon .world-plate-sub, .world-school-locked .world-plate-sub { color: #6b5b78; }
 
-/* A lesson left half-way (docs/features/map-continue-zoom): a ▶ flag over the building says one tap
-   goes straight back into it. It bobs gently so the eye finds it on a long map. */
-.world-resume-flag {
-  position: absolute; top: 8px; left: 4px; z-index: 1;
-  display: inline-flex; align-items: center; gap: 5px;
-  min-height: 34px; padding: 4px 12px 4px 10px; box-sizing: border-box; border-radius: 17px;
-  background: var(--w-accent); border: 3px solid #fff; color: #fff;
-  font-size: 0.95rem; font-weight: 900; line-height: 1;
-  box-shadow: 0 3px 0 rgba(63, 42, 79, 0.25);
-  animation: world-flag-bob 1.6s ease-in-out infinite;
+/* A lesson left half-way (docs/features/map-continue-zoom): one signal, on the sign — it turns pink,
+   says "▶ ממשיכים משאלה 4", and shows how far the lesson got; a soft glow under the building says
+   "you are here". A tap goes straight back into the lesson. */
+.world-school-halfway .world-plate { background: var(--w-accent); color: #fff; box-shadow: 0 3px 0 #8c1a57; gap: 3px; padding-bottom: 8px; }
+.world-plate-resume { display: inline-flex; align-items: center; gap: 5px; color: #fff; }
+.world-resume-play { font-size: 0.7rem; direction: ltr; }
+.world-plate-bar { width: 100%; min-width: 110px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.35); overflow: hidden; }
+.world-plate-bar > span { display: block; height: 100%; border-radius: 3px; background: #fff; }
+.world-here {
+  position: absolute; left: 50%; bottom: 4px; width: 170px; height: 56px; margin-left: -85px; z-index: -1;
+  border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 236, 160, 0.95), rgba(255, 236, 160, 0));
+  animation: world-here 2.2s ease-in-out infinite;
 }
-.world-resume-play { font-size: 0.75rem; direction: ltr; }
-.world-school-halfway .world-plate { box-shadow: 0 0 0 3px var(--w-accent), 0 3px 0 var(--w-path-edge); }
-.world-school-halfway .world-plate-sub { color: var(--w-accent); }
-@keyframes world-flag-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes world-here { 0%, 100% { opacity: 0.55; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.06); } }
 
-/* Entering a school: the map zooms into it, the other schools and the professor fade, and then its
-   sheet slides up (or its lesson opens). Closing the sheet zooms back out. */
+/* Opening a school: its building flies from the map into the sheet's picture (a copy, .world-ghost, over
+   everything) while the sheet wipes up from the bottom and the map dims; closing is the reverse. The sheet's
+   content never moves while it opens, so the building lands exactly on its picture. */
+.world-ghost { position: fixed; z-index: 60; object-fit: contain; transform-origin: 0 0; pointer-events: none; filter: drop-shadow(0 8px 8px rgba(63, 42, 79, 0.3)); }
+.world-school-lifted .world-art { visibility: hidden; }
+.world-sheet-in .world-sheet-hero img, .world-sheet-out .world-sheet-hero img { visibility: hidden; }
+/* While the map scrolls to the school, the sheet is laid out but unseen, and nothing is dimmed yet. */
+.world-sheet-backdrop.world-sheet-measure { background: transparent; pointer-events: none; animation: none; }
+.world-sheet-measure .world-sheet { visibility: hidden; animation: none; }
+.world-sheet-backdrop:not(.world-sheet-measure) { animation: world-dim-in 380ms ease-out both; }
+.world-sheet-backdrop.world-sheet-out { animation: world-dim-out 380ms ease-in both; }
+.world-sheet-in .world-sheet, .world-sheet-open .world-sheet { animation: world-wipe-up 380ms cubic-bezier(0.2, 0, 0, 1) both; }
+.world-sheet-out .world-sheet { animation: world-wipe-down 340ms cubic-bezier(0.4, 0, 1, 1) both; }
+@keyframes world-dim-in { from { background-color: rgba(40, 20, 55, 0); } }
+@keyframes world-dim-out { to { background-color: rgba(40, 20, 55, 0); } }
+@keyframes world-wipe-up { from { clip-path: inset(100% 0 0 0 round 28px 28px 0 0); } to { clip-path: inset(0 0 0 0 round 28px 28px 0 0); } }
+@keyframes world-wipe-down { from { clip-path: inset(0 0 0 0 round 28px 28px 0 0); } to { clip-path: inset(100% 0 0 0 round 28px 28px 0 0); } }
+
+/* A half-way school: the map zooms into it and fades out, and the lesson opens where it stopped. */
 .world-map { transition: transform 420ms cubic-bezier(0.5, 0, 0.75, 0), opacity 420ms ease-in; }
+.world-map-zoom { opacity: 0; }
 .world-map-zoom .world-school:not(.world-school-zoom),
 .world-map-zoom .world-path { opacity: 0; transition: opacity 260ms ease-out; }
 .world-school, .world-path { transition: opacity 260ms ease-out 80ms; }
-.world-map-zoom .world-school-zoom .world-plate,
-.world-map-zoom .world-school-zoom .world-badge,
-.world-map-zoom .world-school-zoom .world-resume-flag { opacity: 0; transition: opacity 160ms; }
 .world-professor { transition: opacity 200ms, transform 200ms; }
 .world-professor-away { opacity: 0; transform: translateY(30px); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
-  .world-resume-flag { animation: none; }
+  .world-here { animation: none; opacity: 0.8; }
   .world-map, .world-school, .world-path, .world-professor { transition: none; }
+  .world-sheet-backdrop, .world-sheet-backdrop .world-sheet { animation: none !important; }
 }
 
 /* Upgrade: the old building sinks away, the new one pops up with sparkles. */
@@ -315,38 +331,42 @@
 /* Inside a school: a sheet from the bottom. */
 .world-sheet-backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(40, 20, 55, 0.5); display: flex; align-items: flex-end; justify-content: center; }
 .world-sheet {
-  position: relative; width: min(100%, 480px); max-height: 92dvh; overflow-y: auto;
+  position: relative; width: min(100%, 480px); max-height: 92dvh; overflow-y: auto; box-sizing: border-box;
   background: var(--w-plate); border-radius: 28px 28px 0 0;
-  padding: 0 18px calc(18px + env(safe-area-inset-bottom, 0px));
-  animation: world-slide 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-  display: flex; flex-direction: column; gap: 10px;
+  padding: 0 18px;
+  display: flex; flex-direction: column; gap: 8px;
 }
-.world-sheet-close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff; color: var(--w-ink); font-size: 1.1rem; cursor: pointer; box-shadow: none !important; z-index: 2; display: grid; place-items: center; }
-.world-sheet-hero { position: relative; margin: 0 -18px; height: 190px; display: grid; place-items: end center; background: var(--bg-art) center 30% / 116% auto; border-radius: 28px 28px 0 0; }
-.world-sheet-hero img { width: 180px; height: 180px; object-fit: contain; margin-bottom: -14px; filter: drop-shadow(0 8px 8px rgba(63, 42, 79, 0.3)); }
-.world-badge-big { top: 14px; right: auto; left: 18px; z-index: 1; }
-.world-sheet h2 { margin: 12px 0 0; text-align: center; font-size: 1.5rem; }
-.world-sheet h3 { margin: 6px 0 0; font-size: 1rem; }
-.world-sheet-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.world-sheet-stats > div { display: flex; flex-direction: column; align-items: center; padding: 10px; border-radius: 16px; background: #fff; box-shadow: 0 2px 0 var(--w-path-edge); }
-.world-stat-big { font-size: 1.7rem; font-weight: 800; }
-.world-stat-label { font-size: 0.85rem; font-weight: 700; color: #6b5b78; }
+/* A circle whatever the global button padding/min-width says (it rendered as an oval on iOS). */
+.world .world-sheet-close {
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  width: 44px; height: 44px; min-width: 0; padding: 0; aspect-ratio: 1; border-radius: 50%; border: 0;
+  display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.92); color: var(--w-ink); font-size: 1.1rem; line-height: 1; cursor: pointer;
+}
+.world-sheet-hero { position: relative; margin: 0 -18px; height: 150px; flex: none; display: grid; place-items: end center; background: var(--bg-art) center 30% / 116% auto; border-radius: 28px 28px 0 0; }
+.world-sheet-hero img { width: 150px; height: 150px; object-fit: contain; margin-bottom: -12px; filter: drop-shadow(0 8px 8px rgba(63, 42, 79, 0.3)); }
+.world-sheet h2 { margin: 14px 0 0; text-align: center; font-size: 1.5rem; line-height: 1.2; }
+.world-sheet-sub { margin: 0; text-align: center; font-size: 1rem; font-weight: 700; color: #5c4a6b; }
+.world-sheet-sub b { color: var(--w-accent); font-size: 1.15rem; }
+.world-sheet h3 { margin: 10px 0 0; font-size: 1rem; text-align: center; }
 .world-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.world-level { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border-radius: 16px; background: #fff; border: 3px solid transparent; cursor: pointer; font-weight: 800; }
+.world-level { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 44px; padding: 8px 4px; border-radius: 16px; background: #fff; border: 3px solid transparent; cursor: pointer; font-weight: 800; }
 .world-level input { position: absolute; opacity: 0; pointer-events: none; }
-.world-level img { width: 70px; height: 70px; object-fit: contain; }
+.world-level img { width: 60px; height: 60px; object-fit: contain; }
 .world-level-on { border-color: var(--w-accent); }
-.world-level-locked { cursor: default; }
+.world-level-locked { cursor: default; color: #6b5b78; }
 .world-level-locked img { filter: grayscale(1) opacity(0.45); }
-.world-level-mark { font-size: 0.75rem; color: #6b5b78; }
+.world-level-mark { min-height: 1.2em; font-size: 0.875rem; font-weight: 700; color: #5c4a6b; }
 .world-level:focus-within { outline: 3px solid var(--w-accent); outline-offset: 2px; }
-.world-history { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.world-history li { display: grid; grid-template-columns: 4em 1fr auto; align-items: center; padding: 8px 12px; border-radius: 12px; background: #fff; font-weight: 700; }
-.world-history-score { font-size: 1.2rem; font-weight: 800; color: var(--w-accent); }
-.world-empty { margin: 0; color: #6b5b78; font-weight: 700; }
+/* The one action stays at the bottom of the sheet, on every screen height — like "הבא" in practice. */
+.world-sheet-dock {
+  position: sticky; bottom: 0; z-index: 1; margin: 4px -18px 0;
+  padding: 10px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(transparent, var(--w-plate) 12px);
+}
 .world .world-start {
-  margin-top: 6px; min-height: 56px; border: 0; border-radius: 18px;
-  background: var(--w-accent); color: #fff; font: inherit; font-size: 1rem; font-weight: 800; cursor: pointer;
+  width: 100%; min-height: 56px; border: 0; border-radius: 18px;
+  background: var(--w-accent); color: #fff; font: inherit; font-size: 1.05rem; font-weight: 800; cursor: pointer;
   box-shadow: 0 5px 0 #8c1a57 !important;
 }
 .world .world-start:active { transform: translateY(3px); box-shadow: 0 2px 0 #8c1a57 !important; }
