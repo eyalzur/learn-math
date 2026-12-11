@@ -34,12 +34,12 @@ async function calls(kid: Page) {
   };
 }
 
-test('M1: every topic of the grade is a school on the path, with a sign: name and "רמה קלה · עוד לא ביקרת"', async ({ browser }) => {
+test('M1: every topic of the grade is a school on the path, with a sign: name and "מחכה לך"', async ({ browser }) => {
   const kid = await linkedKid(browser);
   const titles = gradeById('2').topicSets.map((t) => t.title);
   await expect(kid.locator('.world-school')).toHaveCount(titles.length);
   for (const t of gradeById('2').topicSets.filter((x) => x.reviewed)) {
-    await expect(school(kid, t.title)).toContainText('רמה קלה · עוד לא ביקרת');
+    await expect(school(kid, t.title).locator('.world-plate-sub')).toHaveText('מחכה לך');
   }
   await expect(kid.locator('.world-path')).toBeVisible();
   await expect(kid.getByText('מה נתרגל היום?')).toHaveCount(0);
@@ -60,7 +60,7 @@ test('M1/M2: the building follows the grade\'s style and the level; the sign sho
   }
 });
 
-test('M3: inside a school — level, topic score, the three buildings, the latest lessons, and the start button', async ({ browser }) => {
+test('M3: inside a school — topic score, the three levels, and the start button; no lesson history (map-continue-zoom)', async ({ browser }) => {
   const kid = await linkedKid(browser);
   const c = await calls(kid);
   await c.play(PLUS100.id, 6);
@@ -68,22 +68,27 @@ test('M3: inside a school — level, topic score, the three buildings, the lates
   await kid.reload();
   await school(kid, PLUS100.title).click();
   const sheet = kid.getByRole('dialog', { name: PLUS100.title });
-  await expect(sheet.getByText('הרמה שלך').first()).toBeVisible();
-  await expect(sheet.getByText('ציון בנושא')).toBeVisible();
-  await expect(sheet.locator('.world-stat-big').nth(1)).toHaveText('70');
-  await expect(sheet.getByText('הבניינים של השיעור')).toBeVisible();
+  await expect(sheet.locator('.world-sheet-sub')).toHaveText('ציון 70');
+  await expect(sheet.getByRole('radiogroup', { name: 'באיזו רמה?' })).toBeVisible();
   await expect(sheet.getByRole('radio')).toHaveCount(3);
-  await expect(sheet.locator('.world-history li')).toHaveCount(2);
-  await expect(sheet.locator('.world-history li').first()).toContainText('80');
-  await expect(sheet.locator('.world-history li').first()).toContainText('רמה קלה');
+  await expect(sheet.getByRole('radio', { name: 'רמה בינונית, הרמה שלך' })).toBeChecked();
+  await expect(sheet.getByText('השיעורים האחרונים')).toHaveCount(0);
   await sheet.getByRole('button', { name: 'נכנסים לשיעור · רמה בינונית' }).click();
-  await expect(kid.getByText('שאלה 1 מתוך 10')).toBeVisible();
+  await expect(kid.locator('.progress')).toHaveText('שאלה 1 מתוך 10');
 });
 
-test('M3: a school never visited says so inside', async ({ browser }) => {
+test('M3: a school never visited says the first lesson is waiting', async ({ browser }) => {
   const kid = await linkedKid(browser);
   await school(kid, PLUS100.title).click();
-  await expect(kid.getByText('עוד לא היו שיעורים כאן. השיעור הראשון מחכה!')).toBeVisible();
+  await expect(kid.getByRole('dialog').locator('.world-sheet-sub')).toHaveText('השיעור הראשון מחכה לך');
+});
+
+test('M3: the start button is on screen without scrolling, also on a short phone', async ({ browser }) => {
+  const kid = await linkedKid(browser);
+  await kid.setViewportSize({ width: 390, height: 600 });
+  await school(kid, PLUS100.title).click();
+  const btn = kid.getByRole('button', { name: /^נכנסים לשיעור/ });
+  await expect(btn).toBeInViewport({ ratio: 1 });
 });
 
 test('M3: a lesson left half-way resumes straight from the school, without opening it', async ({ browser }) => {
@@ -93,7 +98,9 @@ test('M3: a lesson left half-way resumes straight from the school, without openi
   await c.answer(s.sessionId, true);
   await kid.reload();
   await school(kid, PLUS100.title).click();
-  await expect(kid.getByText('שאלה 2 מתוך 10')).toBeVisible();
+  // The map itself now says "שאלה 2 מתוך 10" too (docs/features/map-continue-zoom): wait for it to go first.
+  await expect(kid.locator('.world')).toHaveCount(0);
+  await expect(kid.locator('.progress')).toHaveText('שאלה 2 מתוך 10');
 });
 
 test('M4: the professor points at the school closest to growing; a tap hides and shows the bubble', async ({ browser }) => {
@@ -110,7 +117,7 @@ test('M4: the professor points at the school closest to growing; a tap hides and
 
 test('M4: with nothing practised the professor suggests a school not visited yet', async ({ browser }) => {
   const kid = await linkedKid(browser);
-  await expect(kid.locator('.world-bubble')).toHaveText(/^שלום נועם! יש שיעור שעוד לא ביקרת בו: .+\. נציץ פנימה\?$/);
+  await expect(kid.locator('.world-bubble')).toHaveText(/^שלום נועם! ".+" מחכה לך\. נציץ פנימה\?$/);
 });
 
 test('M5: after a lesson that raised the level, back on the map the school upgrades and the professor cheers', async ({ browser }) => {

@@ -115,3 +115,4 @@ architecture, implementation notes, and tests.
 | משוואות: "משני הצדדים", לא "מעבירים לצד השני" | 🟢 done — מוזג ל-main | [status](./equations-both-sides/status.md) |
 | הגדרה: דוגמאות בהסבר | 🟢 done — מוזג ל-main | [status](./analogy-setting/status.md) |
 | תרגול וסיום שיעור — עיצוב חדש | 🟢 done — מוזג ל-main | [status](./kids-practice-result-design/status.md) |
+| מפה: "ממשיכים", "מחכה לך", זום לתוך בית | 🟢 done — מוזג ל-main | [status](./map-continue-zoom/status.md) |
