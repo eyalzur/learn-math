@@ -9,6 +9,6 @@
 - [x] Implementation — developer — 2026-12-11
 - [x] Tests — qa — 2026-12-11
 
-**Current phase:** tests — ממתין ל-PR
+**Current phase:** done — מוזג ל-`main`
 **Branch:** `feature/map-continue-zoom`
-**PR:** https://github.com/eyalzur/learn-math/pull/166
+**PR:** https://github.com/eyalzur/learn-math/pull/166 — מוזג 2026-12-11
