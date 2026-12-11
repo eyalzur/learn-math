@@ -61,8 +61,23 @@ export const ZOOM_MS = 420;
 const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** How long the building flies between the map and the sheet, and the sheet opens or closes. */
-const FLY_MS = 380;
-const EASE = "cubic-bezier(0.2, 0, 0, 1)";
+// Gentle and a little bouncy, not linear (user, 2026-12-11: "באונס כזה, שיהיה נעים לעין... עדין").
+const FLY_MS = 760;
+
+/** A soft spring as a CSS `linear()` curve: about 7% past the target, one small swing back, settles. */
+const SPRING = (() => {
+  const zeta = 0.62, w = 11; // damping, stiffness — tuned for one gentle overshoot within FLY_MS
+  const wd = w * Math.sqrt(1 - zeta * zeta);
+  const pts: string[] = [];
+  for (let i = 0; i <= 40; i++) {
+    const t = i / 40;
+    const y = 1 - Math.exp(-zeta * w * t) * (Math.cos(wd * t) + ((zeta * w) / wd) * Math.sin(wd * t));
+    pts.push((i === 40 ? 1 : y).toFixed(4));
+  }
+  return `linear(${pts.join(", ")})`;
+})();
+/** Browsers without `linear()` get a close overshooting curve instead. */
+const EASE = typeof CSS !== "undefined" && CSS.supports?.("animation-timing-function", "linear(0, 1)") ? SPRING : "cubic-bezier(0.34, 1.32, 0.64, 1)";
 
 /**
  * The building flies from one place on screen to another (a shared-element transition): a copy of its
@@ -169,7 +184,7 @@ function School({ topic, index, row, onOpen, upgrading, zooming, lifted, art: se
 function scrollPage(top: number): Promise<void> {
   const start = window.scrollY, d = top - start;
   if (Math.abs(d) < 2) return Promise.resolve();
-  const ms = Math.min(520, 240 + Math.abs(d) * 0.35);
+  const ms = Math.min(900, 420 + Math.abs(d) * 0.5); // unhurried
   return new Promise((done) => {
     const t0 = performance.now();
     const step = (now: number) => {

@@ -267,10 +267,10 @@
 /* While the map scrolls to the school, the sheet is laid out but unseen, and nothing is dimmed yet. */
 .world-sheet-backdrop.world-sheet-measure { background: transparent; pointer-events: none; animation: none; }
 .world-sheet-measure .world-sheet { visibility: hidden; animation: none; }
-.world-sheet-backdrop:not(.world-sheet-measure) { animation: world-dim-in 380ms ease-out both; }
-.world-sheet-backdrop.world-sheet-out { animation: world-dim-out 380ms ease-in both; }
-.world-sheet-in .world-sheet, .world-sheet-open .world-sheet { animation: world-wipe-up 380ms cubic-bezier(0.2, 0, 0, 1) both; }
-.world-sheet-out .world-sheet { animation: world-wipe-down 340ms cubic-bezier(0.4, 0, 1, 1) both; }
+.world-sheet-backdrop:not(.world-sheet-measure) { animation: world-dim-in 600ms ease-out both; }
+.world-sheet-backdrop.world-sheet-out { animation: world-dim-out 560ms ease-in-out both; }
+.world-sheet-in .world-sheet, .world-sheet-open .world-sheet { animation: world-wipe-up 640ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.world-sheet-out .world-sheet { animation: world-wipe-down 520ms cubic-bezier(0.55, 0, 0.45, 1) both; }
 @keyframes world-dim-in { from { background-color: rgba(40, 20, 55, 0); } }
 @keyframes world-dim-out { to { background-color: rgba(40, 20, 55, 0); } }
 @keyframes world-wipe-up { from { clip-path: inset(100% 0 0 0 round 28px 28px 0 0); } to { clip-path: inset(0 0 0 0 round 28px 28px 0 0); } }
