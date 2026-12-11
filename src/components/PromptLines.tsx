@@ -11,7 +11,8 @@ import { useNikud } from "./nikudContext";
 export function PromptLines({ text }: { text: string }) {
   const nikud = useNikud();
   const segs = promptSegments(nikud(text));
-  const isFormula = (i: number) => segs[i]?.kind === "math" && segs[i].value.includes("=");
+  // Only algebra (an "=" with x or y): "∡A = 50°" or "AB = 5" read fine inside the sentence.
+  const isFormula = (i: number) => segs[i]?.kind === "math" && segs[i].value.includes("=") && /[xy]/.test(segs[i].value);
   if (!segs.some((_, i) => isFormula(i))) {
     return <>{segs.map((s, i) => <span key={i} className={s.kind === "math" ? "prompt-math" : undefined}>{s.value}</span>)}</>;
   }
