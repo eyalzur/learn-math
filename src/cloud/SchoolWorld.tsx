@@ -62,43 +62,17 @@ export interface SchoolWorldProps {
 export const ZOOM_MS = 420;
 const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** How long the building flies between the map and the sheet, and the sheet opens or closes. */
-// Gentle and a little bouncy, not linear (user, 2026-12-11: "באונס כזה, שיהיה נעים לעין... עדין").
-const FLY_MS = 760;
-
-/** A soft spring as a CSS `linear()` curve: about 7% past the target, one small swing back, settles. */
-const SPRING = (() => {
-  const zeta = 0.62, w = 11; // damping, stiffness — tuned for one gentle overshoot within FLY_MS
-  const wd = w * Math.sqrt(1 - zeta * zeta);
-  const pts: string[] = [];
-  for (let i = 0; i <= 40; i++) {
-    const t = i / 40;
-    const y = 1 - Math.exp(-zeta * w * t) * (Math.cos(wd * t) + ((zeta * w) / wd) * Math.sin(wd * t));
-    pts.push((i === 40 ? 1 : y).toFixed(4));
-  }
-  return `linear(${pts.join(", ")})`;
-})();
-/** Browsers without `linear()` get a close overshooting curve instead. */
-const EASE = typeof CSS !== "undefined" && CSS.supports?.("animation-timing-function", "linear(0, 1)") ? SPRING : "cubic-bezier(0.34, 1.32, 0.64, 1)";
-
 /**
- * The building flies from one place on screen to another (a shared-element transition): a copy of its
- * picture is laid over everything at `to`, and moved there from `from`. Same picture, same size on the
- * map and in the sheet, so it only moves — no scaling, no blur, no jump.
+ * Opening a school's sheet is a soft fade (owner's pick of five, 2026-12-11, docs/features/school-open-motion):
+ * the map scrolls gently to the school, then fades back while the sheet appears in place, rising a little.
+ * No overshoot, nothing flies (user: "הכל הרגיש כזה קופץ... הכל בעדינות").
  */
-function fly(src: string, from: DOMRect, to: DOMRect): Promise<void> {
-  const g = document.createElement("img");
-  g.src = src;
-  g.alt = "";
-  g.className = "world-ghost";
-  Object.assign(g.style, { left: `${to.left}px`, top: `${to.top}px`, width: `${to.width}px`, height: `${to.height}px` });
-  document.body.appendChild(g);
-  const s = from.width / to.width;
-  const a = g.animate(
-    [{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${s})` }, { transform: "none" }],
-    { duration: FLY_MS, easing: EASE },
-  );
-  return a.finished.then(() => g.remove(), () => g.remove());
+const OUT = "cubic-bezier(0.2, 0, 0, 1)";
+const IN = "cubic-bezier(0.4, 0, 1, 1)";
+
+/** Plays one keyframe animation that holds its end state; resolves when done (or cancelled). */
+function run(el: Element | null | undefined, kf: Keyframe[], o: KeyframeAnimationOptions): Promise<void> {
+  return el ? el.animate(kf, { fill: "both", ...o }).finished.then(() => {}, () => {}) : Promise.resolve();
 }
 
 /** "שאלה 4 מתוך 10": the question an unfinished lesson goes back to. */
@@ -131,7 +105,7 @@ function professorLine(name: string, topics: WorldTopic[], celebrate: SchoolWorl
   return `שלום ${name}! לאיזה שיעור הולכים היום?`;
 }
 
-function School({ topic, index, row, onOpen, upgrading, zooming, lifted, art: set }: { topic: WorldTopic; index: number; row: number; onOpen: (el: HTMLElement) => void; upgrading: { from: LevelIndex } | null; zooming: boolean; lifted: boolean; art: Art }) {
+function School({ topic, index, row, onOpen, upgrading, zooming, art: set }: { topic: WorldTopic; index: number; row: number; onOpen: (el: HTMLElement) => void; upgrading: { from: LevelIndex } | null; zooming: boolean; art: Art }) {
   const halfway = topic.state === "open" && !!topic.inProgress;
   const art = topic.state === "open" ? set[topic.level] : locked;
   const label =
@@ -147,7 +121,7 @@ function School({ topic, index, row, onOpen, upgrading, zooming, lifted, art: se
   return (
     <button
       type="button"
-      className={`world-school world-school-${topic.state}${upgrading ? " world-upgrading" : ""}${halfway ? " world-school-halfway" : ""}${zooming ? " world-school-zoom" : ""}${lifted ? " world-school-lifted" : ""}`}
+      className={`world-school world-school-${topic.state}${upgrading ? " world-upgrading" : ""}${halfway ? " world-school-halfway" : ""}${zooming ? " world-school-zoom" : ""}`}
       data-topic={topic.id}
       style={{ left: `${xOf(index)}%`, top: 40 + row * ROW, ["--i" as string]: index }}
       onClick={(e) => onOpen(e.currentTarget)}
@@ -182,75 +156,69 @@ function School({ topic, index, row, onOpen, upgrading, zooming, lifted, art: se
   );
 }
 
-/** Scrolls the page to `top` over a fixed time (smooth scrolling has no duration to wait for). */
+/**
+ * Scrolls the page to `top`, then holds still for a moment so it reads as "scrolled, then opened".
+ * Sine ease-in-out: its top speed is about 1.6× the average, not 3× (a cubic felt like a lurch).
+ */
 function scrollPage(top: number): Promise<void> {
+  const hold = () => new Promise<void>((r) => window.setTimeout(r, 60));
   const start = window.scrollY, d = top - start;
-  if (Math.abs(d) < 2) return Promise.resolve();
-  const ms = Math.min(900, 420 + Math.abs(d) * 0.5); // unhurried
-  return new Promise((done) => {
+  if (Math.abs(d) < 24) return hold();
+  const ms = Math.max(360, Math.min(700, 300 + Math.abs(d) * 0.4));
+  return new Promise<void>((done) => {
     const t0 = performance.now();
     const step = (now: number) => {
       const k = Math.min(1, (now - t0) / ms);
-      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; // ease in-out
-      window.scrollTo(0, start + d * e);
+      window.scrollTo(0, start + d * (-(Math.cos(Math.PI * k) - 1) / 2));
       if (k < 1) requestAnimationFrame(step);
       else done();
     };
     requestAnimationFrame(step);
-  });
+  }).then(hold);
 }
 
-function SchoolInside({ topic, from, onLift, onClosed, onStart, art }: { topic: WorldTopic; from: DOMRect | null; onLift: (up: boolean) => void; onClosed: () => void; onStart: (l: LevelIndex) => void; art: Art }) {
+function SchoolInside({ topic, from, onClosed, onStart, art }: { topic: WorldTopic; from: DOMRect | null; onClosed: () => void; onStart: (l: LevelIndex) => void; art: Art }) {
   const [chosen, setChosen] = useState<LevelIndex>(topic.level);
-  const heroRef = useRef<HTMLImageElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const dimRef = useRef<HTMLDivElement>(null);
   const animated = !!from && !reducedMotion();
-  // measure: laid out unseen, to learn where the picture will be · in: opening · open · out: closing
-  const [phase, setPhase] = useState<"measure" | "in" | "open" | "out">(animated ? "measure" : "open");
+  // scroll: the map moves to the school, the sheet not shown yet · in: opening · open · out: closing
+  const [phase, setPhase] = useState<"scroll" | "in" | "open" | "out">(animated ? "scroll" : "open");
   const phaseRef = useRef(phase);
   phaseRef.current = phase;
 
-  // Opening (user, 2026-12-11): the map first scrolls until the building is level with the sheet's
-  // picture; then the sheet opens and the building only slides sideways into it. The lowest schools
-  // can't scroll that far, so they also rise the rest of the way.
+  // First the map scrolls the school to 40% of the screen (where it can), then the sheet fades in.
   useLayoutEffect(() => {
-    if (!animated || !from || !heroRef.current) {
-      onLift(true);
-      return;
-    }
-    const hero = heroRef.current.getBoundingClientRect();
-    const dy = from.top + from.height / 2 - (hero.top + hero.height / 2);
+    if (!animated || !from) return;
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    const before = window.scrollY;
-    void scrollPage(Math.max(0, Math.min(max, before + dy))).then(() => {
-      if (phaseRef.current !== "measure") return;
-      const moved = window.scrollY - before;
-      const start = new DOMRect(from.left, from.top - moved, from.width, from.height);
-      onLift(true);
+    void scrollPage(Math.max(0, Math.min(max, window.scrollY + from.top + from.height / 2 - window.innerHeight * 0.4))).then(() => {
+      if (phaseRef.current !== "scroll") return;
+      void Promise.all([
+        run(dimRef.current, [{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "linear" }),
+        run(sheetRef.current, [{ opacity: 0, transform: "translateY(16px) scale(0.98)" }, { opacity: 1, transform: "none" }], { duration: 320, delay: 80, easing: OUT }),
+      ]).then(() => setPhase((p) => (p === "in" ? "open" : p)));
       setPhase("in");
-      void fly(art[topic.level], start, heroRef.current?.getBoundingClientRect() ?? hero).then(() => setPhase((p) => (p === "in" ? "open" : p)));
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  /** Closing: the reverse — the sheet wipes down and the building flies back to its place on the map. */
-  const close = () => {
-    if (phaseRef.current === "out" || phaseRef.current === "measure") return;
+  /** Closing: the sheet fades out, sinking a little, and the map comes back. */
+  const close = async () => {
+    if (phaseRef.current === "out" || phaseRef.current === "scroll") return;
     setPhase("out");
-    const target = document.querySelector(`.world-school[data-topic="${CSS.escape(topic.id)}"] .world-art`)?.getBoundingClientRect();
-    if (reducedMotion() || !heroRef.current || !target) {
-      onLift(false);
-      return onClosed();
+    if (animated) {
+      await Promise.all([
+        run(sheetRef.current, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(8px)" }], { duration: 200, easing: IN }),
+        run(dimRef.current, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: "linear" }),
+      ]);
     }
-    void fly(art[topic.level], heroRef.current.getBoundingClientRect(), target).then(() => {
-      onLift(false);
-      onClosed();
-    });
+    onClosed();
   };
   const closeRef = useRef(close);
   closeRef.current = close;
 
   useEffect(() => {
-    const k = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
+    const k = (e: KeyboardEvent) => e.key === "Escape" && void closeRef.current();
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, []);
@@ -258,11 +226,12 @@ function SchoolInside({ topic, from, onLift, onClosed, onStart, art }: { topic: 
   // history "מיותר", "עמוס"): where you stand in one line, the level to practise, and the button,
   // which stays at the bottom however short the screen (docs/features/map-continue-zoom).
   return (
-    <div className={`world-sheet-backdrop world-sheet-${phase}`} onClick={(e) => e.target === e.currentTarget && close()}>
-      <div className="world-sheet" role="dialog" aria-modal="true" aria-labelledby="world-sheet-title">
-        <button type="button" className="world-sheet-close" aria-label="סגירה" onClick={close}>✕</button>
+    <div className={`world-sheet-backdrop world-sheet-${phase}`} onClick={(e) => (e.target === e.currentTarget || e.target === dimRef.current) && void close()}>
+      <div ref={dimRef} className="world-sheet-dim" />
+      <div ref={sheetRef} className="world-sheet" role="dialog" aria-modal="true" aria-labelledby="world-sheet-title">
+        <button type="button" className="world-sheet-close" aria-label="סגירה" onClick={() => void close()}>✕</button>
         <div className="world-sheet-hero">
-          <img ref={heroRef} src={art[topic.level]} alt="" />
+          <img src={art[topic.level]} alt="" />
         </div>
         <h2 id="world-sheet-title">{topic.title}</h2>
         <p className="world-sheet-sub">
@@ -296,10 +265,8 @@ function SchoolInside({ topic, from, onLift, onClosed, onStart, art }: { topic: 
 
 export function SchoolWorld({ name, gradeId, gradeLabel, onGradeSign, corner, topics, onStart, celebrate, showProfessor = true }: SchoolWorldProps) {
   const [openId, setOpenId] = useState<string | null>(null);
-  // Where the opened school's building was on screen: the sheet's picture flies in from there.
+  // Where the opened school was on screen: the map scrolls it into place before the sheet opens.
   const [openFrom, setOpenFrom] = useState<DOMRect | null>(null);
-  // The opened school's building has left the map for the sheet (hidden on the map meanwhile).
-  const [lifted, setLifted] = useState(false);
   const [bubble, setBubble] = useState(true);
   // The bubble says its line, then steps aside after 6 seconds so it never covers the map; a tap on the
   // professor brings it back (user, 2026-12-11). A tap before then cancels the timer.
@@ -321,7 +288,7 @@ export function SchoolWorld({ name, gradeId, gradeLabel, onGradeSign, corner, to
   };
 
   /**
-   * A school opens its sheet, its building flying up into it. Half-way, there is no sheet: the map zooms
+   * A school opens its sheet with a soft fade. Half-way, there is no sheet: the map zooms
    * into the school and fades out, and the lesson opens where it stopped.
    */
   function enter(t: WorldTopic, el: HTMLElement) {
@@ -413,7 +380,6 @@ export function SchoolWorld({ name, gradeId, gradeLabel, onGradeSign, corner, to
             row={topics.length - 1 - i}
             onOpen={(el) => enter(t, el)}
             zooming={zoom?.id === t.id}
-            lifted={lifted && openId === t.id}
             art={artOf(gradeId)}
             upgrading={celebrate && celebrate.topicId === t.id ? { from: celebrate.from } : null}
           />
@@ -441,7 +407,6 @@ export function SchoolWorld({ name, gradeId, gradeLabel, onGradeSign, corner, to
           topic={open}
           art={artOf(gradeId)}
           from={openFrom}
-          onLift={setLifted}
           onClosed={() => setOpenId(null)}
           onStart={(l) => onStart(open.id, l)}
         />
