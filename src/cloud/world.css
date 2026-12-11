@@ -260,23 +260,14 @@
 }
 @keyframes world-here { 0%, 100% { opacity: 0.55; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.06); } }
 
-/* Opening a school: its building flies from the map into the sheet's picture (a copy, .world-ghost, over
-   everything) while the sheet wipes up from the bottom and the map dims; closing is the reverse. The sheet's
-   content never moves while it opens, so the building lands exactly on its picture. */
+/* Opening a school (docs/features/school-open-motion): played from SchoolWorld.tsx with the Web Animations
+   API, one of five motions on trial. The dim is its own layer, so only its opacity animates. */
 .world-ghost { position: fixed; z-index: 60; object-fit: contain; transform-origin: 0 0; pointer-events: none; filter: drop-shadow(0 8px 8px rgba(63, 42, 79, 0.3)); }
 .world-school-lifted .world-art { visibility: hidden; }
-.world-sheet-in .world-sheet-hero img, .world-sheet-out .world-sheet-hero img { visibility: hidden; }
+.world-sheet-dim { position: absolute; inset: 0; background: rgba(40, 20, 55, 0.5); }
 /* While the map scrolls to the school, the sheet is laid out but unseen, and nothing is dimmed yet. */
-.world-sheet-backdrop.world-sheet-measure { background: transparent; pointer-events: none; animation: none; }
-.world-sheet-measure .world-sheet { visibility: hidden; animation: none; }
-.world-sheet-backdrop:not(.world-sheet-measure) { animation: world-dim-in 600ms ease-out both; }
-.world-sheet-backdrop.world-sheet-out { animation: world-dim-out 560ms ease-in-out both; }
-.world-sheet-in .world-sheet, .world-sheet-open .world-sheet { animation: world-wipe-up 640ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-.world-sheet-out .world-sheet { animation: world-wipe-down 520ms cubic-bezier(0.55, 0, 0.45, 1) both; }
-@keyframes world-dim-in { from { background-color: rgba(40, 20, 55, 0); } }
-@keyframes world-dim-out { to { background-color: rgba(40, 20, 55, 0); } }
-@keyframes world-wipe-up { from { clip-path: inset(100% 0 0 0 round 28px 28px 0 0); } to { clip-path: inset(0 0 0 0 round 28px 28px 0 0); } }
-@keyframes world-wipe-down { from { clip-path: inset(0 0 0 0 round 28px 28px 0 0); } to { clip-path: inset(100% 0 0 0 round 28px 28px 0 0); } }
+.world-sheet-backdrop.world-sheet-measure { pointer-events: none; }
+.world-sheet-measure .world-sheet, .world-sheet-measure .world-sheet-dim { visibility: hidden; }
 
 /* A half-way school: the map zooms into it and fades out, and the lesson opens where it stopped. */
 .world-map { transition: transform 420ms cubic-bezier(0.5, 0, 0.75, 0), opacity 420ms ease-in; }
@@ -289,7 +280,6 @@
 @media (prefers-reduced-motion: reduce) {
   .world-here { animation: none; opacity: 0.8; }
   .world-map, .world-school, .world-path, .world-professor { transition: none; }
-  .world-sheet-backdrop, .world-sheet-backdrop .world-sheet { animation: none !important; }
 }
 
 /* Upgrade: the old building sinks away, the new one pops up with sparkles. */
@@ -331,9 +321,9 @@
 }
 
 /* Inside a school: a sheet from the bottom. */
-.world-sheet-backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(40, 20, 55, 0.5); display: flex; align-items: flex-end; justify-content: center; }
+.world-sheet-backdrop { position: fixed; inset: 0; z-index: 20; display: flex; align-items: flex-end; justify-content: center; }
 .world-sheet {
-  position: relative; width: min(100%, 480px); max-height: 92dvh; overflow-y: auto; box-sizing: border-box;
+  position: relative; z-index: 1; width: min(100%, 480px); max-height: 92dvh; overflow-y: auto; box-sizing: border-box;
   background: var(--w-plate); border-radius: 28px 28px 0 0;
   padding: 0 18px;
   display: flex; flex-direction: column; gap: 8px;
