@@ -1,5 +1,6 @@
 import type { ExplainAnimation } from "./explainAnimation";
 import type { Frac, MoreAnimation } from "./moreAnim";
+import { solveEquation, solvedX } from "./equationSteps";
 
 /**
  * Explanation animations for the original grade-6 and grade-8 topics (fractions, decimals,
@@ -218,8 +219,11 @@ export function legacyAnimCandidates(q: Q): Cand[] {
 
   // ---------------------------------------------------------------- equations (grade 8) and linear functions
   const solve = (eq: string, title: string): Cand[] => {
-    const lines = solveLinear(eq, a);
-    return lines ? [steps(lines, title, { x: a })] : [];
+    const lines = solveEquation(eq.replace(/-(?=\d)/g, "−"));
+    if (!lines || Math.abs(solvedX(lines) - a) > 1e-9) return [];
+    const notes = lines.map((l, i) => (i === 0 ? title : l.label ? `${l.label}.` : i === lines.length - 1 ? ltr(l.math) : `מחשבים כל צד: ${ltr(l.math)}`));
+    const anim: MoreAnimation = { kind: "steps", lines: lines.map((l) => l.math), title, x: a, notes };
+    return [anim];
   };
   if ((m = p.match(/^(\d*)x ([+−]) (\d+) = (-?\d+)$/)) && m[2] === "+" && +m[4] > +m[3] && (m[1] ? +m[1] : 1) <= 6) {
     const c = m[1] ? +m[1] : 1;
@@ -445,41 +449,6 @@ export function legacyAnimCandidates(q: Q): Cand[] {
     return [steps([`${fmt(mid)} − ${fmt(mid)} × ${down} ÷ 100`, `${fmt(mid)} − ${fmt((mid * down) / 100)}`, fmt(a)], `אחרי ההתייקרות: ${ltr(`${n} + ${fmt((n * up) / 100)} = ${fmt(mid)}`)}. את ההוזלה מחשבים מהמחיר החדש.`)];
   }
   return [];
-}
-
-/** "4(x + 6) = 66", "5x + 12 = 2x + 30", "x − 2 = 1" solved line by line, or null when it is not that shape. */
-function solveLinear(eq: string, x: number): string[] | null {
-  const norm = eq.replace(/−/g, "-").replace(/\s+/g, "");
-  const [L, R] = norm.split("=");
-  if (!L || !R) return null;
-  // A side is a sum of terms: k(x ± b), ax, or a number.
-  const side = (s: string): [number, number] | null => {
-    const terms = s.match(/[+-]?(?:\d*\(x[+-]\d+\)|\d*x|\d+(?:\.\d+)?)/g) ?? [];
-    if (terms.join("") !== s) return null;
-    let ax = 0, c = 0;
-    for (const t of terms) {
-      let m = t.match(/^([+-]?\d*)\(x([+-]\d+)\)$/);
-      if (m) { const k = m[1] === "" || m[1] === "+" ? 1 : m[1] === "-" ? -1 : +m[1]; ax += k; c += k * +m[2]; continue; }
-      if ((m = t.match(/^([+-]?\d*)x$/))) { ax += m[1] === "" || m[1] === "+" ? 1 : m[1] === "-" ? -1 : +m[1]; continue; }
-      c += +t;
-    }
-    return [ax, c];
-  };
-  const l = side(L), r = side(R);
-  if (!l || !r) return null;
-  const A = l[0] - r[0], C = r[1] - l[1];
-  if (A === 0) return null;
-  const show = (n: number) => fmt(n).replace(/^-/, "−");
-  const ax = (k: number) => (k === 1 ? "x" : k === -1 ? "−x" : `${show(k)}x`);
-  const pretty = eq.replace(/-(?=\d)/g, "−").replace(/\s*=\s*/, " = ");
-  const lines = [pretty];
-  const hasParen = /\(/.test(L);
-  const expr = ([k, c]: [number, number]) => (k === 0 ? show(c) : c === 0 ? ax(k) : `${ax(k)} ${c < 0 ? "−" : "+"} ${show(Math.abs(c))}`);
-  if (hasParen) lines.push(`${expr(l)} = ${expr(r)}`);
-  if (r[0] !== 0 || l[1] !== 0) lines.push(`${ax(A)} = ${show(C)}`);
-  if (A !== 1) lines.push(`x = ${show(x)}`);
-  else if (lines[lines.length - 1] !== `x = ${show(x)}`) lines.push(`x = ${show(x)}`);
-  return lines;
 }
 
 /**
