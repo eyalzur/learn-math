@@ -122,7 +122,7 @@ test('M5: after a lesson that raised the level, back on the map the school upgra
   await school(kid, PLUS100.title).click(); // resumes at question 10
   await answerQuestion(kid, s.questions[9].answer);
   // docs/features/professor-corner AC4: the result card shows the professor's star jump, not an emoji.
-  await expect(kid.locator('.result-professor.prof-levelup')).toBeVisible();
+  await expect(kid.locator('.kr-professor.prof-levelup')).toBeVisible();
   await kid.getByRole('button', { name: 'חזרה לנושאים' }).click();
   const up = school(kid, PLUS100.title);
   await expect(up).toHaveClass(/world-upgrading/);

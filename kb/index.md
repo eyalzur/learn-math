@@ -5,8 +5,8 @@ description: "החלטות, מלכודות, כללי תוכן, תלמידים, �
 ---
 # לומדים חשבון — בסיס ידע
 
-* [decisions/](/decisions/index.md) (6) - החלטות מוצר שהמשתמש הכריע
-* [features/](/features/index.md) (97) - מה נבנה, למה, ובאיזה מצב
+* [decisions/](/decisions/index.md) (7) - החלטות מוצר שהמשתמש הכריע
+* [features/](/features/index.md) (102) - מה נבנה, למה, ובאיזה מצב
 * [glossary/](/glossary/index.md) (1) - מונחים — עברית מול קוד
 * [infra/](/infra/index.md) (5) - שרת, פריסה, CI, הגדרות
 * [process/](/process/index.md) (9) - איך עובדים כאן (pipeline, ריוויו, מיזוג)

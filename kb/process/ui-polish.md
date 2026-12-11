@@ -37,3 +37,6 @@ generated: {by: "claude/sonnet-5-5", at: "2026-11-27T22:00:00Z"}
 3. מתחילים מ-`app-designer` (נקודת הכניסה המשותפת), והוא מפעיל: `app-design-system` (עם ההוראה למעלה: להרחיב, לא להחליף), אחריו `motion-feedback-rewards` במצב "משוב ותנועה בלבד, תגמולים כהצעה", ואחריו `design-loop` במצב polish (עד 3 סבבים, עם הסוכן `ux-ui-reviewer`). מאז 2026-12-05 `ui-ux-polish` לא קיים, ו-`design-loop` מחליף אותו ([החלטה](/decisions/one-skill-per-role.md)).
 4. אחרי כל סבב: בדיקות. בסוף: PR, ובקשת ריוויו בארבעת השדות עם תצוגה מקדימה מרכיבי האפליקציה האמיתיים (לא רק דו"ח הסקיל).
 5. לא ממזגים בלי אישור.
+
+# כלל (2026-12-11)
+כל שינוי UI עובר דרך skill `app-designer`. נשאר חוב: מעבר UI על כל אפליקציית הילדים (ב-`docs/BACKLOG.md`), בשפה של [מסכי התרגול והסיום](/features/kids-practice-result-design.md).

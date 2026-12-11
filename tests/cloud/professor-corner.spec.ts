@@ -35,13 +35,14 @@ test('AC1+AC2: after a wrong answer the professor stands big in the bottom-right
   const vp = kid.viewportSize()!;
   const fig = await strip.locator('.prof').boundingBox();
   expect(fig!.x + fig!.width).toBeGreaterThan(vp.width - 20); // at the right edge
-  expect(fig!.y + fig!.height).toBeGreaterThan(vp.height - 10); // at the bottom
-  expect(fig!.width).toBeGreaterThanOrEqual(100);
+  // Since docs/features/kids-practice-result-design he stands in the bottom dock (84px, beside "הבא").
+  expect(fig!.y + fig!.height).toBeGreaterThan(vp.height - 30); // at the bottom
+  expect(fig!.width).toBeGreaterThanOrEqual(80);
   // Scrolled to the end, the page's last content (the explanation) ends above the professor's strip.
   await kid.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  const stripTop = (await strip.boundingBox())!.y;
+  const stripTop = (await kid.locator('.practice-dock').boundingBox())!.y; // the dock that holds him
   const lastBottom = await kid.evaluate(() => {
-    const items = [...document.querySelectorAll('.practice > *')].filter((e) => !e.classList.contains('prof-reaction'));
+    const items = [...document.querySelectorAll('.practice > *')].filter((e) => !e.classList.contains('prof-reaction') && !e.classList.contains('practice-dock'));
     return Math.max(...items.map((e) => e.getBoundingClientRect().bottom));
   });
   expect(lastBottom).toBeLessThanOrEqual(stripTop + 1);

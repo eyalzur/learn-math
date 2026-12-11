@@ -64,6 +64,9 @@ interface PracticeProps {
   /** Shown right after right/wrong is decided, under the answer line — the professor's reaction in
    *  the two-app version (docs/features/professor-reactions/). Absent → nothing, exactly as before. */
   reaction?: (correct: boolean, questionIndex: number) => ReactNode;
+  /** The kids' app (docs/features/kids-practice-result-design): "הבא" and the professor's reaction sit in
+   *  one dock fixed to the bottom of the screen, and the explanation scrolls above it. Absent → as before. */
+  dock?: boolean;
   /** After a wrong answer, start the explanation's animation by itself this many ms after it
    *  appears (the two-app version). Absent → it waits for "הראו לי", as before. */
   autoPlayExplanationMs?: number;
@@ -113,6 +116,7 @@ export function Practice({
   initialCorrectCount = 0,
   titleBadge,
   reaction,
+  dock = false,
   autoPlayExplanationMs,
 }: PracticeProps) {
   const [index, setIndex] = useState(initialIndex);
@@ -434,7 +438,7 @@ export function Practice({
             feedback={feedback}
             onChoose={choose}
           />
-          {feedback === "wrong" && (
+          {feedback === "wrong" && !dock && (
             <div className="two-choice-next">
               <button type="button" onClick={next}>
                 {isLast ? "סיום" : "הבא"}
@@ -489,7 +493,7 @@ export function Practice({
             בדיקה
           </button>
         )}
-        {feedback === "wrong" && (
+        {feedback === "wrong" && !dock && (
           <button type="button" onClick={next}>
             {isLast ? "סיום" : "הבא"}
           </button>
@@ -571,7 +575,17 @@ export function Practice({
         </div>
       )}
 
-      {feedback !== null && reaction?.(feedback === "correct", index)}
+      {feedback !== null && !dock && reaction?.(feedback === "correct", index)}
+      {dock && feedback !== null && (
+        <div className={`practice-dock ${feedback}`}>
+          {reaction?.(feedback === "correct", index)}
+          {feedback === "wrong" && (
+            <button type="button" className="practice-dock-next" onClick={next}>
+              {isLast ? "סיום" : "הבא"}
+            </button>
+          )}
+        </div>
+      )}
 
       {feedback === "wrong" && diagnosis !== null && (
         <p className="diagnosis" aria-live="polite">

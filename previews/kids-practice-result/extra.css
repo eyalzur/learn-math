@@ -1,0 +1,4 @@
+#root { width: auto; max-width: 480px; display: block; }
+.pv-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px; background: #3f2a4f; }
+.pv-tabs button { flex: none; font: 600 .85rem "Rubik", sans-serif; padding: 6px 12px; border-radius: 999px; border: 0; background: #ffffff22; color: #fff; box-shadow: none !important; min-height: 0; }
+.pv-tabs button[aria-pressed="true"] { background: #fff; color: #3f2a4f; }

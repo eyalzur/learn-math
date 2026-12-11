@@ -32,3 +32,6 @@ generated: {by: "claude-code/claude-sonnet-5-5", at: "2026-12-06T12:00:00Z"}
 [^practice]: src/components/Practice.tsx
 [^world]: src/cloud/SchoolWorld.tsx
 [^spec]: tests/cloud/professor-reactions.spec.ts
+
+# עדכון (2026-12-11)
+מיקום התגובה בתרגול עבר לדוק תחתון עם "הבא": [עיצוב תרגול וסיום](/features/kids-practice-result-design.md).
