@@ -11,4 +11,4 @@
 
 **Current phase:** tests — ממתין ל-PR
 **Branch:** `feature/map-continue-zoom`
-**PR:** not opened yet
+**PR:** https://github.com/eyalzur/learn-math/pull/166

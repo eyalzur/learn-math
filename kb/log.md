@@ -2,6 +2,8 @@
 
 ## 2026-12-11
 
+* **Update** school-world — link to map-continue-zoom, replaced 'לא ביקרו'
+* **Creation** map-continue-zoom — wording, resume flag, zoom (PR #166)
 * **Update** professor-reactions, analogy-required, ui-polish — links/notes for 2026-12-11 decisions
 * **Creation** features/expressions-hard-variety — user decisions 2026-12-11
 * **Creation** features/power-substitution-steps — user decisions 2026-12-11
