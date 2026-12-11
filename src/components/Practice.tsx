@@ -16,6 +16,7 @@ import { TwoChoiceButtons } from "./TwoChoiceButtons";
 import { QuantityDots } from "./QuantityDots";
 import { QuestionExplanation } from "./QuestionExplanation";
 import { QuestionScreenTemplate } from "./QuestionScreenTemplate";
+import { PromptLines } from "./PromptLines";
 import { segmented } from "./segmented";
 import { mathToWords, primeVoices, speak, speechParts, speechSupported, stopSpeaking } from "../data/speech";
 
@@ -390,7 +391,7 @@ export function Practice({
         )
       }
       aboveProblem={dots && <QuantityDots data={dots} label={mathToWords(question.prompt)} />}
-      problemText={isWordProblem ? segmented(question.prompt) : <>{promptWithEquals(question.prompt)}</>}
+      problemText={isWordProblem ? <PromptLines text={question.prompt} /> : <>{promptWithEquals(question.prompt)}</>}
       isWordProblem={isWordProblem}
       inlineSpeak={
         speechSupported() && (

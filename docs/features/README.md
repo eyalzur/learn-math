@@ -110,4 +110,7 @@ architecture, implementation notes, and tests.
 | מחיקת חשבון המשפחה | 🟢 done — מוזג ל-main | [status](./family-account-delete/status.md) |
 | גרסה ו"מה חדש" באפליקציית הילדים | 🟢 done — מוזג ל-main | [status](./kids-version-menu/status.md) |
 | כינוס איברים בכיתה ח' — בלי דוגמה | 🟢 done — מוזג ל-main | [status](./g8-collect-terms-no-analogy/status.md) |
-| הגדרה: דוגמאות בהסבר | 🟡 waiting for merge | [status](./analogy-setting/status.md) |
+| הצבה עם חזקה — פעולה אחת בכל שלב | 🟢 done — מוזג ל-main | [status](./power-substitution-steps/status.md) |
+| ביטויים אלגבריים ברמה קשה — יותר סוגים | 🟢 done — מוזג ל-main | [status](./expressions-hard-variety/status.md) |
+| משוואות: "משני הצדדים", לא "מעבירים לצד השני" | 🟢 done — מוזג ל-main | [status](./equations-both-sides/status.md) |
+| הגדרה: דוגמאות בהסבר | 🟢 done — מוזג ל-main | [status](./analogy-setting/status.md) |
