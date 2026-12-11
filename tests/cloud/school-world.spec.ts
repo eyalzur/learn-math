@@ -130,7 +130,7 @@ test('M5: after a lesson that raised the level, back on the map the school upgra
   await answerQuestion(kid, s.questions[9].answer);
   // docs/features/professor-corner AC4: the result card shows the professor's star jump, not an emoji.
   await expect(kid.locator('.kr-professor.prof-levelup')).toBeVisible();
-  await kid.getByRole('button', { name: 'חזרה לנושאים' }).click();
+  await kid.getByRole('button', { name: 'חזרה למפה' }).click();
   const up = school(kid, PLUS100.title);
   await expect(up).toHaveClass(/world-upgrading/);
   await expect(up.locator('.world-art')).toHaveAttribute('src', /greek-l2/);
@@ -145,7 +145,7 @@ test('M6: a child not linked yet sees locked construction sites, the code panel,
   await expect(s).toBeDisabled();
   await expect(s).toContainText('נעול');
   await expect(s.locator('.world-art')).toHaveAttribute('src', /school-locked/);
-  await expect(page.getByText('הקלידו את הקוד של ההורים')).toBeVisible();
+  await expect(page.getByText('מקלידים את הקוד של ההורים')).toBeVisible();
   await expect(page.getByRole('button', { name: 'הפרופסור' })).toHaveCount(0);
 });
 

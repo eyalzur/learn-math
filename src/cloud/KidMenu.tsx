@@ -22,6 +22,8 @@ export interface KidMenuProps {
   grades: { id: string; label: string; letter: string }[];
   gradeId: string;
   onGrade: (id: string) => void;
+  /** Bumped by the map's grade sign: opens the grade list. */
+  openGrade?: number;
   /** Saves name and avatar; rejects when it could not be saved. */
   onSaveProfile: (name: string, avatarId: string) => Promise<void>;
   /** The existing settings, or undefined when there is nothing to set (then no settings row). */
@@ -59,6 +61,13 @@ export function KidMenu(props: KidMenuProps) {
   const back = () => go("menu");
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
+  // The grade sign on the map opens the grade list straight away (user, 2026-12-11: "כל כיתה גם תפתח").
+  const gradeTick = props.openGrade ?? 0;
+  useEffect(() => {
+    if (gradeTick > 0) go("grade");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gradeTick]);
+
   // One Escape for every panel (the shared settings dialog has none of its own): back one step.
   useEffect(() => {
     if (view === "none") return;
@@ -79,10 +88,10 @@ export function KidMenu(props: KidMenuProps) {
         return (
           <Shell key={v} {...common} title={`שלום, ${name}`} titleId="kid-menu-title" onClose={close} head={<div className="kid-menu-avatar" aria-hidden="true">{avatarEmoji}</div>}>
             <div className="kid-menu-rows">
-              <MenuRow icon="🙂" label="עדכון פרופיל" onClick={() => go("profile")} />
+              <MenuRow icon="🙂" label="הפרופיל שלי" onClick={() => go("profile")} />
               <MenuRow icon="🏫" label="בחירת כיתה" detail={props.grades.find((g) => g.id === gradeId)?.label} onClick={() => go("grade")} />
               {settings && <MenuRow icon="⚙️" label="הגדרות" onClick={() => go("settings")} />}
-              <MenuRow icon="✨" label="מה חדש" detail={<>גרסה <bdi dir="ltr">{APP_VERSION}</bdi></>} onClick={() => go("news")} />
+              <MenuRow icon="✨" label="מה חדש" onClick={() => go("news")} />
             </div>
           </Shell>
         );

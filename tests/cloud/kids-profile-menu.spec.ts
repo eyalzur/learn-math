@@ -3,7 +3,7 @@ import { chooseGrade, createKidProfile, expectKidName, linkKid, parentChildCode,
 
 /** docs/features/kids-profile-menu/ — written from product-spec.md and design.md. */
 
-const avatar = (p: Page) => p.getByRole('button', { name: 'הפרופיל שלי' });
+const avatar = (p: Page) => p.locator('.kid-avatar-button'); // its name, "הפרופיל שלי", is also the menu row's since the UX pass
 const menu = (p: Page) => p.getByRole('dialog', { name: /^שלום, / });
 
 async function linkedKid(browser: Browser, grade = 'כיתה ב׳') {
@@ -25,8 +25,8 @@ test('1: home shows the map, the avatar and the grade sign — no greeting line,
   await expect(kid.locator('.world-hello, .world-top')).toHaveCount(0); // no greeting line or header
   const sign = kid.locator('.world-grade-sign');
   await expect(sign).toContainText('כיתה ב׳');
-  await expect(sign).toContainText('אקדמיה יוונית');
-  await expect(sign.getByRole('button')).toHaveCount(0);
+  await expect(sign).not.toContainText('אקדמיה יוונית'); // UX review 2026-12-11: only the grade
+  await expect(sign).toHaveRole('button'); // user, 2026-12-11: the sign opens the grade list
   const a = (await avatar(kid).boundingBox())!;
   const s = (await sign.boundingBox())!;
   expect(a.x).toBeGreaterThan(s.x); // RTL: the avatar is on the right, the sign opposite
@@ -51,7 +51,7 @@ test('4: the menu has three options in order and closes with its button, outside
   const all = await rows.locator('.kid-menu-label').allInnerTexts();
   expect(all.at(-1)).toBe('מה חדש'); // added last by kids-version-menu
   const labels = all.slice(0, -1);
-  expect(labels.slice(0, 2)).toEqual(['עדכון פרופיל', 'בחירת כיתה']);
+  expect(labels.slice(0, 2)).toEqual(['הפרופיל שלי', 'בחירת כיתה']);
   if (labels.length === 3) expect(labels[2]).toBe('הגדרות'); // settings only when there is something to set
   await menu(kid).getByRole('button', { name: 'סגירה' }).click();
   await expect(kid.getByRole('dialog')).toHaveCount(0);
@@ -66,7 +66,7 @@ test('4: the menu has three options in order and closes with its button, outside
 test('5: closing or cancelling a dialog goes back to the menu; the menu goes back to the map', async ({ browser }) => {
   const { kid } = await linkedKid(browser);
   await avatar(kid).click();
-  await kid.getByRole('button', { name: /עדכון פרופיל/ }).click();
+  await menu(kid).locator('.kid-menu-row', { hasText: 'הפרופיל שלי' }).click();
   await kid.getByRole('button', { name: 'ביטול' }).click();
   await expect(menu(kid)).toBeVisible();
   await kid.getByRole('button', { name: /בחירת כיתה/ }).click();
@@ -82,7 +82,7 @@ test('5: closing or cancelling a dialog goes back to the menu; the menu goes bac
 test('6–8: the child changes name and avatar; it stays after reload and on the parents\' app; an empty name cannot be saved', async ({ browser }) => {
   const { parent, kid } = await linkedKid(browser);
   await avatar(kid).click();
-  await kid.getByRole('button', { name: /עדכון פרופיל/ }).click();
+  await menu(kid).locator('.kid-menu-row', { hasText: 'הפרופיל שלי' }).click();
   const dlg = kid.getByRole('dialog', { name: 'הפרופיל שלי' });
   const field = dlg.getByLabel('שם', { exact: true });
   await expect(field).toHaveValue('נועם');
@@ -115,7 +115,7 @@ test('9–11: the grade dialog shows eight grades in their styles, marks the cur
   }
   await dlg.getByRole('button', { name: /^כיתה ז׳/ }).click();
   await expect(kid.getByRole('dialog')).toHaveCount(0);
-  await expect(kid.locator('.world-grade-sign')).toContainText('מצפה כוכבים');
+  await expect(kid.locator('.world-grade-sign')).toHaveText('כיתה ז׳'); // only the grade since the UX pass
   await expect(kid.locator('.world-school-open .world-art').first()).toHaveAttribute('src', /observatory-l1/);
   await kid.reload();
   await expect(kid.locator('.world-grade-sign')).toContainText('כיתה ז׳');
@@ -123,9 +123,9 @@ test('9–11: the grade dialog shows eight grades in their styles, marks the cur
 
 test('13: a child not linked yet can open the menu, rename and switch grade; topics stay locked', async ({ page }) => {
   await createKidProfile(page, 'לבד', 'כיתה א׳');
-  await expect(page.getByText('הקלידו את הקוד של ההורים')).toBeVisible();
+  await expect(page.getByText('מקלידים את הקוד של ההורים')).toBeVisible();
   await avatar(page).click();
-  await page.getByRole('button', { name: /עדכון פרופיל/ }).click();
+  await menu(page).locator('.kid-menu-row', { hasText: 'הפרופיל שלי' }).click();
   await page.getByRole('dialog', { name: 'הפרופיל שלי' }).getByLabel('שם', { exact: true }).fill('ביחד');
   await page.getByRole('button', { name: 'שמירה' }).click();
   await expect(menu(page)).toHaveAccessibleName('שלום, ביחד');
@@ -146,12 +146,18 @@ test('14: at 390×664 the corner pieces do not overlap and every dialog fits the
   expect(s.x + s.width).toBeLessThan(a.x);
   expect(s.x).toBeGreaterThanOrEqual(0);
   await avatar(kid).click();
-  for (const open of [/עדכון פרופיל/, /בחירת כיתה/]) {
-    await kid.getByRole('button', { name: open }).click();
+  for (const open of ['הפרופיל שלי', 'בחירת כיתה']) {
+    await menu(kid).locator('.kid-menu-row', { hasText: open }).click();
     const d = (await kid.locator('.kid-layer:not([inert]) .kid-dialog').boundingBox())!;
     expect(d.y).toBeGreaterThanOrEqual(0);
     expect(d.y + d.height).toBeLessThanOrEqual(664);
     await kid.keyboard.press('Escape');
     await expect(menu(kid)).toBeVisible();
   }
+});
+
+test('UX pass: tapping the grade sign opens the grade list', async ({ browser }) => {
+  const { kid } = await linkedKid(browser);
+  await kid.locator('.world-grade-sign').click();
+  await expect(kid.getByRole('dialog', { name: 'לאיזו כיתה הולכים?' })).toBeVisible();
 });

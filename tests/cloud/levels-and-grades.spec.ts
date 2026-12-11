@@ -83,7 +83,7 @@ test('M1: a child not linked yet can switch grade too; the topics stay locked', 
   await chooseGrade(page, 'כיתה ח׳');
   // Exact title: "משוואות" is also inside "מערכת של שתי משוואות" (docs/features/all-grades-topics).
   await expect(page.getByRole('button', { name: 'משוואות, נעול', exact: true })).toBeDisabled();
-  await expect(page.getByText('הקלידו את הקוד של ההורים')).toBeVisible();
+  await expect(page.getByText('מקלידים את הקוד של ההורים')).toBeVisible();
   await expect(page.getByText(/רמה (קלה|בינונית|קשה)/)).toHaveCount(0);
 });
 
@@ -164,25 +164,25 @@ test('M5: the end screen shows the score out of 100, the right count, what happe
   await expect(kid.locator('.kr-score')).toHaveText('100');
   await expect(kid.getByRole('img', { name: 'ציון 100, 10 מתוך 10 נכונות' })).toBeVisible();
   await expect(kid.getByText('עלית לרמה בינונית!')).toBeVisible();
-  await expect(kid.locator('.kr-topic')).toHaveText('ציון בנושא 100');
+  await expect(kid.locator('.kr-topic')).toHaveCount(0); // one score per card (UX review 2026-12-11)
   await expect(kid.locator('.result-star')).toHaveCount(0);
   await kid.getByRole('button', { name: 'לשיעור הבא · רמה בינונית' }).click();
   await expect(kid.locator('.progress')).toHaveText('שאלה 1 מתוך 10');
   await expect(kid.locator('.practice-title')).toContainText('רמה בינונית');
 });
 
-test('M5: staying and going down are worded gently, and "חזרה לנושאים" returns home with the card updated', async ({ browser }) => {
+test('M5: staying and going down are worded gently, and "חזרה למפה" returns home with the card updated', async ({ browser }) => {
   const { kid } = await linkedKid(browser);
   await (await api(kid)).play(PLUS100.id, 10); // בינונית
   await finishOnScreen(kid, 6);
   await expect(kid.locator('.kr-score')).toHaveText('60');
   await expect(kid.getByText('נשארת ברמה בינונית', { exact: true })).toBeVisible();
   await expect(kid.getByText('8 נכונות בשיעור הבא — ועולים!')).toBeVisible();
-  await kid.getByRole('button', { name: 'חזרה לנושאים' }).click();
+  await kid.getByRole('button', { name: 'חזרה למפה' }).click();
   await expect(card(kid, PLUS100.title)).toContainText('ציון 80');
   await finishOnScreen(kid, 3);
   await expect(kid.getByText('חוזרים לרמה קלה', { exact: true })).toBeVisible();
-  await expect(kid.getByText('כדי לחזק את הבסיס.')).toBeVisible();
+  await expect(kid.getByText('כדי לחזק את הבסיס', { exact: true })).toBeVisible();
 });
 
 test('M6 (school-world M3): inside a school — recommended level chosen, lower ones open, higher ones locked', async ({ browser }) => {

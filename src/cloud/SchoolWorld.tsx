@@ -45,6 +45,8 @@ export interface SchoolWorldProps {
   gradeId: string;
   /** The grade's name for the sign on the map, e.g. "כיתה ב׳" (docs/features/kids-profile-menu). */
   gradeLabel?: string;
+  /** The grade sign is a button: it opens the grade list (user, 2026-12-11). */
+  onGradeSign?: () => void;
   /** What floats over the map's top-right corner: the avatar and its menu (docs/features/kids-profile-menu). */
   corner?: ReactNode;
   topics: WorldTopic[];
@@ -292,13 +294,20 @@ function SchoolInside({ topic, from, onLift, onClosed, onStart, art }: { topic: 
   );
 }
 
-export function SchoolWorld({ name, gradeId, gradeLabel, corner, topics, onStart, celebrate, showProfessor = true }: SchoolWorldProps) {
+export function SchoolWorld({ name, gradeId, gradeLabel, onGradeSign, corner, topics, onStart, celebrate, showProfessor = true }: SchoolWorldProps) {
   const [openId, setOpenId] = useState<string | null>(null);
   // Where the opened school's building was on screen: the sheet's picture flies in from there.
   const [openFrom, setOpenFrom] = useState<DOMRect | null>(null);
   // The opened school's building has left the map for the sheet (hidden on the map meanwhile).
   const [lifted, setLifted] = useState(false);
   const [bubble, setBubble] = useState(true);
+  // The bubble says its line, then steps aside after 6 seconds so it never covers the map; a tap on the
+  // professor brings it back (user, 2026-12-11). A tap before then cancels the timer.
+  const bubbleTimer = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    bubbleTimer.current = window.setTimeout(() => setBubble(false), 6000);
+    return () => window.clearTimeout(bubbleTimer.current);
+  }, [gradeId, celebrate]);
   // The school being zoomed into, and the point of the map the zoom grows from.
   const [zoom, setZoom] = useState<{ id: string; x: number; y: number; dx: number; dy: number } | null>(null);
   const mapRef = useRef<HTMLDivElement>(null);
@@ -371,10 +380,17 @@ export function SchoolWorld({ name, gradeId, gradeLabel, corner, topics, onStart
   return (
     <div className="world" style={{ ["--bg-art" as string]: `url(${bg})` }}>
       {gradeLabel && (
-        <div className="world-grade-sign" style={{ ["--grade-accent" as string]: themeOf(gradeId).accent, ["--card" as string]: themeOf(gradeId).card }}>
+        // Only the grade: the style's name ("אקדמיה יוונית") meant nothing to the kids (UX review 2026-12-11).
+        <button
+          type="button"
+          className="world-grade-sign"
+          style={{ ["--grade-accent" as string]: themeOf(gradeId).accent, ["--card" as string]: themeOf(gradeId).card }}
+          onClick={onGradeSign}
+          disabled={!onGradeSign}
+          aria-label={`${gradeLabel}, החלפת כיתה`}
+        >
           <span className="world-grade-sign-name">{gradeLabel}</span>
-          {themeOf(gradeId).name && <span className="world-grade-sign-style">{themeOf(gradeId).name}</span>}
-        </div>
+        </button>
       )}
       {corner}
 
@@ -411,7 +427,10 @@ export function SchoolWorld({ name, gradeId, gradeLabel, corner, topics, onStart
             {professorLine(name, topics, celebrate)}
           </div>
         )}
-        <button type="button" className={`world-professor-btn${celebrate ? " levelup" : ""}`} aria-label="הפרופסור" onClick={() => setBubble((b) => !b)}>
+        <button type="button" className={`world-professor-btn${celebrate ? " levelup" : ""}`} aria-label="הפרופסור" onClick={() => {
+          window.clearTimeout(bubbleTimer.current);
+          setBubble((b) => !b);
+        }}>
           {/* A level-up: he jumps for joy (docs/features/professor-reactions); otherwise he waves. */}
           {celebrate ? <Professor mood="levelup" className="world-professor-anim" /> : <img src={professor} alt="" />}
         </button>

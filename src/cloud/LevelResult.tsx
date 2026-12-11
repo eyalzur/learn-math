@@ -8,10 +8,10 @@ import "./kid-screens.css";
 function levelMessage(r: Pick<FinishResult, "played" | "before" | "after" | "score">): { title: string; sub?: string } | null {
   const { played, before, after, score } = r;
   if (played === null || before === null || after === null) return null;
-  if (played < before) return { title: `תרגלת ברמה ${LEVEL_NAMES[played]}`, sub: `הרמה שלך בנושא נשארת ${LEVEL_NAMES[before]}.` };
+  if (played < before) return { title: `תרגלת ברמה ${LEVEL_NAMES[played]}`, sub: `הרמה שלך בנושא נשארת ${LEVEL_NAMES[before]}` };
   if (after > before) return { title: `עלית לרמה ${LEVEL_NAMES[after]}!` };
-  if (after < before) return { title: `חוזרים לרמה ${LEVEL_NAMES[after]}`, sub: "כדי לחזק את הבסיס." };
-  if (score >= 80) return { title: "אלופים!", sub: "הצלחת ברמה הקשה ביותר." };
+  if (after < before) return { title: `חוזרים לרמה ${LEVEL_NAMES[after]}`, sub: "כדי לחזק את הבסיס" };
+  if (score >= 80) return { title: "אלופים!", sub: "הצלחת ברמה הקשה ביותר" };
   if (score <= 40) return { title: "נשארת ברמה קלה", sub: "בשיעור הבא זה יהיה קל יותר!" };
   return { title: `נשארת ברמה ${LEVEL_NAMES[after]}`, sub: "8 נכונות בשיעור הבא — ועולים!" };
 }
@@ -104,18 +104,14 @@ export function LevelResult({
             ))}
           </ol>
         )}
-        {result.topicScore !== null && (
-          <p className="kr-topic">
-            ציון בנושא <b>{result.topicScore}</b>
-          </p>
-        )}
+        {/* One score per card: the topic score lives on the map (UX review 2026-12-11). */}
       </div>
       <div className="kr-dock">
         <button type="button" className="kr-next" onClick={onNext}>
           {nextLevel !== null ? `לשיעור הבא · רמה ${LEVEL_NAMES[nextLevel]}` : "לשיעור הבא"}
         </button>
         <button type="button" className="link-button kr-home" onClick={onHome}>
-          חזרה לנושאים
+          חזרה למפה
         </button>
       </div>
     </div>

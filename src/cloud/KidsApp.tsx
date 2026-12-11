@@ -7,6 +7,7 @@ import { CreateStudentDialog } from "../components/CreateStudentDialog";
 import { showError } from "./errors";
 import { InstallHint } from "./InstallHint";
 import { useDemoLogins } from "./demoContext";
+import { Professor } from "./Professor";
 import { setToken, useToken } from "./session";
 import type { CloudApi } from "./server/types";
 import { ChildApp } from "./ChildApp";
@@ -104,9 +105,10 @@ function Landing({ onStart, onOld, error }: { onStart: () => void; onOld: () => 
   return (
     <div className="cloud cloud-landing">
       <div className="cloud-card" style={{ justifyContent: "center", flex: 1 }}>
-        <div className="cloud-hero" aria-hidden="true">🧮</div>
+        {/* The app's own character, not an emoji, and no promise of stars that no longer exist (UX review 2026-12-11). */}
+        <Professor mood="hello" className="cloud-landing-prof" />
         <h1>חשבונדו</h1>
-        <p className="cloud-lead">תרגילים, כוכבים, וכיף.</p>
+        <p className="cloud-lead">מתרגלים חשבון עם הפרופסור</p>
         <div className="cloud-error" role="alert">{error}</div>
         <button className="cloud-btn primary" onClick={onStart}>פרופיל חדש</button>
         <button className="cloud-btn" onClick={onOld}>כבר יש לי פרופיל</button>
@@ -146,9 +148,9 @@ function Reconnect({ onBack, onReconnect }: { onBack: () => void; onReconnect: (
           }
         }}
       >
-        <button type="button" className="cloud-link link-button" onClick={onBack} style={{ alignSelf: "flex-start" }}>← חזרה</button>
+        <button type="button" className="cloud-link link-button" onClick={onBack} style={{ alignSelf: "flex-start" }}>→ חזרה</button>
         <h1>כבר יש לי פרופיל</h1>
-        <label htmlFor="device-code" style={{ fontWeight: 600, textAlign: "center" }}>הקלידו את הקוד שההורים נתנו</label>
+        <label htmlFor="device-code" style={{ fontWeight: 600, textAlign: "center" }}>מקלידים את הקוד שההורים נתנו</label>
         <input
           id="device-code"
           className="cloud-input cloud-code-input"

@@ -17,7 +17,7 @@ test('the two apps are different pages: own look, own name, own install manifest
   await expect(page.getByRole('heading', { name: 'אפליקציית ההורים' })).toBeVisible();
   await expect(page.getByLabel('מייל')).toBeVisible();
   await expect(page.getByRole('button', { name: 'פרופיל חדש' })).toHaveCount(0);
-  await expect(page.getByLabel('הקלידו את הקוד')).toHaveCount(0);
+  await expect(page.getByLabel('מקלידים את הקוד')).toHaveCount(0);
   const parentsManifest = await page.locator('link[rel=manifest]').getAttribute('href');
   const parentsTheme = await page.locator('meta[name=theme-color]').getAttribute('content');
   const parentsAccent = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim());
@@ -49,12 +49,12 @@ test('a child makes their own profile, sees the topics locked, and the parent\'s
   const kid = await (await browser.newContext()).newPage();
   await createKidProfile(kid, 'רותם');
   await expect(kid.locator('.world-school').first()).toBeDisabled();
-  await expect(kid.getByText('הקלידו את הקוד של ההורים')).toBeVisible();
+  await expect(kid.getByText('מקלידים את הקוד של ההורים')).toBeVisible();
 
   await linkKid(kid, '0000');
   await expect(kid.getByText('הקוד לא נכון')).toBeVisible();
   await linkKid(kid, code);
-  await expect(kid.getByLabel('הקלידו את הקוד של ההורים')).toHaveCount(0);
+  await expect(kid.getByLabel('מקלידים את הקוד של ההורים')).toHaveCount(0);
   await expect(kid.locator('.world-school').first()).toBeEnabled();
   await kid.locator('.world-school').first().click();
   await kid.getByRole('dialog').getByRole('button', { name: /^נכנסים לשיעור/ }).click(); // school-world M3
@@ -115,7 +115,7 @@ test('when the subscription ends the topics lock; paying opens them; cancelling 
   await parent.getByRole('button', { name: /לשלם/ }).click();
   await expect(parent.getByText('שולם ✓')).toBeVisible();
 
-  await kid.getByRole('button', { name: 'בדקו שוב' }).click(); // school-world: the header's ↻ is gone; the stop panel has its own
+  await kid.getByRole('button', { name: /בודקים שוב/ }).click(); // school-world: the header's ↻ is gone; the stop panel has its own
   await expect(kid.locator('.world-school').first()).toBeEnabled();
 
   parent.once('dialog', (d) => d.accept());
@@ -265,10 +265,10 @@ test('a new phone: the parent makes a code for the child, the child types it, an
   const newPhone = await (await browser.newContext()).newPage();
   await newPhone.goto('/learn-math/');
   await newPhone.getByRole('button', { name: 'כבר יש לי פרופיל' }).click();
-  await newPhone.getByLabel('הקלידו את הקוד שההורים נתנו').fill('0000');
+  await newPhone.getByLabel('מקלידים את הקוד שההורים נתנו').fill('0000');
   await newPhone.getByRole('button', { name: 'חיבור', exact: true }).click();
   await expect(newPhone.getByText('הקוד לא נכון')).toBeVisible();
-  await newPhone.getByLabel('הקלידו את הקוד שההורים נתנו').fill(deviceCode);
+  await newPhone.getByLabel('מקלידים את הקוד שההורים נתנו').fill(deviceCode);
   await newPhone.getByRole('button', { name: 'חיבור', exact: true }).click();
   await expectKidName(newPhone, 'רותם');
   await expect(newPhone.getByRole('button', { name: 'הפרופיל שלי' })).toContainText('🐼'); // same profile, same picture

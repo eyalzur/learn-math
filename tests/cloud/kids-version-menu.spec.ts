@@ -14,10 +14,11 @@ async function openMenu(page: Page) {
   await expect(menu(page)).toBeVisible();
 }
 
-test('1: the menu shows "מה חדש" with the app version', async ({ page }) => {
+test('1: the menu shows "מה חדש" — without the version number (UX review 2026-12-11: that is for parents)', async ({ page }) => {
   await openMenu(page);
   const row = menu(page).getByRole('button', { name: /מה חדש/ });
-  await expect(row).toContainText(`גרסה ${pkg.version}`);
+  await expect(row).toBeVisible();
+  await expect(row).not.toContainText('גרסה');
 });
 
 test('2: "מה חדש" lists the versions, newest first, the current one marked', async ({ page }) => {

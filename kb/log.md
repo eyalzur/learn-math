@@ -2,6 +2,8 @@
 
 ## 2026-12-11
 
+* **Update** kids-profile-menu, kids-practice-result-design — שלט כיתה ככפתור, שמות שורות, כרטיס סיום
+* **Creation** kids-ui-pass — מעבר UI ראשון על אפליקציית הילדים (PR #167)
 * **Update** school-world — link to map-continue-zoom, replaced 'לא ביקרו'
 * **Creation** map-continue-zoom — wording, resume flag, zoom (PR #166)
 * **Update** professor-reactions, analogy-required, ui-polish — links/notes for 2026-12-11 decisions
