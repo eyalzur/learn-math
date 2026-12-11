@@ -216,6 +216,7 @@ export function ChildApp({ api, initialCode, onLeave }: { api: CloudApi; initial
             score: st?.score ?? null,
             lessons: st?.recent ?? [],
             inProgress: st?.inProgress ?? false,
+            progress: st?.progress,
           };
         })}
         onStart={(id, level) => {

@@ -107,6 +107,8 @@ export interface TopicLevelView {
   score: number | null;
   /** An unfinished lesson exists: a tap resumes it, no level choice. */
   inProgress: boolean;
+  /** Where the unfinished lesson stands: the next question is `answered + 1` of `total`. Absent when none. */
+  progress?: { answered: number; total: number };
   /** The newest lessons in this topic (up to 5), newest first — shown inside its school. */
   recent: { at: string; level: import("../../data/levels").LevelIndex | null; score: number }[];
 }

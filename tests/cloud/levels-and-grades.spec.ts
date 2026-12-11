@@ -56,7 +56,7 @@ async function finishOnScreen(kid: Page, right: number, level?: number) {
   for (let i = 0; i < 9; i++) await a.answer(s.sessionId, i < right - 1);
   await kid.reload();
   await card(kid, PLUS100.title).click();
-  await expect(kid.getByText('שאלה 10 מתוך 10')).toBeVisible();
+  await expect(kid.locator('.progress')).toHaveText('שאלה 10 מתוך 10');
   const last = s.questions[9];
   await answerQuestion(kid, right >= 1 ? last.answer : 999999);
   const next = kid.getByRole('button', { name: /הבא|לתוצאה|סיום/ });
@@ -73,7 +73,7 @@ test('M1: choosing another grade (avatar menu) shows its topics, and reopening r
   await expect(card(kid, 'חיבור עד 100')).toHaveCount(0);
   // a lesson in the chosen grade
   await enter(kid, 'שברים פשוטים');
-  await expect(kid.getByText('שאלה 1 מתוך 10')).toBeVisible();
+  await expect(kid.locator('.progress')).toHaveText('שאלה 1 מתוך 10');
   await kid.reload();
   await expect(kid.locator('.world-grade-sign')).toContainText('כיתה ו׳');
 });
@@ -93,14 +93,14 @@ test('M1: level and score are kept per grade and topic — another grade is unto
   await kid.reload();
   await expect(card(kid, PLUS100.title)).toContainText('רמה בינונית');
   await chooseGrade(kid, 'כיתה ו׳');
-  for (const c of await kid.locator('.world-school:not([disabled])').all()) await expect(c).toContainText('עוד לא ביקרת');
+  for (const c of await kid.locator('.world-school:not([disabled])').all()) await expect(c).toContainText('מחכה לך');
 });
 
-test('M2: a topic never practised shows "רמה קלה" and "עוד לא ביקרת" (school-world wording), no stars and no 0', async ({ browser }) => {
+test('M2: a topic never practised shows "רמה קלה" and "מחכה לך" (school-world wording), no stars and no 0', async ({ browser }) => {
   const { kid } = await linkedKid(browser);
   const c = card(kid, PLUS100.title);
   await expect(c).toContainText('רמה קלה');
-  await expect(c).toContainText('עוד לא ביקרת');
+  await expect(c).toContainText('מחכה לך');
   await expect(c).not.toContainText('⭐');
   await expect(c).not.toContainText('ציון 0');
 });
@@ -119,7 +119,7 @@ test('M2/M7: after lessons the card shows the level in words and the topic score
 test('M3: a lesson is 10 questions, and the screen says which level it is', async ({ browser }) => {
   const { kid } = await linkedKid(browser);
   await enter(kid, PLUS100.title);
-  await expect(kid.getByText('שאלה 1 מתוך 10')).toBeVisible();
+  await expect(kid.locator('.progress')).toHaveText('שאלה 1 מתוך 10');
   await expect(kid.locator('.practice-title')).toContainText('רמה קלה');
 });
 
@@ -132,7 +132,7 @@ test('M3: a lesson left half-way continues from the same question at the same le
   await kid.reload();
   await card(kid, PLUS100.title).click(); // no level dialog: it resumes
   await expect(kid.getByRole('dialog')).toHaveCount(0);
-  await expect(kid.getByText('שאלה 4 מתוך 10')).toBeVisible();
+  await expect(kid.locator('.progress')).toHaveText('שאלה 4 מתוך 10');
   await expect(kid.locator('.practice-title')).toContainText('רמה בינונית');
 });
 
@@ -168,7 +168,7 @@ test('M5: the end screen shows the score out of 100, the right count, what happe
   await expect(kid.locator('.kr-topic')).toHaveText('ציון בנושא 100');
   await expect(kid.locator('.result-star')).toHaveCount(0);
   await kid.getByRole('button', { name: 'לשיעור הבא · רמה בינונית' }).click();
-  await expect(kid.getByText('שאלה 1 מתוך 10')).toBeVisible();
+  await expect(kid.locator('.progress')).toHaveText('שאלה 1 מתוך 10');
   await expect(kid.locator('.practice-title')).toContainText('רמה בינונית');
 });
 

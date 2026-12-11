@@ -536,6 +536,7 @@ export async function childTopics(d: Deps, who: ChildIdentity): Promise<TopicLev
       reached: l.reached,
       score: topicScore(mine),
       inProgress: !!s && s.answeredCount < s.questions.length,
+      ...(s && s.answeredCount < s.questions.length ? { progress: { answered: s.answeredCount, total: s.questions.length } } : {}),
       recent: [...mine]
         .sort((x, y) => y.at.localeCompare(x.at))
         .slice(0, 5)
