@@ -4,7 +4,7 @@ title: "מעבר UI ראשון על אפליקציית הילדים — כפתו
 description: "ב-/next/ תיקוני ניסוח ועיצוב אחרי ריוויו של ux-ui-reviewer: שלט כיתה הוא כפתור, כפתור ראשי אחד (#c4257a), תשובה שגויה בלי אדום, כרטיס סיום בלי ציון נושא, וניסוח בהווה סתמי."
 tags: [feature, kids, ui, copy, a11y]
 x-kb-aliases: ["kids-ui-pass", "מעבר UI ילדים", "ux review kids", "הווה סתמי", "world-grade-sign", "נבדוק משהו קטן"]
-status: draft
+status: stable
 sources:
   - {id: docs, title: "kids-ui-pass docs", resource: ../../docs/features/kids-ui-pass/status.md}
   - {id: kids, title: KidsApp.tsx, resource: ../../src/cloud/KidsApp.tsx, x-kb-hash: "ef55292d"}
