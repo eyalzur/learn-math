@@ -4,7 +4,7 @@ title: "הסרת האפליקציה הישנה — הכתובת הראשית פ�
 description: "2026-12-11 האפליקציה הישנה (localStorage, src/App.tsx) נמחקה; https://eyalzur.github.io/learn-math/ הוא דף הפניה ל-next/, ופריסה אחת, בדיקות בלי שרת ובלי shards."
 tags: [feature, deploy, tests, cleanup]
 x-kb-aliases: ["remove-old-app", "הסרת האפליקציה הישנה", "old app", "האפליקציה הישנה", "redirect"]
-status: draft
+status: stable
 sources:
   - {id: main, title: "src/main.tsx", resource: ../../src/main.tsx, x-kb-hash: "8320c7f3"}
   - {id: config, title: "src/cloud/config.ts", resource: ../../src/cloud/config.ts, x-kb-hash: "633e7286"}
