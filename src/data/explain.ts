@@ -18,7 +18,7 @@ export interface ExplanationStep {
 export interface Explanation {
   steps: ExplanationStep[];
   /** One sentence tying the maths to something the student already knows. */
-  analogy: string;
+  analogy?: string;
 }
 
 const tensOf = (n: number) => Math.floor(n / 10) * 10;

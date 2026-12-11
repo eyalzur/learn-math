@@ -109,6 +109,9 @@ test("every question sits under the topic it claims, and that topic is in the sy
  * `kb/process/content-rules.md` for when a review comment is worth
  * turning into one, and when it is better fixed in place.
  */
+/** Grade 8's "כנסו איברים" questions, which carry no analogy (docs/features/g8-collect-terms-no-analogy). */
+const isGrade8CollectTerms = (q: Question, gradeId: string) => gradeId === "8" && q.prompt.startsWith("כנסו איברים");
+
 const RULES: {
   name: string;
   // Most rules need only the question. `gradeId` is there for the ones that don't mean the
@@ -118,10 +121,13 @@ const RULES: {
 }[] = [
   {
     name: "has an explanation with steps and an analogy",
-    check: (q) => {
+    check: (q, gradeId) => {
       const e = explainQuestion(q);
       if (!e) return "no explanation at all";
       if (e.steps.length === 0) return "an explanation with no steps";
+      // Grade 8's collect-like-terms questions are the one exception, and it goes both
+      // ways: "זה כבר כיתה ח', אז בלי דוגמה" (user, 2026-12-10).
+      if (isGrade8CollectTerms(q, gradeId)) return e.analogy ? `an analogy it should not have — "${e.analogy}"` : null;
       if (!e.analogy?.trim()) return "no analogy";
       return null;
     },
@@ -225,7 +231,7 @@ const RULES: {
       // Three were spotted by reading; the other four only turned up once a rule looked.
       const INEDIBLE =
         /(בולים|מדבקות|קוביות|כדורים|עפרונות|חרוזים|גולות|בלונים|צדפים|פרחים|ספרים)[^.]{0,25}אכל/;
-      const analogy = explainQuestion(q)!.analogy;
+      const analogy = explainQuestion(q)!.analogy ?? "";
       return INEDIBLE.test(analogy) ? `something inedible is eaten — "${analogy}"` : null;
     },
   },
@@ -367,8 +373,9 @@ test("every analogy is written for its own question, not reused", () => {
   // topic was written for a different question.
   const generated = NEW_TOPIC_TITLES;
   const seen = new Map<string, string>();
-  for (const { q, topic } of everyQuestion()) {
-    const analogy = explainQuestion(q)!.analogy;
+  for (const { q, topic, gradeId } of everyQuestion()) {
+    if (isGrade8CollectTerms(q, gradeId)) continue;
+    const analogy = explainQuestion(q)!.analogy ?? "";
     expect(analogy.length, `${q.id}'s analogy is too short to be one`).toBeGreaterThan(10);
     const key = generated.has(topic) ? `${topic}\u0000${analogy}` : analogy;
     if (generated.has(topic) && seen.has(key)) continue;

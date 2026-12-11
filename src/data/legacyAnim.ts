@@ -191,7 +191,9 @@ export function legacyAnimCandidates(q: Q): Cand[] {
     const c = m[1] ? +m[1] : 1, v = m[2], sq = !!m[3], op = m[4], b = +m[5], val = +m[6];
     const term = c * (sq ? val * val : val);
     const sub = `${c !== 1 ? `${c} × ` : ""}${val < 0 ? `(${val})` : val}${sq ? "²" : ""}`;
-    const lines = [`${m[1]}${v}${m[3]} ${op} ${b}`, `${sub} ${op} ${b}`, `${term} ${op} ${b}`, fmt(a)];
+    // A coefficient on a square gets its own line: 2 × 4² + 7 → 2 × 16 + 7 → 32 + 7 (user, 2026-12-11).
+    const powered = sq && c !== 1 ? [`${c} × ${val * val} ${op} ${b}`] : [];
+    const lines = [`${m[1]}${v}${m[3]} ${op} ${b}`, `${sub} ${op} ${b}`, ...powered, `${term} ${op} ${b}`, fmt(a)];
     return [steps(lines, `מציבים ${ltr(`${v} = ${val}`)}, ${sq ? "קודם חזקה, אחר כך כפל" : "קודם כפל"}, ובסוף ${op === "+" ? "חיבור" : "חיסור"}.`, v === "x" ? { x: val } : { y: val })];
   }
   if ((m = p.match(/^כנסו איברים: (\d*)([xy]) ([+−]) (\d*)([xy])\. מה המקדם של [xy]\?$/))) {
@@ -379,7 +381,12 @@ export function legacyAnimCandidates(q: Q): Cand[] {
   if ((m = p.match(/^כמה זה (.+) כאשר x שווה (-?\d+)\?$/)) && /^[\dx²³()+− ]+$/.test(m[1])) {
     const ex = m[1], v = +m[2];
     const sub = ex.replace(/(\d)x/g, `$1 × ${v}`).replace(/x/g, String(v));
-    return [steps([ex, sub, fmt(a)], `מציבים ${ltr(`x = ${v}`)}: קודם סוגריים וחזקות, אחר כך כפל, ובסוף חיבור וחיסור.`, { x: v })];
+    // One operation kind per line: powers, then products, then the sum (user, 2026-12-11: "לא בצעד אחד").
+    const SUPV: Record<string, number> = { "²": 2, "³": 3 };
+    const powered = sub.replace(/(\d+)([²³])/g, (_, b: string, e: string) => String(Number(b) ** SUPV[e]));
+    const multiplied = powered.replace(/(\d+) × (\d+)/g, (_, x: string, y: string) => String(Number(x) * Number(y)));
+    const middle = [...new Set([powered, multiplied])].filter((l) => l !== sub && l !== fmt(a) && /[+−×]/.test(l));
+    return [steps([ex, sub, ...middle, fmt(a)], `מציבים ${ltr(`x = ${v}`)}: קודם סוגריים וחזקות, אחר כך כפל, ובסוף חיבור וחיסור.`, { x: v })];
   }
   if ((m = p.match(/^√(\d+) \+ √(\d+)$/))) {
     const r1 = Math.sqrt(+m[1]), r2 = Math.sqrt(+m[2]);
