@@ -9,9 +9,9 @@
 - [x] Implementation — developer — 2026-12-11
 - [x] Tests — qa — 2026-12-11
 
-**Current phase:** waiting for review
+**Current phase:** done — מוזג ל-`main`
 **Branch:** `feature/expressions-hard-variety`
-**PR:** not opened yet
+**PR:** https://github.com/eyalzur/learn-math/pull/162 — מוזג 2026-12-11
 
 ## Open questions / blockers
 None.
