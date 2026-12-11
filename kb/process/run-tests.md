@@ -16,6 +16,7 @@ npm run build && npm run lint && npx playwright test --workers=1 && npm run test
 * **מריצים פעם אחת, ומחכים.** הריצה המלאה לוקחת בערך 25 דקות.
   * מקומית חובה `--workers=1`, כי ריצות מקבילות מפילות טסטים ([בדיקות מקביליות](/traps/parallel-test-runs.md)).
   * לפני הריצה בודקים שאין שרת ישן שתופס את פורט 5173, כי Playwright משתמש בו מחדש.
+* **מאז 2026-12-11** אין אפליקציה ישנה: `playwright.config.ts` בלי `webServer`, ב-`tests/e2e` רק ספקי תוכן בלי דף ו-`remove-old-app.spec.ts`. מסכים נבדקים רק ב-`tests/cloud`. ראו [הסרת האפליקציה הישנה](/features/remove-old-app.md). שורות על פורט 5173, base path `/learn-math/` ו-`createAndSelectStudent` למטה — היסטוריה.
 * **אפליקציית הילדים החדשה (`/next/`):** `npm run test:cloud`, עם `playwright.cloud.config.ts`, פורט 5174 ו-viewport 390×664.
 * **בדיקות e2e:**
   * כל טסט נמצא ב-`tests/e2e/<slug>.spec.ts`.

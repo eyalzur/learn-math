@@ -72,3 +72,4 @@ None.
 - נשאר `tests/e2e/helpers/answerQuestion.ts`, כי בדיקות הענן משתמשות בו. `selectStudent.ts` ו-`fixtures/all-grades-written-levels.txt` נמחקו.
 - `tests.yml`: ה-job `test` רץ אחד, ולא ב-4 shards. נוספה לו גם הרצה של `npm run test:unit`.
 - ב-BACKLOG נוסף פריט: להחזיר בדיקות דפדפן למסך התרגול.
+- **נמצא בבנייה:** `about.html` ו-`privacy.html` היו בשורש, ומסך ההתחברות של גוגל מקשר אליהם שם (`google-branding-pages`). לכן ה-deploy מעתיק את כל `public/` גם לשורש, ורק אחר כך שם שם את דף ההעברה. כך נשארים בשורש גם האייקונים ו-`manifest.json` הישן.

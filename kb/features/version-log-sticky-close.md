@@ -9,6 +9,8 @@ sources:
   - {resource: ../../docs/features/version-log-sticky-close/status.md, x-kb-hash: "bf62e5d9"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
+> **הוסר 2026-12-11:** דיאלוג לוג הגרסאות (VersionLog) נמחק עם האפליקציה הישנה ([הסרת האפליקציה הישנה](/features/remove-old-app.md)). התיעוד נשמר כהיסטוריה.
+
 # סיכום
 בדיאלוג לוג-הגרסאות, הרשימה גוללת בתוכה אבל כפתור-החזרה נשאר קבוע על המסך תמיד.
 

@@ -41,6 +41,10 @@ jobs:
         run: |
           npx tsc -b
           npx vite build --outDir dist/next
+          # The root keeps the static files it always had: about.html and privacy.html (Google's
+          # sign-in screen links to them there — docs/features/google-branding-pages), the icons and
+          # the old manifest that home-screen icons installed from the old app still read.
+          cp -R public/. dist/
           cp redirect/index.html dist/index.html
       - uses: actions/upload-pages-artifact@v4
         with:

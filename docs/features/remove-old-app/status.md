@@ -7,9 +7,9 @@
 - [x] Design — designer — 2026-12-11
 - [x] Architecture — tech-lead — 2026-12-11
 - [x] Implementation — developer — 2026-12-11
-- [ ] Tests — qa — not started
+- [x] Tests — qa — 2026-12-11
 
-**Current phase:** qa
+**Current phase:** tests — ממתין ל-PR
 **Branch:** `feature/remove-old-app`
 **PR:** not opened yet
 

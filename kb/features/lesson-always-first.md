@@ -9,6 +9,8 @@ sources:
   - {resource: ../../docs/features/lesson-always-first/status.md, x-kb-hash: "47f4c9c4"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
+> **הוסר 2026-12-11:** הניווט של TopicPicker הישן נמחק עם האפליקציה הישנה ([הסרת האפליקציה הישנה](/features/remove-old-app.md)). התיעוד נשמר כהיסטוריה.
+
 # סיכום
 בחירת נושא נכנסת קודם לשיעור הקיים (לא ישר לתרגול), עם דרך-דילוג מיידית וברורה לתרגול מכל עמוד. כפתור ה-📖 הנפרד מוסר.
 

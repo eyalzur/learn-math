@@ -22,7 +22,7 @@ generated: {by: "claude-code/claude-sonnet-5-5", at: "2026-12-06T12:00:00Z"}
 * **עליית רמה:** חזרה למפה ([עולם בתי הספר](/features/school-world.md)) — הפרופסור קופץ (mood `levelup`) והבועה נפתחת ב"עלית רמה! 🎉".[^world]
 
 # איך מחובר
-* `Practice` מקבל prop אופציונלי `reaction` (render-prop). רק אפליקציית הילדים מעבירה אותו; האפליקציה הישנה לא משתנה, ו-`Practice` נשאר בלי ייבוא מ-`cloud`.[^practice]
+* `Practice` מקבל prop אופציונלי `reaction` (render-prop). רק אפליקציית הילדים מעבירה אותו; האפליקציה הישנה (נמחקה 2026-12-11) לא השתנתה, ו-`Practice` נשאר בלי ייבוא מ-`cloud`.[^practice]
 * בדיקות: `tests/cloud/professor-reactions.spec.ts`.[^spec]
 
 # החלטות המשתמש (2026-12-06)

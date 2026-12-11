@@ -9,6 +9,8 @@ sources:
   - {resource: ../../docs/features/student-profile-avatar/status.md, x-kb-hash: "cb70eac9"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
+> **הוסר 2026-12-11:** מגירת הפרופיל והצ'יפ (ProfileDrawer, ProfileChip) נמחק עם האפליקציה הישנה ([הסרת האפליקציה הישנה](/features/remove-old-app.md)). התיעוד נשמר כהיסטוריה.
+
 # סיכום
 כל תלמיד/ה בוחר/ת אווטר שמופיע כצ'יפ קטן בצד; לחיצה פותחת מגירת פרופיל (היסטוריה, אווטר, החלפת תלמיד).
 

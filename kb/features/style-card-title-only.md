@@ -9,6 +9,8 @@ sources:
   - {resource: ../../docs/features/style-card-title-only/status.md, x-kb-hash: "16747b06"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
+> **הוסר 2026-12-11:** כרטיס הסגנון (StylePicker) נמחק עם האפליקציה הישנה ([הסרת האפליקציה הישנה](/features/remove-old-app.md)). התיעוד נשמר כהיסטוריה.
+
 # סיכום
 כרטיס בחירת סגנון (`StylePicker`) מציג רק את שם הסגנון — בלי שורת דוגמה ובלי מונה שאלות.
 

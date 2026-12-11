@@ -9,6 +9,8 @@ sources:
   - {resource: ../../docs/features/manage-students/status.md, x-kb-hash: "51d17d83"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
+> **הוסר 2026-12-11:** ניהול המשתמשים המקומי (StudentPicker, userStore) נמחק עם האפליקציה הישנה ([הסרת האפליקציה הישנה](/features/remove-old-app.md)). התיעוד נשמר כהיסטוריה.
+
 # סיכום
 יצירה ומחיקה של משתמשים מקומית במסך הבחירה, במקום שלוש רשומות קבועות בקוד.
 
