@@ -9,6 +9,8 @@ sources:
   - {resource: ../../docs/features/topics-and-progress/status.md, x-kb-hash: "de304563"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
+> **הוסר 2026-12-11:** בחירת הנושא וההיסטוריה המקומית (TopicPicker, progress.ts) נמחק עם האפליקציה הישנה ([הסרת האפליקציה הישנה](/features/remove-old-app.md)). התיעוד נשמר כהיסטוריה.
+
 # סיכום
 תלמיד → כיתה → נושא → רמה, ולכל תלמיד/ה היסטוריית תרגולים משלו.
 

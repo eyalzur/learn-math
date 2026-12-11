@@ -2,6 +2,7 @@
 
 ## 2026-12-11
 
+* **Creation** remove-old-app (feature + decision) — old app deleted 2026-12-11; notes on deleted-feature, deploy, tests concepts
 * **Update** map-continue-zoom — entry motion now links to school-open-motion
 * **Creation** school-open-motion — soft-fade school opening replaces flying ghost
 * **Update** kids-profile-menu, kids-practice-result-design — שלט כיתה ככפתור, שמות שורות, כרטיס סיום

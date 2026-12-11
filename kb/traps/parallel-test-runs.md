@@ -16,4 +16,6 @@ generated: {by: "claude/sonnet-5-5", at: "2026-11-26T00:00:00Z"}
 # הכלל
 **מריצים את הסוויטה פעם אחת, ומחכים — ומקומית תמיד `npx playwright test --workers=1`.** דיווח שנשען על ריצה שהתחילה בזמן שריצה אחרת רצה — לא נמדד, נוחש.
 
+> **2026-12-11:** `playwright.config.ts` כבר בלי `webServer` וב-CI אין shards; הסוויטה בעיקר בדיקות בלי דף. הכלל נשאר לריצות `tests/cloud`.
+
 flake ידוע: `grade8-angles-congruence.spec.ts` (ראו [עומר](/students/omer.md)). ב-CI הסוויטה מחולקת ל-4 shards עם שרת משלהם.

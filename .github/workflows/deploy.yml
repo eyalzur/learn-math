@@ -24,26 +24,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run build
-        env:
-          # The notebook server on Cloud Run (docs/features/notebook-server-relay/).
-          # Deliberately in plain text and not a secret: the browser has to know this
-          # address to call it, so it ends up in the published bundle either way — and
-          # the service is intentionally public (--allow-unauthenticated, see
-          # server/README.md for why). Keeping it here means the address the live site
-          # uses is version-controlled and reviewable, not hidden in a repo setting.
-          VITE_NOTEBOOK_SERVER_URL: https://notebook-server-864901299725.me-west1.run.app
-          # The Hebrew math-aware TTS server on Cloud Run (docs/features/hebrew-math-tts/).
-          # Same reasoning as VITE_NOTEBOOK_SERVER_URL above: the browser must know this
-          # address to call it, so it's in the published bundle regardless — keeping it
-          # here keeps it version-controlled and reviewable. Service is public
-          # (--allow-unauthenticated, see server/README.md).
-          VITE_HEBREW_TTS_SERVER_URL: https://hebrew-tts-server-864901299725.me-west1.run.app
-      # The two-app version (kids at /next/, parents at /next/parents/), built a second time and
-      # published beside the live site, which it does not touch. Only when its server address is
-      # set (repository variable NEXT_API_URL — api/README.md, step 4); before that this is a no-op.
-      - name: Build the two-app version under /next/
-        if: ${{ vars.NEXT_API_URL != '' }}
+      # One build: the kids' app at /learn-math/next/ and the parents' app at /learn-math/next/parents/.
+      # The main address /learn-math/ is only a page that sends you on to next/, keeping ?code= and
+      # ?device= (docs/features/remove-old-app — the old app was removed 2026-12-11).
+      - name: Build the apps under /next/
         env:
           VITE_BASE: /learn-math/next/
           VITE_CLOUD: "1"
@@ -51,9 +35,17 @@ jobs:
           # Public identifiers, not secrets (Firebase security comes from the server's checks).
           VITE_FIREBASE_CONFIG: ${{ vars.NEXT_FIREBASE_CONFIG }}
           VITE_KIDS_MANIFEST: manifest-kids.json
+          # The Hebrew math-aware TTS server on Cloud Run (docs/features/hebrew-math-tts/), which the old
+          # app read aloud with. Public: the browser must know this address, so it is in the bundle anyway.
+          VITE_HEBREW_TTS_SERVER_URL: https://hebrew-tts-server-864901299725.me-west1.run.app
         run: |
-          npx vite build --outDir dist-next
-          mv dist-next dist/next
+          npx tsc -b
+          npx vite build --outDir dist/next
+          # The root keeps the static files it always had: about.html and privacy.html (Google's
+          # sign-in screen links to them there — docs/features/google-branding-pages), the icons and
+          # the old manifest that home-screen icons installed from the old app still read.
+          cp -R public/. dist/
+          cp redirect/index.html dist/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

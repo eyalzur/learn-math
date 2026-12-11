@@ -9,6 +9,8 @@ sources:
   - {resource: ../../docs/features/weekly-lesson-cap/status.md, x-kb-hash: "98b75722"}
 generated: {by: "process:kb-migration", at: "2026-11-26T00:00:00Z"}
 ---
+> **הוסר 2026-12-11:** מכסת השיעורים (lessonAllowance, LessonsDialog) נמחק עם האפליקציה הישנה ([הסרת האפליקציה הישנה](/features/remove-old-app.md)). התיעוד נשמר כהיסטוריה.
+
 # סיכום
 מספר השיעורים בשבוע חסום; שיעורים נוספים "נרכשים" כרגע בחינם (10 בשבוע), מוכן לחבילות ותשלום בעתיד.
 
