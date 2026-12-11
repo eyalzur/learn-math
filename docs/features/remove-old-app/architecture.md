@@ -65,3 +65,10 @@ location.replace(location.pathname.replace(/\/?$/, "/") + "next/" + location.sea
 
 ## Open Questions
 None.
+
+## Implementation Notes
+- נבנה כמתוכנן. בדיקת reachability שנייה, אחרי המחיקה, לא מצאה קבצים יתומים נוספים. נשארו רק `style.ts`, ש-content.spec משתמש בו, ו-`env.d.ts`.
+- **סטייה מהתוכנית:** `App.css` נטען רק ב-`main.tsx`, ולא ב-`parentsMain.tsx`. בבנייה הקודמת, עם שתי כניסות, הוא היה רק בכניסת הילדים, ולכן אפליקציית ההורים נשארת בדיוק כמו שהייתה.
+- נשאר `tests/e2e/helpers/answerQuestion.ts`, כי בדיקות הענן משתמשות בו. `selectStudent.ts` ו-`fixtures/all-grades-written-levels.txt` נמחקו.
+- `tests.yml`: ה-job `test` רץ אחד, ולא ב-4 shards. נוספה לו גם הרצה של `npm run test:unit`.
+- ב-BACKLOG נוסף פריט: להחזיר בדיקות דפדפן למסך התרגול.

@@ -6,10 +6,10 @@
 - [x] Product spec — product-manager — 2026-12-11
 - [x] Design — designer — 2026-12-11
 - [x] Architecture — tech-lead — 2026-12-11
-- [ ] Implementation — developer — not started
+- [x] Implementation — developer — 2026-12-11
 - [ ] Tests — qa — not started
 
-**Current phase:** developer
+**Current phase:** qa
 **Branch:** `feature/remove-old-app`
 **PR:** not opened yet
 
