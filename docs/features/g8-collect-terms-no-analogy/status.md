@@ -9,9 +9,9 @@
 - [x] Implementation — developer — 2026-12-10
 - [x] Tests — qa — 2026-12-10
 
-**Current phase:** waiting for review — preview https://claude.ai/artifact/7QoxhYf7FCssb45UQXwZce
+**Current phase:** done — מוזג ל-`main`
 **Branch:** `feature/g8-collect-terms-no-analogy`
-**PR:** not opened yet
+**PR:** https://github.com/eyalzur/learn-math/pull/160 — מוזג 2026-12-11
 
 ## Open questions / blockers
 None blocking. Two non-blocking questions with recommendations in the product spec.

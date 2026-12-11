@@ -7,11 +7,11 @@
 - [x] Design — designer — 2026-12-11
 - [x] Architecture — tech-lead — 2026-12-11
 - [x] Implementation — developer — 2026-12-11
-- [ ] Tests — qa
+- [x] Tests — qa — 2026-12-11
 
-**Current phase:** tests
+**Current phase:** waiting for merge
 **Branch:** `feature/analogy-setting`
-**PR:** not opened yet
+**PR:** see GitHub
 
 ## Open questions / blockers
 None.
