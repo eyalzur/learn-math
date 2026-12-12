@@ -11,6 +11,8 @@ sources:
 generated: {by: "claude-code/claude-sonnet-5-5", at: "2026-12-11T18:00:00Z"}
 ---
 # סיכום
+**הפתיחה הוחלפה ב-2026-12-12** ב[פתיחה קפיצית (באונס)](/features/school-open-bounce.md): המשתמש בחר באונס "שובב", והכלל "בלי חריגה/overshoot" שלמטה כבר לא תקף לפתיחה. הסגירה (fade + שקיעה 8px) נשארת כמתואר כאן.
+
 החלטת המשתמש מ-2026-12-11. מחליף את הכניסה הקודמת שב[מפה: ממשיכים](/features/map-continue-zoom.md) (חלק מ[עולם בתי ספר](/features/school-world.md)). קוד: `SchoolInside`, `scrollPage`, `run` ב-`src/cloud/SchoolWorld.tsx`; סגנון: `.world-sheet-dim`, `.world-sheet-scroll` ב-`src/cloud/world.css`. תיעוד: `docs/features/school-open-motion/`.
 
 ## למה הוחלף

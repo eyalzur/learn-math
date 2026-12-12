@@ -56,20 +56,13 @@ export interface SchoolWorldProps {
   showProfessor?: boolean;
   /** A topic whose school just went up a level: it plays the upgrade and the professor cheers. */
   celebrate?: { topicId: string; from: LevelIndex } | null;
-  /** How bouncy a school opens (review page only, until the owner picks). */
-  openStyle?: OpenStyle;
 }
 
 /** How long the map zooms into a half-way school before its lesson opens (docs/features/map-continue-zoom). */
 export const ZOOM_MS = 420;
 const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/**
- * Opening a school's sheet is a soft fade (owner's pick of five, 2026-12-11, docs/features/school-open-motion):
- * the map scrolls gently to the school, then fades back while the sheet appears in place, rising a little.
- * No overshoot, nothing flies (user: "הכל הרגיש כזה קופץ... הכל בעדינות").
- */
-const OUT = "cubic-bezier(0.2, 0, 0, 1)";
+/** Closing a school's sheet: it fades out, sinking a little (docs/features/school-open-motion). */
 const IN = "cubic-bezier(0.4, 0, 1, 1)";
 
 /** Plays one keyframe animation that holds its end state; resolves when done (or cancelled). */
@@ -158,13 +151,14 @@ function School({ topic, index, row, onOpen, upgrading, zooming, art: set }: { t
   );
 }
 
-/** How bouncy the opening is: the three options on the review page (owner picks one, 2026-12-12). */
-export type OpenStyle = 1 | 2 | 3;
-const STYLES: Record<OpenStyle, { zeta: number; omega: number; sheet: "fade" | "rise" | "pop" }> = {
-  1: { zeta: 0.72, omega: 11, sheet: "fade" },
-  2: { zeta: 0.5, omega: 11, sheet: "rise" },
-  3: { zeta: 0.4, omega: 10, sheet: "pop" },
-};
+/**
+ * Opening a school's sheet is playful (owner's pick of three, 2026-12-12, docs/features/school-open-bounce):
+ * the school springs to the middle of the screen, passes it a little and settles back, then the sheet pops
+ * out of the middle with a small bounce (user: "שיחליק שהוא יהיה במרכז ואז שיפתח... עם באונס כזה... נעים,
+ * טבעי"). Before that it was a soft fade (docs/features/school-open-motion).
+ */
+const SCROLL_SPRING = { zeta: 0.4, omega: 10 };
+const SHEET_SPRING = { zeta: 0.5, omega: 15 };
 
 /** A damped spring from 0 to 1 (it overshoots and settles); `t` in seconds. */
 function spring(t: number, zeta: number, omega: number): number {
@@ -199,13 +193,13 @@ function springTo(want: number, map: HTMLElement | null, zeta: number, omega: nu
   });
 }
 
-/** Keyframes that follow the spring, for a property that goes from `a` to `b`. */
+/** Keyframes that follow the spring: `frame(k)` gives the frame at spring value `k` (0 at the start, 1 at rest). */
 function springFrames(zeta: number, omega: number, frame: (k: number) => Keyframe): { frames: Keyframe[]; ms: number } {
   const T = settle(zeta, omega), n = 40;
   return { frames: Array.from({ length: n + 1 }, (_, i) => frame(i === n ? 1 : spring((T * i) / n, zeta, omega))), ms: T * 1000 };
 }
 
-function SchoolInside({ topic, from, onClosed, onStart, art, style }: { topic: WorldTopic; from: DOMRect | null; onClosed: () => void; onStart: (l: LevelIndex) => void; art: Art; style: OpenStyle }) {
+function SchoolInside({ topic, from, onClosed, onStart, art }: { topic: WorldTopic; from: DOMRect | null; onClosed: () => void; onStart: (l: LevelIndex) => void; art: Art }) {
   const [chosen, setChosen] = useState<LevelIndex>(topic.level);
   const sheetRef = useRef<HTMLDivElement>(null);
   const dimRef = useRef<HTMLDivElement>(null);
@@ -218,19 +212,11 @@ function SchoolInside({ topic, from, onClosed, onStart, art, style }: { topic: W
   // First the school springs to the middle of the screen, then the sheet opens.
   useLayoutEffect(() => {
     if (!animated || !from) return;
-    const { zeta, omega, sheet } = STYLES[style];
     const want = window.scrollY + from.top + from.height / 2 - window.innerHeight / 2;
-    void springTo(want, document.querySelector<HTMLElement>(".world-map"), zeta, omega).then(() => {
+    void springTo(want, document.querySelector<HTMLElement>(".world-map"), SCROLL_SPRING.zeta, SCROLL_SPRING.omega).then(() => {
       if (phaseRef.current !== "scroll") return;
-      const open =
-        sheet === "fade"
-          ? run(sheetRef.current, [{ opacity: 0, transform: "translateY(16px) scale(0.98)" }, { opacity: 1, transform: "none" }], { duration: 320, delay: 80, easing: OUT })
-          : (() => {
-              const s = sheet === "rise"
-                ? springFrames(0.6, 14, (k) => ({ opacity: Math.min(1, k * 2), transform: `translateY(${(1 - k) * 40}px)` }))
-                : springFrames(0.5, 15, (k) => ({ opacity: Math.min(1, k * 2.5), transform: `scale(${0.86 + 0.14 * k})` }));
-              return run(sheetRef.current, s.frames, { duration: s.ms, delay: 40, easing: "linear" });
-            })();
+      const pop = springFrames(SHEET_SPRING.zeta, SHEET_SPRING.omega, (k) => ({ opacity: Math.min(1, k * 2.5), transform: `scale(${0.86 + 0.14 * k})` }));
+      const open = run(sheetRef.current, pop.frames, { duration: pop.ms, delay: 40, easing: "linear" });
       void Promise.all([run(dimRef.current, [{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "linear" }), open])
         .then(() => setPhase((p) => (p === "in" ? "open" : p)));
       setPhase("in");
@@ -299,7 +285,7 @@ function SchoolInside({ topic, from, onClosed, onStart, art, style }: { topic: W
   );
 }
 
-export function SchoolWorld({ name, gradeId, gradeLabel, onGradeSign, corner, topics, onStart, celebrate, showProfessor = true, openStyle = 2 }: SchoolWorldProps) {
+export function SchoolWorld({ name, gradeId, gradeLabel, onGradeSign, corner, topics, onStart, celebrate, showProfessor = true }: SchoolWorldProps) {
   const [openId, setOpenId] = useState<string | null>(null);
   // Where the opened school was on screen: the map scrolls it into place before the sheet opens.
   const [openFrom, setOpenFrom] = useState<DOMRect | null>(null);
@@ -443,7 +429,6 @@ export function SchoolWorld({ name, gradeId, gradeLabel, onGradeSign, corner, to
           topic={open}
           art={artOf(gradeId)}
           from={openFrom}
-          style={openStyle}
           onClosed={() => setOpenId(null)}
           onStart={(l) => onStart(open.id, l)}
         />

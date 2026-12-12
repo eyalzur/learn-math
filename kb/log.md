@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-12
+
+* **Update** school-open-motion — הפתיחה הוחלפה; school-world — קישור
+* **Creation** school-open-bounce — פתיחה קפיצית, מחליפה את הפתיחה הרכה
+
 ## 2026-12-11
 
 * **Creation** remove-old-app (feature + decision) — old app deleted 2026-12-11; notes on deleted-feature, deploy, tests concepts

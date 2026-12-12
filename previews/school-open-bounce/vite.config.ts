@@ -1,6 +1,6 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-// Mock-first harness for docs/features/school-open-bounce/: the real map with three bouncy openings.
+// Mock-first harness for docs/features/school-open-bounce/: the real map with bouncy opening (the owner picked option 3 of three).
 export default defineConfig({
   root: __dirname,
   base: "./",
