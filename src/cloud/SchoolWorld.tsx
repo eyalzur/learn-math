@@ -56,6 +56,8 @@ export interface SchoolWorldProps {
   showProfessor?: boolean;
   /** A topic whose school just went up a level: it plays the upgrade and the professor cheers. */
   celebrate?: { topicId: string; from: LevelIndex } | null;
+  /** How bouncy a school opens (review page only, until the owner picks). */
+  openStyle?: OpenStyle;
 }
 
 /** How long the map zooms into a half-way school before its lesson opens (docs/features/map-continue-zoom). */
@@ -156,28 +158,54 @@ function School({ topic, index, row, onOpen, upgrading, zooming, art: set }: { t
   );
 }
 
+/** How bouncy the opening is: the three options on the review page (owner picks one, 2026-12-12). */
+export type OpenStyle = 1 | 2 | 3;
+const STYLES: Record<OpenStyle, { zeta: number; omega: number; sheet: "fade" | "rise" | "pop" }> = {
+  1: { zeta: 0.72, omega: 11, sheet: "fade" },
+  2: { zeta: 0.5, omega: 11, sheet: "rise" },
+  3: { zeta: 0.4, omega: 10, sheet: "pop" },
+};
+
+/** A damped spring from 0 to 1 (it overshoots and settles); `t` in seconds. */
+function spring(t: number, zeta: number, omega: number): number {
+  const wd = omega * Math.sqrt(1 - zeta * zeta);
+  return 1 - Math.exp(-zeta * omega * t) * (Math.cos(wd * t) + ((zeta * omega) / wd) * Math.sin(wd * t));
+}
+/** How long the spring takes to come to rest (what is left is under 1% of the move: a pixel or two). */
+const settle = (zeta: number, omega: number) => Math.min(1.1, Math.log(150) / (zeta * omega));
+
 /**
- * Scrolls the page to `top`, then holds still for a moment so it reads as "scrolled, then opened".
- * Sine ease-in-out: its top speed is about 1.6× the average, not 3× (a cubic felt like a lurch).
+ * Brings the school to the middle of the screen on a spring: it passes the middle a little and settles back.
+ * Where the page cannot scroll that far (the top or bottom of the map), the rest of the bounce moves the map
+ * itself, so it bounces the same everywhere.
  */
-function scrollPage(top: number): Promise<void> {
-  const hold = () => new Promise<void>((r) => window.setTimeout(r, 60));
-  const start = window.scrollY, d = top - start;
-  if (Math.abs(d) < 24) return hold();
-  const ms = Math.max(360, Math.min(700, 300 + Math.abs(d) * 0.4));
+function springTo(want: number, map: HTMLElement | null, zeta: number, omega: number): Promise<void> {
+  const start = window.scrollY, d = want - start;
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  if (Math.abs(d) < 8) return new Promise((r) => window.setTimeout(r, 40));
+  const T = settle(zeta, omega);
   return new Promise<void>((done) => {
     const t0 = performance.now();
     const step = (now: number) => {
-      const k = Math.min(1, (now - t0) / ms);
-      window.scrollTo(0, start + d * (-(Math.cos(Math.PI * k) - 1) / 2));
-      if (k < 1) requestAnimationFrame(step);
-      else done();
+      const t = Math.min(T, (now - t0) / 1000);
+      const y = start + d * (t >= T ? 1 : spring(t, zeta, omega));
+      const top = Math.max(0, Math.min(max, y));
+      window.scrollTo(0, top);
+      if (map) map.style.translate = top === y ? "" : `0 ${top - y}px`;
+      if (t < T) requestAnimationFrame(step);
+      else { if (map) map.style.translate = ""; done(); }
     };
     requestAnimationFrame(step);
-  }).then(hold);
+  });
 }
 
-function SchoolInside({ topic, from, onClosed, onStart, art }: { topic: WorldTopic; from: DOMRect | null; onClosed: () => void; onStart: (l: LevelIndex) => void; art: Art }) {
+/** Keyframes that follow the spring, for a property that goes from `a` to `b`. */
+function springFrames(zeta: number, omega: number, frame: (k: number) => Keyframe): { frames: Keyframe[]; ms: number } {
+  const T = settle(zeta, omega), n = 40;
+  return { frames: Array.from({ length: n + 1 }, (_, i) => frame(i === n ? 1 : spring((T * i) / n, zeta, omega))), ms: T * 1000 };
+}
+
+function SchoolInside({ topic, from, onClosed, onStart, art, style }: { topic: WorldTopic; from: DOMRect | null; onClosed: () => void; onStart: (l: LevelIndex) => void; art: Art; style: OpenStyle }) {
   const [chosen, setChosen] = useState<LevelIndex>(topic.level);
   const sheetRef = useRef<HTMLDivElement>(null);
   const dimRef = useRef<HTMLDivElement>(null);
@@ -187,16 +215,24 @@ function SchoolInside({ topic, from, onClosed, onStart, art }: { topic: WorldTop
   const phaseRef = useRef(phase);
   phaseRef.current = phase;
 
-  // First the map scrolls the school to 40% of the screen (where it can), then the sheet fades in.
+  // First the school springs to the middle of the screen, then the sheet opens.
   useLayoutEffect(() => {
     if (!animated || !from) return;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    void scrollPage(Math.max(0, Math.min(max, window.scrollY + from.top + from.height / 2 - window.innerHeight * 0.4))).then(() => {
+    const { zeta, omega, sheet } = STYLES[style];
+    const want = window.scrollY + from.top + from.height / 2 - window.innerHeight / 2;
+    void springTo(want, document.querySelector<HTMLElement>(".world-map"), zeta, omega).then(() => {
       if (phaseRef.current !== "scroll") return;
-      void Promise.all([
-        run(dimRef.current, [{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "linear" }),
-        run(sheetRef.current, [{ opacity: 0, transform: "translateY(16px) scale(0.98)" }, { opacity: 1, transform: "none" }], { duration: 320, delay: 80, easing: OUT }),
-      ]).then(() => setPhase((p) => (p === "in" ? "open" : p)));
+      const open =
+        sheet === "fade"
+          ? run(sheetRef.current, [{ opacity: 0, transform: "translateY(16px) scale(0.98)" }, { opacity: 1, transform: "none" }], { duration: 320, delay: 80, easing: OUT })
+          : (() => {
+              const s = sheet === "rise"
+                ? springFrames(0.6, 14, (k) => ({ opacity: Math.min(1, k * 2), transform: `translateY(${(1 - k) * 40}px)` }))
+                : springFrames(0.5, 15, (k) => ({ opacity: Math.min(1, k * 2.5), transform: `scale(${0.86 + 0.14 * k})` }));
+              return run(sheetRef.current, s.frames, { duration: s.ms, delay: 40, easing: "linear" });
+            })();
+      void Promise.all([run(dimRef.current, [{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: "linear" }), open])
+        .then(() => setPhase((p) => (p === "in" ? "open" : p)));
       setPhase("in");
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -263,7 +299,7 @@ function SchoolInside({ topic, from, onClosed, onStart, art }: { topic: WorldTop
   );
 }
 
-export function SchoolWorld({ name, gradeId, gradeLabel, onGradeSign, corner, topics, onStart, celebrate, showProfessor = true }: SchoolWorldProps) {
+export function SchoolWorld({ name, gradeId, gradeLabel, onGradeSign, corner, topics, onStart, celebrate, showProfessor = true, openStyle = 2 }: SchoolWorldProps) {
   const [openId, setOpenId] = useState<string | null>(null);
   // Where the opened school was on screen: the map scrolls it into place before the sheet opens.
   const [openFrom, setOpenFrom] = useState<DOMRect | null>(null);
@@ -407,6 +443,7 @@ export function SchoolWorld({ name, gradeId, gradeLabel, onGradeSign, corner, to
           topic={open}
           art={artOf(gradeId)}
           from={openFrom}
+          style={openStyle}
           onClosed={() => setOpenId(null)}
           onStart={(l) => onStart(open.id, l)}
         />
