@@ -7,9 +7,9 @@
 - [x] Implementation — developer — 2026-12-12
 - [x] Tests — qa — 2026-12-12
 
-**Current phase:** tests — ממתין ל-PR
+**Current phase:** done — מוזג ל-`main`
 **Branch:** `feature/school-open-bounce`
-**PR:** https://github.com/eyalzur/learn-math/pull/170
+**PR:** https://github.com/eyalzur/learn-math/pull/170 — מוזג 2026-12-13
 
 ## Open questions / blockers
 None.

@@ -4,7 +4,7 @@ title: "פתיחת דף הבית במפה: קפיצי (באונס)"
 description: "נגיעה בבית במפת הילדים: הבית קופץ לאמצע המסך על קפיץ מרוסן, ואז הדף יוצא מהאמצע בקפיצי (scale 0.86 ל-1). סגירה בלי שינוי."
 tags: [feature, kids, map, motion, ui]
 x-kb-aliases: ["school-open-bounce", "באונס", "שובב", "SCROLL_SPRING", "SHEET_SPRING", "פתיחה קפיצית"]
-status: draft
+status: stable
 sources:
   - {id: code, title: "SchoolWorld.tsx", resource: ../../src/cloud/SchoolWorld.tsx, x-kb-hash: ""}
   - {id: docs, title: "docs", resource: ../../docs/features/school-open-bounce/status.md, x-kb-hash: ""}
