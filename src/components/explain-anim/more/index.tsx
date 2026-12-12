@@ -4,6 +4,7 @@ import { balanceScene, convertScene, planeScene, powerScene, stepsScene } from "
 import { areaModelScene, boxScene, circleScene, compositeScene, prismScene, rectScene, shapeAreaScene } from "./areaScenes";
 import { arrayScene, chartScene, lengthsScene, probScene } from "./dataScenes";
 import { cubeStoryScene } from "./storyScene";
+import { pieAddScene, pieEquivScene } from "./pieScenes";
 import { fracAddScene, fracCompareScene, fracDivScene, fracEquivScene, fracMixedScene, fracMulScene, fracOfScene } from "./fracScenes";
 import { angleScene, polyScene, quadScene, similarScene } from "./geoScenes";
 import { nlineScene, rayScene } from "./lineScenes";
@@ -20,8 +21,8 @@ export function moreSceneFor(a: MoreAnimation): Scene {
     case "longDiv": return longDivScene(a.n, a.d, a.ask);
     case "array": return arrayScene(a.total, a.cols, a.ask);
     case "fracOf": return fracOfScene(a.n, a.f);
-    case "fracEquiv": return fracEquivScene(a.f, a.toDen);
-    case "fracAdd": return fracAddScene(a.a, a.b, a.op, a.den);
+    case "fracEquiv": return pieEquivScene(a.f[0], a.f[1], a.toDen) ?? fracEquivScene(a.f, a.toDen);
+    case "fracAdd": return (a.a[1] === a.den && a.b[1] === a.den ? pieAddScene(a.a[0], a.b[0], a.op, a.den) : null) ?? fracAddScene(a.a, a.b, a.op, a.den);
     case "fracMixed": return fracMixedScene(a.whole, a.f, a.ask);
     case "fracMul": return fracMulScene(a.a, a.b);
     case "fracDiv": return fracDivScene(a.n, a.f);
