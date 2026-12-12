@@ -9,7 +9,7 @@
 
 **Current phase:** tests — ממתין ל-PR
 **Branch:** `feature/school-open-bounce`
-**PR:** not opened yet
+**PR:** https://github.com/eyalzur/learn-math/pull/170
 
 ## Open questions / blockers
 None.
