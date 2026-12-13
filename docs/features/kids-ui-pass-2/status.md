@@ -9,7 +9,7 @@
 
 **Current phase:** tests — ממתין ל-PR
 **Branch:** `feature/kids-ui-pass-2`
-**PR:** not opened yet
+**PR:** https://github.com/eyalzur/learn-math/pull/171
 
 ## Open questions / blockers
 None.
