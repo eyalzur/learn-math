@@ -13,6 +13,8 @@ export default defineConfig({
   build: {
     outDir: 'dist-demo',
     emptyOutDir: true,
+    // Pictures inlined too, so the one-file preview shows the buildings and the professor.
+    assetsInlineLimit: 100_000_000,
     rollupOptions: { output: { inlineDynamicImports: true } },
   },
 })

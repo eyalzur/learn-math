@@ -5,7 +5,7 @@ import professor from "../assets/world/professor.webp";
 import bg from "../assets/world/bg-campus.webp";
 import "./world.css";
 import { Professor } from "./Professor";
-import { GRADE_ART, SCHOOL_ART, themeOf, topicGlyph, type Art } from "./worldArt";
+import { artOf, themeOf, topicGlyph, type Art } from "./worldArt";
 
 /**
  * The kids' home screen as a world of schools (mock stage — see docs/design/school-world/).
@@ -15,7 +15,6 @@ import { GRADE_ART, SCHOOL_ART, themeOf, topicGlyph, type Art } from "./worldArt
  * says what to do next in one big bubble.
  */
 
-const artOf = (gradeId: string): Art => GRADE_ART[gradeId] ?? SCHOOL_ART;
 
 export interface WorldLesson {
   at: string;

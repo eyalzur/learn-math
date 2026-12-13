@@ -56,7 +56,7 @@ export function QuestionExplanation({ bundle, speak, autoPlayMs }: QuestionExpla
             type="button"
             className="speak-button"
             onClick={speak.onToggle}
-            aria-label={speak.active ? "עצרו את ההקראה" : "הקריאו לי את ההסבר"}
+            aria-label={speak.active ? "עצירת ההקראה" : "הקראת ההסבר"}
           >
             {speak.active ? "⏹" : "🔊"}
           </button>

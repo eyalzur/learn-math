@@ -5,14 +5,17 @@ import type { SettingsValues } from "../lib/settingsVisibility";
 import { AVATARS } from "../data/avatars";
 import { GRADE_ART, SCHOOL_ART, themeOf } from "./worldArt";
 import { CHANGELOG } from "../data/changelog";
+import { BackButton, CloseButton } from "./NavButtons";
 import { APP_VERSION } from "../data/version";
 
 /**
  * The avatar in the map's top-right corner and everything behind it (docs/features/kids-profile-menu):
  * a menu — update profile, choose a grade, settings, what's new (docs/features/kids-version-menu) — each
  * opening its own dialog. One dialog at a time.
- * Closing or cancelling goes back one step (user, 2026-12-05): a dialog returns to the menu, the menu to
- * the map — with its button, a tap on the backdrop, or Escape. Picking a grade goes straight to the map.
+ * Closing or cancelling goes back one step (user, 2026-12-05, kept 2026-12-13): a dialog returns to the menu,
+ * the menu to the map — with its button, a tap on the backdrop, or Escape. Picking a grade goes straight to
+ * the map. The menu has ✕ at the top; a dialog behind it has "→ חזרה" (UI pass round 2). The grade list opened
+ * from the map's sign was never in the menu: it has ✕, and everything there goes back to the map.
  */
 export interface KidMenuProps {
   name: string;
@@ -59,12 +62,18 @@ export function KidMenu(props: KidMenuProps) {
   };
   const close = () => go("none");
   const back = () => go("menu");
+  /** Where the grade list was opened from: the menu (back returns there) or the map's sign (back is the map). */
+  const [gradeFrom, setGradeFrom] = useState<"menu" | "sign">("menu");
+  const stepBack = (v: Open) => go(v === "menu" || (v === "grade" && gradeFrom === "sign") ? "none" : "menu");
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   // The grade sign on the map opens the grade list straight away (user, 2026-12-11: "כל כיתה גם תפתח").
   const gradeTick = props.openGrade ?? 0;
   useEffect(() => {
-    if (gradeTick > 0) go("grade");
+    if (gradeTick > 0) {
+      setGradeFrom("sign");
+      go("grade");
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gradeTick]);
 
@@ -72,7 +81,7 @@ export function KidMenu(props: KidMenuProps) {
   useEffect(() => {
     if (view === "none") return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") go(view === "menu" ? "none" : "menu");
+      if (e.key === "Escape") stepBack(view);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -86,10 +95,13 @@ export function KidMenu(props: KidMenuProps) {
     switch (v) {
       case "menu":
         return (
-          <Shell key={v} {...common} title={`שלום, ${name}`} titleId="kid-menu-title" onClose={close} head={<div className="kid-menu-avatar" aria-hidden="true">{avatarEmoji}</div>}>
+          <Shell key={v} {...common} title={`שלום, ${name}`} titleId="kid-menu-title" onClose={close} nav="close" head={<div className="kid-menu-avatar" aria-hidden="true">{avatarEmoji}</div>}>
             <div className="kid-menu-rows">
               <MenuRow icon="🙂" label="הפרופיל שלי" onClick={() => go("profile")} />
-              <MenuRow icon="🏫" label="בחירת כיתה" detail={props.grades.find((g) => g.id === gradeId)?.label} onClick={() => go("grade")} />
+              <MenuRow icon="🏫" label="בחירת כיתה" detail={props.grades.find((g) => g.id === gradeId)?.label} onClick={() => {
+                setGradeFrom("menu");
+                go("grade");
+              }} />
               {settings && <MenuRow icon="⚙️" label="הגדרות" onClick={() => go("settings")} />}
               <MenuRow icon="✨" label="מה חדש" onClick={() => go("news")} />
             </div>
@@ -99,7 +111,7 @@ export function KidMenu(props: KidMenuProps) {
         return <ProfileDialog key={v} {...props} layer={common} onClose={back} />;
       case "grade":
         return (
-          <Shell key={v} {...common} title="לאיזו כיתה הולכים?" titleId="kid-grade-title" onClose={back} closeLabel="חזרה" wide>
+          <Shell key={v} {...common} title="לאיזו כיתה הולכים?" titleId="kid-grade-title" onClose={() => stepBack("grade")} nav={gradeFrom === "sign" ? "close" : "back"} wide>
             <div className="kid-grade-grid">
               {props.grades.map((g) => {
                 const theme = themeOf(g.id);
@@ -129,7 +141,7 @@ export function KidMenu(props: KidMenuProps) {
         );
       case "news":
         return (
-          <Shell key={v} {...common} title="מה חדש" titleId="kid-news-title" onClose={back} closeLabel="חזרה">
+          <Shell key={v} {...common} title="מה חדש" titleId="kid-news-title" onClose={back} nav="back">
             <ul className="kid-news-list">
               {CHANGELOG.map((e) => (
                 <li key={e.version} className={`kid-news-entry${e.version === APP_VERSION ? " now" : ""}`}>
@@ -176,7 +188,7 @@ export function KidMenu(props: KidMenuProps) {
       </button>
 
       {/* A tap on the dim (reachable while a panel is still growing) steps back like a tap outside. */}
-      {shown && <div className={`kid-dim${view === "none" ? " out" : ""}`} aria-hidden="true" onClick={() => view !== "none" && go(view === "menu" ? "none" : "menu")} />}
+      {shown && <div className={`kid-dim${view === "none" ? " out" : ""}`} aria-hidden="true" onClick={() => view !== "none" && stepBack(view)} />}
       {leaving !== "none" && leaving !== view && panel(leaving, false)}
       {view !== "none" && panel(view, true)}
     </>
@@ -214,7 +226,7 @@ function ProfileDialog({ name, avatarId, onSaveProfile, onClose, layer }: KidMen
   };
 
   return (
-    <Shell {...layer} title="הפרופיל שלי" titleId="kid-profile-title" onClose={onClose} hideClose>
+    <Shell {...layer} title="הפרופיל שלי" titleId="kid-profile-title" onClose={onClose} nav="back">
       <form
         className="kid-profile-form"
         onSubmit={(e) => {
@@ -227,9 +239,8 @@ function ProfileDialog({ name, avatarId, onSaveProfile, onClose, layer }: KidMen
         <AvatarPicker value={avatar} onChange={setAvatar} compact />
         <div className="kid-profile-actions">
           <button type="submit" className="kid-primary" disabled={!canSave}>{state === "saving" ? "שומר…" : "שמירה"}</button>
-          <button type="button" className="kid-secondary" onClick={onClose}>ביטול</button>
         </div>
-        {state === "failed" && <p className="kid-profile-error" role="alert">לא נשמר — אין חיבור. נסו שוב.</p>}
+        {state === "failed" && <p className="kid-profile-error" role="alert">לא נשמר, אין חיבור. מנסים שוב עם "שמירה".</p>}
       </form>
     </Shell>
   );
@@ -243,7 +254,7 @@ interface LayerProps {
 
 /** One panel: a full-screen layer (a tap on it outside the card closes) holding the card. The layer is
  *  what animates; the dim backdrop under it stays put while panels change. */
-function Shell({ title, titleId, onClose, children, head, wide, hideClose, closeLabel = "סגירה", className, inert, "aria-hidden": hidden }: LayerProps & { title: string; titleId: string; onClose: () => void; children: ReactNode; head?: ReactNode; wide?: boolean; hideClose?: boolean; closeLabel?: string }) {
+function Shell({ title, titleId, onClose, children, head, wide, nav, className, inert, "aria-hidden": hidden }: LayerProps & { title: string; titleId: string; onClose: () => void; children: ReactNode; head?: ReactNode; wide?: boolean; nav: "close" | "back" }) {
   const card = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!inert) card.current?.focus({ preventScroll: true });
@@ -251,14 +262,10 @@ function Shell({ title, titleId, onClose, children, head, wide, hideClose, close
   return (
     <div className={className} inert={inert} aria-hidden={hidden} onClick={onClose}>
       <div ref={card} tabIndex={-1} className={`kid-dialog${wide ? " wide" : ""}`} role="dialog" aria-modal="true" aria-labelledby={titleId} onClick={(e) => e.stopPropagation()}>
+        {nav === "close" ? <CloseButton onClick={onClose} /> : <BackButton onClick={onClose} />}
         {head}
         <h2 className="kid-dialog-title" id={titleId}>{title}</h2>
         <div className="kid-dialog-body">{children}</div>
-        {!hideClose && (
-          <div className="kid-dialog-actions">
-            <button type="button" className="kid-secondary" onClick={onClose}>{closeLabel}</button>
-          </div>
-        )}
       </div>
     </div>
   );

@@ -800,13 +800,16 @@ button {
   padding: 10px 28px;
   border-radius: 8px;
   border: none;
-  background: var(--accent);
+  /* The strong pink behind white text (5.39:1): "בדיקה", "יצירה" and the like were white on the light
+     pink, 2.58:1 (UI pass round 2, docs/features/kids-ui-pass-2). */
+  background: var(--accent-strong, #c4257a);
   color: #fff;
   cursor: pointer;
 }
 
 button:disabled {
-  opacity: 0.5;
+  background: #d9cfe0;
+  color: #6b5a78;
   cursor: not-allowed;
 }
 
@@ -841,7 +844,7 @@ button.secondary {
 .topic-card,
 .level-card,
 .style-card,
-button:not(.app-version):not(.link-button):not(.speak-button) {
+button:not(.app-version):not(.kid-close):not(.kid-back):not(.kr-home):not(.link-button):not(.speak-button) {
   box-shadow: 0 5px 0 var(--accent-border);
   /* No transition on transform/box-shadow here on purpose: an animated press looked
      nicer by eye, but a transition keeps the element's bounding box moving between
@@ -981,7 +984,7 @@ button:active:not(:disabled):not(.app-version):not(.link-button) {
   .topic-card,
   .level-card,
   .style-card,
-  button:not(.app-version),
+  button:not(.app-version):not(.kid-close):not(.kid-back):not(.kr-home),
   .corner-flash,
   .feedback.correct,
   .burst-star {
@@ -1020,8 +1023,8 @@ button:active:not(:disabled):not(.app-version):not(.link-button) {
    found live: cards' own animation/animation-delay were being overridden despite
    looking like the right rule should apply, including beating the hover/focus/active
    pause rule below (which is why that rule also repeats this full selector for its
-   button branch, not just `button:not(.app-version)`). */
-button:not(.app-version):not(.speak-button):not(.hint-button):not(.link-button):not(.student-card-delete):not(.settings-button):not(.profile-chip):not(.avatar-option):not(.profile-close):not(.student-card):not(.grade-card):not(.topic-card):not(.level-card):not(.style-card) {
+   button branch, not just `button:not(.app-version):not(.kid-close):not(.kid-back):not(.kr-home)`). */
+button:not(.app-version):not(.kid-close):not(.kid-back):not(.kr-home):not(.speak-button):not(.hint-button):not(.link-button):not(.student-card-delete):not(.settings-button):not(.profile-chip):not(.avatar-option):not(.profile-close):not(.student-card):not(.grade-card):not(.topic-card):not(.level-card):not(.style-card) {
   /* Every matching element gets the identical animation; a negative delay equal to its
      own index means each one is already partway through its own timeline from frame
      one — the classic "staggered cycle" trick, no JS timing involved. The delay-per-step
@@ -1071,7 +1074,7 @@ button:not(.app-version):not(.speak-button):not(.hint-button):not(.link-button):
 /* Paused, not fighting — a card/button already reacting to a real press (ledge-press,
    hover) shouldn't also be mid-breath at the same time.
    The button branch repeats the full six-`:not()` selector above, not the shorter
-   `button:not(.app-version)` — found live that the shorter form's lower specificity
+   `button:not(.app-version):not(.kid-close):not(.kid-back):not(.kr-home)` — found live that the shorter form's lower specificity
    (0,2,1) lost outright to the idle-breathe button rule's (0,6,1) for any element that
    also matches it, so :hover/:focus/:active never paused anything. Matching the same
    specificity here is what makes the override actually win. */
@@ -1085,8 +1088,8 @@ button:not(.app-version):not(.speak-button):not(.hint-button):not(.link-button):
 .level-card:active,
 .style-card:focus,
 .style-card:active,
-button:not(.app-version):not(.speak-button):not(.hint-button):not(.link-button):not(.student-card-delete):not(.settings-button):not(.profile-chip):not(.avatar-option):not(.profile-close):not(.student-card):not(.grade-card):not(.topic-card):not(.level-card):not(.style-card):focus,
-button:not(.app-version):not(.speak-button):not(.hint-button):not(.link-button):not(.student-card-delete):not(.settings-button):not(.profile-chip):not(.avatar-option):not(.profile-close):not(.student-card):not(.grade-card):not(.topic-card):not(.level-card):not(.style-card):active {
+button:not(.app-version):not(.kid-close):not(.kid-back):not(.kr-home):not(.speak-button):not(.hint-button):not(.link-button):not(.student-card-delete):not(.settings-button):not(.profile-chip):not(.avatar-option):not(.profile-close):not(.student-card):not(.grade-card):not(.topic-card):not(.level-card):not(.style-card):focus,
+button:not(.app-version):not(.kid-close):not(.kid-back):not(.kr-home):not(.speak-button):not(.hint-button):not(.link-button):not(.student-card-delete):not(.settings-button):not(.profile-chip):not(.avatar-option):not(.profile-close):not(.student-card):not(.grade-card):not(.topic-card):not(.level-card):not(.style-card):active {
   animation-play-state: paused;
 }
 
@@ -1108,7 +1111,7 @@ button:not(.app-version):not(.speak-button):not(.hint-button):not(.link-button):
   .topic-card:hover,
   .level-card:hover,
   .style-card:hover,
-  button:not(.app-version):not(.speak-button):not(.hint-button):not(.link-button):not(.student-card-delete):not(.settings-button):not(.profile-chip):not(.avatar-option):not(.profile-close):not(.student-card):not(.grade-card):not(.topic-card):not(.level-card):not(.style-card):hover {
+  button:not(.app-version):not(.kid-close):not(.kid-back):not(.kr-home):not(.speak-button):not(.hint-button):not(.link-button):not(.student-card-delete):not(.settings-button):not(.profile-chip):not(.avatar-option):not(.profile-close):not(.student-card):not(.grade-card):not(.topic-card):not(.level-card):not(.style-card):hover {
     animation-play-state: paused;
   }
 }
@@ -1175,7 +1178,7 @@ body:has(
   .topic-card,
   .level-card,
   .style-card,
-  button:not(.app-version),
+  button:not(.app-version):not(.kid-close):not(.kid-back):not(.kr-home),
   #root::before {
     animation: none !important;
   }

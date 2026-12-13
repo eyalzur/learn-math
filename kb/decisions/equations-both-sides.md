@@ -16,6 +16,7 @@ generated: {by: "claude-code/claude-sonnet-5-5", at: "2026-12-11T12:00:00Z"}
 
 * **צורה:** `x − 6 + 6 = 10 + 6` ואז `x = 16`; `2x ÷ 2 = 8 ÷ 2` ואז `x = 4`.
 * **ציטוטים:** "אנחנו לא מעבירים את ה-14 צד. אנחנו מורידים 14 בשני הצדדים"; "כל מעבר הוא פתרון של פעולה אחת".
+* **מינוח (כיתה ח׳):** "אגף" ו"צדדים" נשארים שניהם, לסירוגין, כדי שהילדים ילמדו את שני המונחים (המשתמש, 2026-12-13: "אפשר לכתוב צדדים ואגף לסירוגין כדי ללמוד טרמינולוגיה"). לא מאחדים למונח אחד.
 * **קוד:** `solveEquation`, `equationOfPrompt`, `equationSteps` ב-`src/data/equationSteps.ts`.[^steps] `explain.ts` דורס את השלבים הכתובים של שאלות משוואה;[^explain] `legacyAnim.ts` (`solve`)[^legacy] ו-`more/grade7.ts` (אנימציית `eqBothSides`)[^g7] משתמשים באותה שורה.
 * **מחלק שלילי** נכתב במילים "במינוס 2", כי [כלל התוכן](/features/content-rules.md) אוסר סימני חשבון בכותרות שלבים.
 * **בדיקה:** `tests/e2e/equations-both-sides.spec.ts`.[^spec] מסמכים: `docs/features/equations-both-sides/`.

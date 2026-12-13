@@ -1,0 +1,15 @@
+# סבב UI על אפליקציית הילדים (סבב 2)
+
+## Progress
+- [x] Product spec — product-manager — 2026-12-13
+- [x] Design — app-designer (ux-ui-reviewer round 2) — 2026-12-13
+- [x] Architecture — tech-lead — 2026-12-13
+- [x] Implementation — developer — 2026-12-13
+- [x] Tests — qa — 2026-12-13
+
+**Current phase:** tests — ממתין ל-PR
+**Branch:** `feature/kids-ui-pass-2`
+**PR:** not opened yet
+
+## Open questions / blockers
+None.

@@ -1,6 +1,7 @@
 import { PACE_LEVELS } from "../data/adaptivePace";
 import { speechSupported } from "../data/speech";
 import { NIKUD_MODES } from "../data/preferences";
+import { BackButton } from "../cloud/NavButtons";
 import type { SettingsValues } from "../lib/settingsVisibility";
 
 /**
@@ -49,6 +50,8 @@ export function SettingsDialog({
         aria-labelledby="settings-title"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Opened from the kids' menu: one step back to it (UI pass round 2, docs/features/kids-ui-pass-2). */}
+        <BackButton onClick={onClose} />
         <h2 className="settings-title" id="settings-title">
           הגדרות
         </h2>
@@ -61,7 +64,7 @@ export function SettingsDialog({
               </span>
               <span className="read-aloud-text">
                 <span className="read-aloud-title">להקריא את השאלות בקול</span>
-                <span className="read-aloud-note">מומלץ למי שעדיין לומד/ת לקרוא</span>
+                <span className="read-aloud-note">למי שעוד לומדים לקרוא</span>
               </span>
               <button
                 type="button"
@@ -155,11 +158,6 @@ export function SettingsDialog({
           )}
         </div>
 
-        <div className="settings-actions">
-          <button type="button" className="secondary" onClick={onClose}>
-            סגירה
-          </button>
-        </div>
       </div>
     </div>
   );
