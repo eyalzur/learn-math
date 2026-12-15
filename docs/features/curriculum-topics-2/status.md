@@ -9,7 +9,7 @@
 
 **Current phase:** tests — ממתין ל-PR
 **Branch:** `feature/curriculum-topics-2` (on top of `feature/choice-answers`)
-**PR:** not opened yet
+**PR:** https://github.com/eyalzur/learn-math/pull/174
 
 ## Open questions / blockers
 None.
