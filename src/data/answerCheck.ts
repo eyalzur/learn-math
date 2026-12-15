@@ -52,6 +52,7 @@ export function judge(question: Question, typed: Typed): "right" | "wrong" | "no
 
 /** The right answer as the feedback line writes it: "7/8", "−3", "2.5". */
 export function answerText(question: Question): string {
+  if (question.options) return question.options[question.answer] ?? "";
   if (question.answerFraction) return `${question.answerFraction[0]}/${question.answerFraction[1]}`;
   return question.answer < 0 ? `−${-question.answer}` : String(question.answer);
 }

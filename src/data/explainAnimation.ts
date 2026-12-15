@@ -52,6 +52,9 @@ export type ExplainAnimation =
 const inRange = (lo: number, hi: number, ...ns: number[]) => ns.every((n) => Number.isInteger(n) && n >= lo && n <= hi);
 
 export function explainAnimation(question: Question): ExplainAnimation | null {
+  // A tap-to-answer question (docs/features/choice-answers/) has an index for an answer; its
+  // picture is checked against the number it is about instead, and has none without one.
+  if (question.options) return question.animValue === undefined ? null : explainAnimation({ ...question, options: undefined, answer: question.animValue });
   const style = (question as { style?: string }).style;
   // The original grade-6 and grade-8 topics carry neither: read the picture from the prompt
   // (docs/features/legacy-explain-anims), first candidate that ends on the answer wins.

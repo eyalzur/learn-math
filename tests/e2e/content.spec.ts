@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { evalLine } from "../../src/data/moreAnim";
 import { grades, promptSegments } from "../../src/data/curriculum";
 import type { Question } from "../../src/data/curriculum";
 import { explainQuestion } from "../../src/data/explain";
@@ -442,6 +443,38 @@ test("a two-answer question offers exactly the two numbers its prompt names, and
     if (named.length !== 2 || named[0] !== a || named[1] !== b) {
       wrong.push(`${q.id}: choices [${a}, ${b}] are not the numbers the prompt names in order (${named.join(", ")})`);
     }
+  }
+  expect(wrong, `\n${wrong.join("\n")}\n`).toEqual([]);
+});
+
+test("a tap-to-answer question has 2–4 different labels, its answer is one of them, and a picture to go with it", () => {
+  // docs/features/choice-answers/: `options` swaps the number pad for labelled buttons and
+  // `answer` becomes an index, so an index out of range is a question nobody can get right.
+  const wrong: string[] = [];
+  for (const { q } of everyQuestion()) {
+    if (!q.options) continue;
+    const o = q.options;
+    if (o.length < 2 || o.length > 4) wrong.push(`${q.id}: ${o.length} options`);
+    if (new Set(o).size !== o.length || o.some((l) => !l.trim())) wrong.push(`${q.id}: options repeat or are empty (${o.join(" | ")})`);
+    if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= o.length) wrong.push(`${q.id}: answer ${q.answer} is not an option index`);
+    if (q.choices) wrong.push(`${q.id}: both choices and options`);
+    if (q.animValue === undefined) wrong.push(`${q.id}: no animValue, so no picture`);
+  }
+  expect(wrong, `\n${wrong.join("\n")}\n`).toEqual([]);
+});
+
+test("a '<, =, >' question's answer is the sign that is true for its two sides", () => {
+  // Recomputed from the prompt itself: the two sides around "__" are worked out and compared,
+  // independently of the generator that chose the answer.
+  const wrong: string[] = [];
+  for (const { q } of everyQuestion()) {
+    if (!q.options || q.options.join("") !== "<=>") continue;
+    const m = /`([^`]*)__([^`]*)`/.exec(q.prompt) ?? /^([^_]*)__([^_]*)$/.exec(q.prompt);
+    if (!m) { wrong.push(`${q.id}: no "a __ b" in ${q.prompt}`); continue; }
+    const [l, r] = [evalLine(m[1].trim()), evalLine(m[2].trim())];
+    if (l === null || r === null) { wrong.push(`${q.id}: cannot work out ${m[1]} or ${m[2]}`); continue; }
+    const sign = l < r ? 0 : l === r ? 1 : 2;
+    if (Math.abs(l - r) < 1e-9 ? q.answer !== 1 : q.answer !== sign) wrong.push(`${q.id}: ${m[1]} vs ${m[2]} should be ${q.options[sign]}`);
   }
   expect(wrong, `\n${wrong.join("\n")}\n`).toEqual([]);
 });

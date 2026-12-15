@@ -70,7 +70,8 @@ function hintsLeakAnswer(prompt: string, answer: number, hints: readonly [string
  *  tell the difference either. */
 export function withoutLeakingHints(build: () => Question): Question {
   let question = build();
-  for (let i = 0; i < 20 && hintsLeakAnswer(question.prompt, question.answer, question.hints); i++) {
+  // An options question's answer is an index, not a number a hint could give away.
+  for (let i = 0; i < 20 && !question.options && hintsLeakAnswer(question.prompt, question.answer, question.hints); i++) {
     question = build();
   }
   return question;

@@ -12,7 +12,7 @@ import { AngleShape } from "./AngleShape";
 import { AutoReadPrompt } from "./AutoReadPrompt";
 import { ClockFace } from "./ClockFace";
 import { NumberPad } from "./NumberPad";
-import { TwoChoiceButtons } from "./TwoChoiceButtons";
+import { ChoiceButtons } from "./ChoiceButtons";
 import { QuantityDots } from "./QuantityDots";
 import { QuestionExplanation } from "./QuestionExplanation";
 import { QuestionScreenTemplate } from "./QuestionScreenTemplate";
@@ -241,7 +241,11 @@ export function Practice({
    */
   function questionParts(): string[] {
     const prompt = isWordProblem ? question.prompt : `\`${question.prompt}\``;
-    return speechParts([prompt, ...question.hints.slice(0, hintsShown)]);
+    // A tap-to-answer question reads its buttons too, so a child who cannot read yet hears
+    // what to choose from (docs/features/choice-answers/). Signs are said in words.
+    const said: Record<string, string> = { "<": "קטן מ", ">": "גדול מ", "=": "שווה" };
+    const options = question.options ? [question.options.map((o) => said[o] ?? (/[\u0590-\u05FF]/.test(o) ? o : `\`${o}\``)).join(", או ")] : [];
+    return speechParts([prompt, ...options, ...question.hints.slice(0, hintsShown)]);
   }
 
   /** A typed answer, checked. The number pad's "בדיקה" and a physical Enter both land here. */
@@ -296,7 +300,8 @@ export function Practice({
     // the pre-increment value (see docs/features/scored-answer-practice/architecture.md).
     const updatedCorrectCount = isCorrect ? correctCount + 1 : correctCount;
     onAnswered(isCorrect, { answeredCount: index + 1, correctCount: updatedCorrectCount });
-    if (!isCorrect && !question.answerFraction) setDiagnosis(diagnose(question, parsed));
+    // No diagnosis for a tapped option: its value is an index, not a number someone worked out.
+    if (!isCorrect && !question.answerFraction && !question.options) setDiagnosis(diagnose(question, parsed));
   }
 
   function checkFollowUp() {
@@ -430,10 +435,10 @@ export function Practice({
         </>
       }
     >
-      {question.choices ? (
+      {question.choices || question.options ? (
         <>
-          <TwoChoiceButtons
-            choices={question.choices}
+          <ChoiceButtons
+            items={question.options ? question.options.map((label, value) => ({ label, value })) : question.choices!.map((v) => ({ label: String(v), value: v }))}
             answer={question.answer}
             chosen={chosen}
             feedback={feedback}

@@ -85,6 +85,19 @@ export interface Question {
    */
   choices?: readonly [number, number];
   /**
+   * A question answered by tapping one of 2–4 labelled buttons instead of typing a number
+   * (docs/features/choice-answers/): "<", "=", ">" for a comparison, "נכון" / "לא נכון", or a
+   * set of options ("ריבוע", "3/4", "פירמידה"). `answer` is then the index of the right label.
+   * Absent (every other question) means the number pad or `choices`, exactly as before.
+   */
+  options?: readonly string[];
+  /**
+   * For an `options` question only: the number its explanation picture ends on (the sum the
+   * comparison is about, the quotient a "true or false" rests on). explainAnimation.ts checks
+   * the picture against this instead of `answer`, which is just an index. Absent = no picture.
+   */
+  animValue?: number;
+  /**
    * The answer as a fraction to type — numerator and denominator — for questions answered
    * with the number pad's fraction key (docs/features/all-grades-topics/). `answer` then
    * holds n / d only so numeric code never meets `undefined`; correctness is judged on the

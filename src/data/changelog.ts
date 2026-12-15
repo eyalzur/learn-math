@@ -19,6 +19,11 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: "1.93.0",
+    icon: "🔘",
+    description: "סוגי תשובה חדשים: לוחצים על < = >, על \"נכון\" או \"לא נכון\", או בוחרים מתוך כמה אפשרויות.",
+  },
+  {
     version: "1.92.0",
     icon: "🥧",
     description: "אנימציות חדשות ב\"איך פותרים?\": כדור קופץ על מדרגות בחיבור, חיסור וסדרות, ופאי שנחתך לחלקים ומתחבר בשברים.",
