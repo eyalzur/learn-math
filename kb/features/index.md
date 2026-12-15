@@ -109,4 +109,5 @@
 * [תרגול אדפטיבי מתחיל לפי היסטוריה, לא מאפס בכל פעם](/features/adaptive-lesson-start.md) - כל נושא אדפטיבי (מיקה/רותם/עומר) יתחיל מרמת הקושי האחרונה שהתלמיד/ה הגיע/ה אליה בנושא הזה, לא תמיד מהרמה הקלה ביותר.
 * [תרגול בתשובה סופית + ניקוד וסטטיסטיקה](/features/scored-answer-practice.md) - מחליפים את תרגול-המחברת (ציור יד) בהקלדת תשובה סופית + משוב מיידי + הסבר על טעות + ניקוד וסטטיסטיקה שמצטברים לאורך זמן.
 * [תרגול שנקטע חוזר לנקודה המדויקת](/features/resume-interrupted-practice.md) - יציאה מתרגול באמצע (חזרה/סגירה/מעבר-תלמיד) וחזרה לאותו נושא/רמה/סגנון ממשיכה בדיוק מהשאלה, הציון החלקי, והשאלות-שכבר-נראו של אותה ריצה — לא מתחילה מחדש.
+* [curriculum-topics-2 — 77 נושאי תרגול חדשים לפי תוכנית משרד החינוך](/features/curriculum-topics-2.md) - 77 נושאי תרגול חדשים בכיתות א׳–ח׳ (מחולל שאלות לכל נושא, שלוש רמות), רבים עם כפתורי תשובה; נוספו בסוף מערך הנושאים של כל כיתה.
 * [Shared question-screen template](/features/question-screen-template.md) - One shared, parameterized component for every question-style screen (`Practice.tsx`, `TopicLesson.tsx`), replacing duplicated JSX, so a future optional piece (new hint type, animation, ...) is added once, not per-screen.

@@ -2,6 +2,8 @@
 
 ## 2026-12-15
 
+* **Creation** generated-topic-pictures — מלכודות מחוללי נושאים
+* **Creation** curriculum-topics-2 — 77 נושאים חדשים כיתות א׳–ח׳
 * **Update** rtl-math-direction — מלכודת קריאת צילומי RTL
 * **Creation** answer-buttons-before-topics — סדר: כפתורים ואז curriculum-topics-2
 * **Creation** choice-answers — כפתורי תשובה עם תוויות (options, animValue)
