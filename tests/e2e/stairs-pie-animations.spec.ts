@@ -97,7 +97,9 @@ test('every add, sub and sequence animation ends on the question\'s answer', () 
     const a = explainAnimation(q);
     if (!a || !['add', 'sub', 'sequence'].includes(a.kind)) continue;
     const cap = lastCaption(sceneFor(a)).replace(/[⁦-⁩]/g, '');
-    if (!new RegExp(`(^|[^\\d])${q.answer}([^\\d]|$)`).test(cap)) bad.push(`${q.id}: ${cap}`);
+    // A tap-to-answer question's answer is a button index; its picture ends on animValue.
+    const end = q.options ? q.animValue : q.answer;
+    if (!new RegExp(`(^|[^\\d])${end}([^\\d]|$)`).test(cap)) bad.push(`${q.id}: ${cap}`);
   }
   expect(bad).toEqual([]);
 });

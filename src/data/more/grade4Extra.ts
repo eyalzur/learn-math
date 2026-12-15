@@ -372,7 +372,7 @@ function remainderStoryQ(rng: Rng): QDef {
     answer: up ? groups + 1 : groups,
     hints: [`מחלקים ${bt(total)} ב-${bt(per)}`, up ? "מה עושים עם הילדים שנשארו? לא משאירים אף אחד!" : "קופסה שלא התמלאה — לא נחשבת"],
     steps: [{ label: "מחלקים:", math: `${total} = ${per} × ${groups} + ${rem}` }, { label: up ? "השארית צריכה עוד רכב:" : "רק הקופסאות המלאות:", math: up ? `${groups} + 1 = ${groups + 1}` : String(groups) }],
-    analogy: up ? "גם ילד אחד שנשאר צריך מקום ברכב" : "עוגיות שנשארו בחוץ — הן לא קופסה",
+    analogy: up ? "גם נוסע אחרון שנשאר בתחנה צריך מקום ברכב" : "עוגיות שנשארו בחוץ — הן לא קופסה",
     anim: { kind: "steps", lines: up ? [`${groups} + 1`, String(groups + 1)] : [`(${total} − ${rem}) ÷ ${per}`, String(groups)] },
   };
 }

@@ -303,7 +303,7 @@ function nearDoubleQ(rng: Rng): QDef {
     answer: a + b,
     hints: [`זה כמעט ${bt(`${a} + ${a}`)} — רק עוד אחד`, `כמה זה ${bt(`${a} + ${a}`)}?`],
     steps: [{ label: "קודם הכפול:", math: `${a} + ${a} = ${2 * a}` }, { label: "ועוד אחד:", math: `${2 * a} + 1 = ${a + b}` }],
-    analogy: "כמו שני אחים — אחד גבוה רק קצת יותר מהשני",
+    analogy: "כמו שני מגדלי קוביות — אחד גבוה רק בקובייה אחת",
     anim: { kind: "add", a: flip ? b : a, b: flip ? a : b },
   };
 }

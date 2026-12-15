@@ -1,0 +1,15 @@
+# עוד 77 נושאים לכל הכיתות
+
+## Progress
+- [x] Product spec — product-manager — 2026-12-16
+- [x] Design — app-designer — 2026-12-16
+- [x] Architecture — tech-lead — 2026-12-16
+- [x] Implementation — developer — 2026-12-16
+- [x] Tests — qa — 2026-12-16
+
+**Current phase:** tests — ממתין ל-PR
+**Branch:** `feature/curriculum-topics-2` (on top of `feature/choice-answers`)
+**PR:** not opened yet
+
+## Open questions / blockers
+None.
