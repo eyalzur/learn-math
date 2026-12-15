@@ -5,9 +5,9 @@ import { signQ } from "./grade2Extra";
 
 // ------------------------------------------------------------------ עיגול מספרים
 
-export function roundQ(rng: Rng, to: number, max: number): QDef {
+export function roundQ(rng: Rng, to: number, max: number, analogy = "כמו לומר \"השעה בערך שלוש\" כשהיא שלוש ושתי דקות"): QDef {
   const n = randInt(to + 1, max - 1, rng);
-  if (n % to === 0 || n % to === to / 2) return roundQ(rng, to, max);
+  if (n % to === 0 || n % to === to / 2) return roundQ(rng, to, max, analogy);
   const lo = Math.floor(n / to) * to, hi = lo + to;
   const answer = n - lo < hi - n ? lo : hi;
   const word = to === 10 ? "לעשרות" : to === 100 ? "למאות" : "לאלפים";
@@ -16,7 +16,7 @@ export function roundQ(rng: Rng, to: number, max: number): QDef {
     answer,
     hints: [`בין אילו שני מספרים עגולים נמצא ${bt(n)}?`, to === 10 ? "מסתכלים על ספרת היחידות: 5 ומעלה — מעגלים למעלה" : to === 100 ? "מסתכלים על ספרת העשרות: 5 ומעלה — מעגלים למעלה" : "מסתכלים על ספרת המאות: 5 ומעלה — מעגלים למעלה"],
     steps: [{ label: `${num(n)} נמצא בין ${num(lo)} ל-${num(hi)}.` }, { label: "הקרוב יותר:", math: num(answer) }],
-    analogy: "כמו לומר \"השעה בערך שלוש\" כשהיא שלוש ושתי דקות",
+    analogy,
     anim: { kind: "nline", lo, hi, tick: to / 10, start: n, hops: [{ to: answer, label: "הכי קרוב" }], ask: "land" },
   };
 }

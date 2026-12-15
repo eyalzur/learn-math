@@ -1,6 +1,7 @@
 import type { QuadShape } from "../moreAnim";
 import { QUAD_FACTS } from "../moreAnim";
 import { type QDef, type Rng, type TopicDef, bt, frac, gcd, ltr, num, oneOf, pick, randInt } from "./kit";
+import { GRADE4_EXTRA } from "./grade4Extra";
 
 /** Grade 4 (ד׳) — a new grade, nine topics. Numbers up to a million. */
 
@@ -344,4 +345,5 @@ export const rectAreaPerimeter: TopicDef = {
   tiers: [(rng) => rectQ(rng, "area"), (rng) => rectQ(rng, rng() < 0.6 ? "perimeter" : "area"), (rng) => rectQ(rng, rng() < 0.6 ? "side" : "perimeter")],
 };
 
-export const GRADE4: TopicDef[] = [numbersMillion, mulTwoDigit, longDivision, divisibility, fracEquivalent, mixedFractions, linesTriangles, quadrilaterals, rectAreaPerimeter];
+// docs/features/curriculum-topics-2: more, after these.
+export const GRADE4: TopicDef[] = [numbersMillion, mulTwoDigit, longDivision, divisibility, fracEquivalent, mixedFractions, linesTriangles, quadrilaterals, rectAreaPerimeter, ...GRADE4_EXTRA];
