@@ -1,4 +1,5 @@
 import { type QDef, type Rng, type TopicDef, bt, frac, gcd, ltr, num, oneOf, pick, r2, randInt } from "./kit";
+import { GRADE6_EXTRA } from "./grade6Extra";
 
 /** Grade 6 (ו׳): seven new topics, after the existing six. */
 
@@ -306,4 +307,5 @@ export const probability6: TopicDef = {
   tiers: [diceQ, (rng) => oneOf(rng, (r) => bagQ(r, false), diceQ), (rng) => bagQ(rng, true)],
 };
 
-export const GRADE6_MORE: TopicDef[] = [orderOfOps, fracDivide, circle6, boxVolume, mapScale, speed6, probability6];
+// docs/features/curriculum-topics-2: more, after these.
+export const GRADE6_MORE: TopicDef[] = [orderOfOps, fracDivide, circle6, boxVolume, mapScale, speed6, probability6, ...GRADE6_EXTRA];
