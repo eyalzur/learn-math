@@ -2,6 +2,9 @@
 
 ## 2026-12-15
 
+* **Update** rtl-math-direction — מלכודת קריאת צילומי RTL
+* **Creation** answer-buttons-before-topics — סדר: כפתורים ואז curriculum-topics-2
+* **Creation** choice-answers — כפתורי תשובה עם תוויות (options, animValue)
 * **Creation** playwright-jsx-in-specs — מלכודת JSX בספקים
 * **Creation** stairs-pie-animations — מדרגות ופאי אושרו
 
