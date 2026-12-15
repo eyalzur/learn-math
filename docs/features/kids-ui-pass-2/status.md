@@ -7,9 +7,9 @@
 - [x] Implementation — developer — 2026-12-13
 - [x] Tests — qa — 2026-12-13
 
-**Current phase:** tests — ממתין ל-PR
+**Current phase:** done — מוזג ל-`main` (56 בדיקות ענן עוברות)
 **Branch:** `feature/kids-ui-pass-2`
-**PR:** https://github.com/eyalzur/learn-math/pull/171
+**PR:** https://github.com/eyalzur/learn-math/pull/171 — מוזג 2026-12-15
 
 ## Open questions / blockers
 None.

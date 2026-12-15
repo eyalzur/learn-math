@@ -4,7 +4,7 @@ title: "מעבר UI שני על אפליקציית הילדים — כרטיס �
 description: "ב-/next/ סיבוב שני: רמות בכרטיס הסיום כבניין הכיתה, Varela Round למילים ו-Rubik למספרים, כפתורי ✕ ו-'→ חזרה' במקום כפתורי טקסט, כותרת תרגול עם פס התקדמות, וניסוח ניטרלי."
 tags: [feature, kids, ui, fonts, navigation, copy]
 x-kb-aliases: ["kids-ui-pass-2", "מעבר UI שני", "kid-fonts", "NavButtons", "kid-close", "kid-back", "lesson-bar"]
-status: draft
+status: stable
 sources:
   - {id: docs, title: "kids-ui-pass-2 docs", resource: ../../docs/features/kids-ui-pass-2/status.md}
   - {id: result, title: LevelResult.tsx, resource: ../../src/cloud/LevelResult.tsx}
