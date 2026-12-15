@@ -264,7 +264,8 @@ const RULES: {
       const numbersIn = (text: string) =>
         (text.match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
       // A number already in the question is a given, not a leak.
-      const isGiven = numbersIn(q.prompt).includes(q.answer);
+      // An options question's answer is a button index, not a number a hint could give away.
+      const isGiven = !!q.options || numbersIn(q.prompt).includes(q.answer);
 
       for (const hint of q.hints) {
         if (!hint.trim()) return "an empty hint";
