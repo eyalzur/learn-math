@@ -36,4 +36,4 @@ generated: {by: "claude/sonnet-5.5", at: "2026-12-04T15:00:00Z"}
 `src/components/explain-anim/`: `sceneKit.ts` (`Scene.h` = גובה לכל סצנה), `CubeStack.tsx`, `columnScene`, `groupScenes`, `ShapeFigure`+`shapeScenes`, `clockScenes`, `tensMatScene`. דף תצוגה: `previews/grade2-anim/` ([ארטיפקט](https://claude.ai/artifact/ABtHkpHZaM19CoCZzfwCCM)).
 
 # קשור
-[חיבור וחיסור עד 100](/features/grade2-addsub-to-100.md) · [שעון](/features/grade2-clock.md) · [סילבוס כיתה ב׳](/features/grade2-syllabus.md)
+[מדרגות ופאי](/features/stairs-pie-animations.md) (חיבור/חיסור/סדרות ושברים) · [חיבור וחיסור עד 100](/features/grade2-addsub-to-100.md) · [שעון](/features/grade2-clock.md) · [סילבוס כיתה ב׳](/features/grade2-syllabus.md)

@@ -1,5 +1,10 @@
 # Log
 
+## 2026-12-15
+
+* **Creation** playwright-jsx-in-specs — מלכודת JSX בספקים
+* **Creation** stairs-pie-animations — מדרגות ופאי אושרו
+
 ## 2026-12-12
 
 * **Update** school-open-motion — הפתיחה הוחלפה; school-world — קישור

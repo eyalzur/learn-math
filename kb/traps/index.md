@@ -8,4 +8,5 @@
 * [פאנל הנעילה מכסה UI קבוע — דיאלוגים חייבים z-index מעל 50](/traps/lock-panel-z-index.md) - ב-/next/ ‏.cloud-lock-panel (z-index 40) יושב מעל UI קבוע; כל מה שילד לא מחובר צריך להשתמש בו חייב z-index מעל 50.
 * [ריצות בדיקה מקבילות אינן מדידה](/traps/parallel-test-runs.md) - reuseExistingServer + workers מרובים = תחרות על שרת אחד. מריצים פעם אחת עם --workers=1.
 * [תלות מעגלית בין קבצי נתונים — מסך לבן](/traps/circular-data-imports.md) - grade1.ts קרא ל-level() מ-curriculum.ts שמייבא אותו בחזרה; TypeScript לא תופס. level() יושב ב-level.ts.
+* [Playwright מהדר JSX גם בקוד מיובא — צריך להמיר חזרה ל-React](/traps/playwright-jsx-in-specs.md) - בספק שמרנדר רכיבים דרך react-dom/server, JSX (גם בקובצי .tsx מיובאים) הופך לאובייקטי __pw_type ולא לאלמנטי React.
 * [StrictMode + Math.random() בנושא אדפטיבי — פלייקי רק ב-dev](/traps/strictmode-random-flaky.md) - כשל e2e לא-עקבי בנושא אדפטיבי הוא כנראה תקלת dev של React StrictMode, לא רגרסיה באתר החי.

@@ -79,7 +79,8 @@ export function stairsScene(c: StairsConfig): Scene {
         floor = floorAt(c.start); cx = L.x(c.start);
         // It drops in from above and lands with a squash.
         const d = clamp01(p / 0.7);
-        cy = floor - 9 - (1 - d * d) * 60;
+        // From the top of the drawing at most, so a ball starting on a high stair is never out of view.
+        cy = Math.max(12, floor - 9 - (1 - d * d) * 60);
         squash = d >= 1 ? Math.max(0, 1 - (p - 0.7) / 0.18) : 0;
       } else {
         const h = c.hops[k];
