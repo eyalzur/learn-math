@@ -23,7 +23,9 @@ function toReact(n: unknown): ReactNode {
     t = wrapped.get(type);
   }
   const { children, ...rest } = props;
-  return createElement(t as string, { ...rest, key: key ?? undefined }, toReact(children));
+  // Spread a JSX child list (as JSX does), so React does not ask for keys it never needed.
+  const kids = Array.isArray(children) ? children.map(toReact) : [toReact(children)];
+  return createElement(t as string, { ...rest, key: key ?? undefined }, ...kids);
 }
 const draw = (node: unknown) => renderToStaticMarkup(createElement('svg', null, toReact(node)));
 
