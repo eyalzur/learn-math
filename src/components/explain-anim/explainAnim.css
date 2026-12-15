@@ -128,3 +128,14 @@
 /* docs/features/all-grades-topics: Hebrew and maths text drawn in the new scenes. */
 .na-he { direction: rtl; unicode-bidi: plaintext; font-family: var(--sans); letter-spacing: 0; }
 .na-mnum { direction: ltr; font-family: var(--heading); letter-spacing: 0; }
+
+/* Ball on stairs (docs/features/stairs-pie-animations) */
+.st-stair { fill: #fde7f1; stroke: #f3b6d1; stroke-width: 1.5; transition: fill 200ms; }
+.st-stair.on { fill: #f9c6dd; }
+.st-stair.mark { stroke: #8b6fe8; stroke-width: 2.5; }
+.st-stair.end { fill: #f48fbf; stroke: var(--accent); stroke-width: 2.5; }
+.st-num { font: 700 14px Rubik, var(--heading); fill: var(--text-h); text-anchor: middle; direction: ltr; }
+.st-num.q { fill: #8b6fe8; font-size: 16px; }
+.st-floor { stroke: #e7b8cd; stroke-width: 2; stroke-linecap: round; }
+.st-hop { font: 700 14px Rubik, var(--heading); fill: var(--accent); text-anchor: middle; direction: ltr; }
+.st-glow { fill: none; stroke: var(--accent); stroke-width: 2.5; opacity: .55; }

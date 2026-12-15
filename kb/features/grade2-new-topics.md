@@ -24,7 +24,7 @@ generated: {by: "claude/opus-5.5", at: "2026-12-04T22:00:00Z"}
 
 # איך זה בנוי
 * כל מחולל קובע את האנימציה של השאלה בשדה `Question.anim` (אופציונלי). `explainAnimation()` מעדיף `anim` על פני ניחוש לפי `style`, ובודק אותו מול התשובה (`valid()`); אי-התאמה = בלי אנימציה.
-* סוגים חדשים: `ruler`, `coins`, `countUp` (עשרת הבאה ← עשרות ← שארית, `src/data/countUp.ts`), `fractionOf`, `pie`, `halfTens`, `pairs`, `sequence`. סצנות: `src/components/explain-anim/{measureScenes,fractionScenes,parityScenes,lineKit}.tsx`.
+* סוגים חדשים: `ruler`, `coins`, `countUp` (עשרת הבאה ← עשרות ← שארית, `src/data/countUp.ts`), `fractionOf`, `pie`, `halfTens`, `pairs`, `sequence` (הסצנה: כדור על מדרגות, ראו [מדרגות ופאי](/features/stairs-pie-animations.md)). סצנות: `src/components/explain-anim/{measureScenes,fractionScenes,parityScenes,lineKit}.tsx`.
 * 30 שאלות כתובות לכל נושא הוקפאו מהמחולל עם seed קבוע, ולכל אחת אנלוגיה משלה (כלל ב-`content.spec`: אנלוגיה לא חוזרת על עצמה).
 * רצף של סדרה בתוך משפט עברי עטוף ב-LRI/PDI (U+2066/U+2069).
 

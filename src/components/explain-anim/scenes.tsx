@@ -1,4 +1,5 @@
 import { moreSceneFor } from "./more";
+import { stairsAddScene, stairsSequenceScene, stairsSubScene } from "./stairsScenes";
 import { ltr, thenMath, type Scene } from "./sceneKit";
 import { scaleFor, rowY, beatT, ease, clamp01, LINE_Y } from "./geometry";
 import { NumberAxis } from "./NumberAxis";
@@ -13,7 +14,7 @@ import { shapesScene } from "./shapeScenes";
 import { hourScene, halfHourScene, elapsedScene } from "./clockScenes";
 import { rulerScene, coinsScene, countUpScene } from "./measureScenes";
 import { fractionOfScene, pieScene, halfTensScene } from "./fractionScenes";
-import { pairsScene, sequenceScene } from "./parityScenes";
+import { pairsScene } from "./parityScenes";
 
 export { ltr, thenMath, type Scene } from "./sceneKit";
 
@@ -314,8 +315,8 @@ export function sceneFor(a: ExplainAnimation): Scene {
     case "step": return stepScene(a.start, a.dir);
     case "compare": return compareScene(a.a, a.b, a.want);
     case "between": return betweenScene(a.lo, a.hi);
-    case "add": return addScene(a.a, a.b);
-    case "sub": return subScene(a.a, a.b);
+    case "add": return stairsAddScene(a.a, a.b);
+    case "sub": return stairsSubScene(a.a, a.b);
     case "place": return placeScene(a.n, a.focus);
     case "digitGap": return digitGapScene(a.n);
     case "toTarget": return toTargetScene(a.start, a.target);
@@ -333,7 +334,7 @@ export function sceneFor(a: ExplainAnimation): Scene {
     case "pie": return pieScene(a.parts, a.wholes);
     case "halfTens": return halfTensScene(a.n);
     case "pairs": return pairsScene(a.n, a.want);
-    case "sequence": return sequenceScene(a.terms, a.gap);
+    case "sequence": return stairsSequenceScene(a.terms, a.gap);
     default: return moreSceneFor(a);
   }
 }
