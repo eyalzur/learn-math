@@ -1,5 +1,6 @@
 import { solveEquation } from "../equationSteps";
 import { type QDef, type Rng, type TopicDef, bt, compareOnLine, ltr, num, oneOf, pick, r2, randInt, sn } from "./kit";
+import { GRADE7_EXTRA } from "./grade7Extra";
 
 /** Grade 7 (ז׳) — a new grade, nine topics. Signed numbers, first algebra, geometry. */
 
@@ -413,4 +414,5 @@ export const coordinates7: TopicDef = {
   tiers: [(rng) => coordQ(rng, false), (rng) => coordQ(rng, true), (rng) => oneOf(rng, distQ, (r) => coordQ(r, true))],
 };
 
-export const GRADE7: TopicDef[] = [negatives, signedOps, expressions7, equations7, powers7, parallelAngles, areas7, prisms7, coordinates7];
+// docs/features/curriculum-topics-2: more, after these.
+export const GRADE7: TopicDef[] = [negatives, signedOps, expressions7, equations7, powers7, parallelAngles, areas7, prisms7, coordinates7, ...GRADE7_EXTRA];
