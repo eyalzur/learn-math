@@ -1,4 +1,5 @@
 import { type QDef, type Rng, type TopicDef, bt, frac, gcd, lcm, num, oneOf, pick, r2, randInt } from "./kit";
+import { GRADE5_EXTRA } from "./grade5Extra";
 
 /** Grade 5 (ה׳) — a new grade, nine topics. Fractions, decimals, primes, area and angles. */
 
@@ -358,4 +359,5 @@ export const fracWord: TopicDef = {
   tiers: [ofStory, (rng) => oneOf(rng, remainStory, ofStory), (rng) => oneOf(rng, sumStory, remainStory)],
 };
 
-export const GRADE5: TopicDef[] = [fracUnlike, fracMul5, decimalsRead, decimalsAdd, shiftByTens, primes5, triangleArea, angles5, fracWord];
+// docs/features/curriculum-topics-2: more, after these.
+export const GRADE5: TopicDef[] = [fracUnlike, fracMul5, decimalsRead, decimalsAdd, shiftByTens, primes5, triangleArea, angles5, fracWord, ...GRADE5_EXTRA];
