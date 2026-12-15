@@ -1,6 +1,7 @@
 import { LEVEL_NAMES, type LevelIndex } from "../data/levels";
 import type { FinishResult } from "./server/types";
 import { Professor, type ProfessorMood } from "./Professor";
+import type { Art } from "./worldArt";
 import "./kid-screens.css";
 
 /** The words under the score (design §4, Copy): a headline, and the next step on its own line
@@ -44,11 +45,14 @@ function moodFor(r: FinishResult): ProfessorMood {
  */
 export function LevelResult({
   result,
+  art,
   nextLevel,
   onNext,
   onHome,
 }: {
   result: FinishResult;
+  /** The grade's three buildings: each level pill shows its building, as on the map and in the sheet. */
+  art: Art;
   /** The level the next lesson starts at — null when the server could not be reached. */
   nextLevel: LevelIndex | null;
   onNext: () => void;
@@ -99,7 +103,9 @@ export function LevelResult({
                 className={`kr-level${i === result.after ? " now" : ""}${i < result.after! ? " done" : ""}${up && i === result.after ? " up" : ""}`}
                 aria-current={i === result.after ? "step" : undefined}
               >
-                {name}
+                <img src={art[i]} alt="" draggable={false} />
+                <span className="kr-level-name">{name}</span>
+                <span className="kr-level-mark" aria-hidden="true">{i === result.after ? "הרמה שלך" : i < result.after! ? "✓" : ""}</span>
               </li>
             ))}
           </ol>
@@ -110,8 +116,8 @@ export function LevelResult({
         <button type="button" className="kr-next" onClick={onNext}>
           {nextLevel !== null ? `לשיעור הבא · רמה ${LEVEL_NAMES[nextLevel]}` : "לשיעור הבא"}
         </button>
-        <button type="button" className="link-button kr-home" onClick={onHome}>
-          חזרה למפה
+        <button type="button" className="kr-home" onClick={onHome}>
+          <span aria-hidden="true">🗺️</span> חזרה למפה
         </button>
       </div>
     </div>

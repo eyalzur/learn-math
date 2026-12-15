@@ -5,6 +5,11 @@
 * **Creation** playwright-jsx-in-specs — מלכודת JSX בספקים
 * **Creation** stairs-pie-animations — מדרגות ופאי אושרו
 
+## 2026-12-13
+
+* **Update** kids-profile-menu, equations-both-sides, weekly-lesson-cap — החלטות 2026-12-13
+* **Creation** kids-ui-pass-2 — סיבוב UI שני, הוכרע 2026-12-13
+
 ## 2026-12-12
 
 * **Update** school-open-motion — הפתיחה הוחלפה; school-world — קישור

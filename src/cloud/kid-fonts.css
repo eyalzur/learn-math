@@ -1,0 +1,33 @@
+/*
+ * One font for words, one for numbers, across the kids' app (UI pass round 2, docs/features/kids-ui-pass-2):
+ * words in Varela Round, numbers in Rubik. Loaded last (src/main.tsx), so it wins over the screens' own files.
+ * The parents' app does not load it and keeps Rubik.
+ *
+ * Varela Round has a single weight (400). Rather than rewrite the ~100 bold rules, the kids' app lets the
+ * browser thicken it (font-synthesis: weight) so headings stay heavier than body text. Rubik is a real
+ * variable font, so numbers keep their real weights.
+ * The logo ("חשבונדו", .splash-name) keeps its own font: owner's choice, 2026-12-13.
+ */
+:root {
+  --kids-words: "Varela Round", system-ui, sans-serif;
+  --kids-numbers: "Rubik", system-ui, sans-serif;
+  font-family: var(--kids-words);
+  font-synthesis: weight;
+}
+
+html :is(h1, h2, h3, .world, .cloud h1, .kr-message, .na-play, .na-caption, .na-bracelabel, .na-card-tag, .splash-bubble) {
+  font-family: var(--kids-words);
+}
+
+/* Numbers: the bare expression, the answer, the keys, codes, scores, and the digits drawn in the explanations. */
+html :is(.prompt-ltr, .answer-input, .answer-frac, .number-pad-button, .cloud-code-input, .cloud-code, .kr-score, .kr-of bdi,
+  .world-badge, .splash-sign, .progress-num) {
+  font-family: var(--kids-numbers);
+  font-synthesis: none;
+}
+html :is(.na-num, .na-tenlabel, .na-hoplabel, .na-partnum, .na-flagtext, .na-card-digit, .na-col-digit, .na-col-sign,
+  .na-col-small, .na-total, .na-figcount, .na-q, .st-num, .st-hop) {
+  font-family: var(--kids-numbers);
+  font-synthesis: none;
+  letter-spacing: 0; /* SVG text in WebKit (kb/traps) */
+}

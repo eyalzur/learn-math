@@ -80,7 +80,7 @@
   align-items: center;
   gap: 10px;
 }
-.kr-professor { width: 120px; margin-top: -40px; }
+.kr-professor { width: 104px; margin-top: -36px; }
 .kr-ring { position: relative; width: 168px; height: 168px; display: grid; place-items: center; }
 .kr-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
 .kr-ring-track { fill: none; stroke: var(--border); stroke-width: 12; }
@@ -93,22 +93,27 @@
 .kr-score { font: 800 3.4rem/1 var(--sans); color: var(--text-h); margin-top: -14px; }
 .kr-of { position: absolute; top: 62%; font-weight: 600; color: var(--text); font-size: 1rem; }
 .kr-message { margin: 2px 0 0; font: 700 1.3rem/1.35 var(--heading); color: var(--text-h); text-align: center; text-wrap: balance; }
-.kr-levels { list-style: none; display: flex; gap: 6px; padding: 4px; margin: 4px 0 0; background: var(--bg); border-radius: 999px; }
-.kr-level {
-  padding: 6px 14px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; color: var(--text);
-}
-.kr-level.done { color: var(--text-h); }
-.kr-level.done::before { content: "✓ "; }
-.kr-level.now { background: var(--accent); color: #fff; font-weight: 800; box-shadow: 0 3px 0 #e0559a; }
-.kr-level.up { animation: kr-up 600ms 900ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
-@keyframes kr-up { from { transform: scale(0.6); opacity: 0.3; } }
+/* The three levels as the map's buildings (UI pass round 2): reached ones in colour, the rest greyed like the sheet's locked ones. */
+.kr-levels { list-style: none; margin: 4px 0 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.kr-level { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px 8px; border-radius: 16px; background: var(--bg); border: 3px solid transparent; color: var(--text-h); font-size: 1rem; }
+.kr-level img { width: 52px; height: 52px; object-fit: contain; }
+.kr-level:not(.now):not(.done) img { filter: grayscale(1) opacity(0.45); }
+.kr-level:not(.now):not(.done) { color: #6b5b78; }
+.kr-level.now { background: #fff; border-color: #c4257a; }
+.kr-level-mark { min-height: 1.2em; font-size: 0.875rem; color: #5c4a6b; }
+.kr-down .kr-level.now { border-color: #9a7fe0; }
+.kr-level.up img { animation: kr-up 600ms 900ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes kr-up { from { transform: translateY(16px) scale(0.3); opacity: 0; } }
 .kr-topic { margin: 0; color: var(--text); font-size: 0.95rem; }
 .kr-topic b { color: var(--text-h); }
 .kr-dock { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
-.kr-home { align-self: center; }
+.kr-home {
+  min-height: 48px; padding: 0 22px; border-radius: 999px; border: 2px solid #e2d6ea; background: #fff;
+  color: #3f2a4f; font-size: 1.05rem; box-shadow: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .kr-ring-fill, .kr-level.up { animation: none; }
+  .kr-ring-fill, .kr-level.up img { animation: none; }
 }
 
 /* ---------------------------------------------------------------- one celebration per outcome */
@@ -149,3 +154,38 @@
 @media (prefers-reduced-motion: reduce) {
   .kr-ring::before, .kr-sparkles { animation: none; display: none; }
 }
+
+/* ---------------------------------------------------------------- leaving: ✕ closes, "→ חזרה" goes back (UI pass round 2) */
+.kid-close {
+  position: absolute; top: 10px; inset-inline-end: 10px; z-index: 2;
+  width: 44px; height: 44px; min-width: 0; padding: 0; aspect-ratio: 1; border-radius: 50%; border: 0;
+  display: grid; place-items: center; background: #fff; color: #3f2a4f; font-size: 1.2rem; line-height: 1;
+  box-shadow: 0 2px 6px rgba(63, 42, 79, 0.18); cursor: pointer; animation: none;
+}
+.kid-back {
+  position: absolute; top: 10px; inset-inline-start: 10px; z-index: 2;
+  min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid #e2d6ea; background: #fff;
+  color: #3f2a4f; font-size: 1rem; box-shadow: none; cursor: pointer; animation: none;
+}
+.kid-close:focus-visible, .kid-back:focus-visible { outline: 3px solid #c4257a; outline-offset: 2px; }
+.kid-close:active, .kid-back:active { transform: scale(0.94); }
+.kid-dialog { position: relative; }
+.kid-dialog .kid-dialog-title { margin: 6px 52px 12px; }
+.kid-dialog .kid-menu-avatar + .kid-dialog-title { margin-top: 0; }
+/* The settings dialog looks like the menu's other dialogs (UI pass round 2). */
+.kid-layer-settings .settings-dialog { position: relative; background: #fffaf3; border-radius: 22px; padding-top: 18px; }
+.kid-layer-settings .settings-title { text-align: center; margin: 6px 52px 14px; }
+/* The lesson's ✕ sits in the header row, not over a corner. */
+.kid-close.kid-close-inline { position: static; flex: none; }
+/* New profile: the kids' dialog look (cream card, round corners, centred title, ✕ in the corner). */
+.create-student-dialog { position: relative; background: #fffaf3; border-radius: 22px; }
+.create-student-title { text-align: center; margin: 6px 52px 4px; }
+/* The professor on the landing screen stands in the middle, over the name. */
+.cloud-landing-prof { align-self: center; width: 150px; }
+/* The read-aloud button is for the child who can't read yet: big enough to notice. */
+.practice:has(.practice-dock) .speak-button { font-size: 22px; opacity: 0.9; }
+/* Lesson progress as the map's own bar: one segment per question. */
+.lesson-bar { display: grid; grid-auto-flow: column; gap: 4px; height: 8px; margin: 0 4px 6px; }
+.lesson-bar > span { border-radius: 4px; background: #ffd6ea; }
+.lesson-bar > span.done { background: #c4257a; }
+.lesson-bar > span.now { background: #fff; box-shadow: inset 0 0 0 2px #c4257a; }

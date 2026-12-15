@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CloseButton } from "../cloud/NavButtons";
 
 interface QuestionScreenTemplateProps {
   /** Back/exit action — every question screen has exactly one. */
@@ -9,6 +10,8 @@ interface QuestionScreenTemplateProps {
   /** The header's right-aligned secondary text — a progress counter or a grade label;
    *  the template doesn't care which, it's always just one short line. */
   headerRightLabel: string;
+  /** Where the lesson is, drawn as a bar of segments under the header (UI pass round 2): `at` is 0-based. */
+  progress?: { at: number; total: number };
 
   /** The screen's title. `TopicLesson` composes its own trailing page-badge span
    *  inside this node exactly as it does today — the template has no opinion on that. */
@@ -67,6 +70,7 @@ export function QuestionScreenTemplate({
   onBack,
   headerSecondaryAction,
   headerRightLabel,
+  progress,
   title,
   aboveProblem,
   problemText,
@@ -78,13 +82,18 @@ export function QuestionScreenTemplate({
 }: QuestionScreenTemplateProps) {
   return (
     <div className="practice">
+      {/* Leaving a lesson closes it (the map picks it up again later): the ✕ every kids' layer has, in the
+          corner where a line ends; the progress where it starts (UI pass round 2, docs/features/kids-ui-pass-2). */}
       <div className="practice-header">
-        <button className="link-button" onClick={onBack}>
-          ← חזרה
-        </button>
-        {headerSecondaryAction}
         <span className="progress">{headerRightLabel}</span>
+        {headerSecondaryAction}
+        <CloseButton onClick={onBack} label="יציאה מהשיעור" className="kid-close-inline" />
       </div>
+      {progress && progress.total > 1 && (
+        <div className="lesson-bar" aria-hidden="true">
+          {Array.from({ length: progress.total }, (_, i) => <span key={i} className={i < progress.at ? "done" : i === progress.at ? "now" : undefined} />)}
+        </div>
+      )}
       {title}
       {aboveProblem}
       <div className={`problem-box problem-box-card ${isWordProblem ? "box-rtl" : "box-ltr"}`}>

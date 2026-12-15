@@ -2,7 +2,7 @@
    then the block that holds a drawing inside the "איך פותרים?" panel. */
 .na-svg { width: 100%; height: auto; direction: ltr; background: var(--bg); border-radius: 14px; }
 .na-caption { white-space: pre-line; min-height: 3em; margin: 0; font-size: 17px; line-height: 1.45; color: var(--text-h); }
-.na-play { align-self: flex-start; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 0; background: var(--accent); color: #fff; font: 600 17px var(--sans); cursor: pointer; }
+.na-play { align-self: flex-start; min-height: 44px; padding: 0 22px; border-radius: 999px; border: 0; background: var(--accent-strong, #c4257a); color: #fff; font: 600 17px var(--sans); cursor: pointer; }
 .na-play:focus-visible { outline: 3px solid var(--text-h); outline-offset: 2px; }
 
 /* SVG */
@@ -55,7 +55,7 @@
 .na-col-digit.r { fill: var(--text-h); }
 .na-col-digit.struck { opacity: .45; }
 .na-col-sign { font: 700 24px var(--heading); fill: var(--text-h); text-anchor: middle; }
-.na-col-small { font: 700 14px var(--heading); fill: #e08a00; text-anchor: middle; }
+.na-col-small { font: 700 14px var(--heading); fill: #9a4300; text-anchor: middle; }
 .na-strike { stroke: #e08a00; stroke-width: 2.2; stroke-linecap: round; }
 .na-rule { stroke: var(--text-h); stroke-width: 2; stroke-linecap: round; }
 .na-answer-ring { fill: none; stroke: #ffc93c; stroke-width: 3; }
@@ -64,8 +64,8 @@
 /* Grade 2: groups (multiplication, division). */
 .na-plate { fill: #fff; stroke: var(--border, #e5d5df); stroke-width: 1.2; }
 .na-total { font: 700 15px var(--heading); fill: var(--text-h); text-anchor: middle; }
-.na-total.last { fill: #e08a00; font-size: 17px; }
-.na-q.small { font-size: 16px; fill: #e08a00; }
+.na-total.last { fill: #9a4300; font-size: 17px; }
+.na-q.small { font-size: 16px; fill: #9a4300; }
 
 /* Grade 2: shapes and solids. */
 .na-fig-body { fill: none; stroke: var(--text-h); stroke-width: 2; stroke-linejoin: round; }
