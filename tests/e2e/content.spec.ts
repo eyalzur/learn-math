@@ -613,7 +613,8 @@ test("exactly sixteen place-value questions draw their box", () => {
   };
 
   const all = everyQuestion();
-  const eligible = all.filter(({ q }) => expected(q) === q.answer);
+  // The size pins the content that existed then; new topics are checked by the line below.
+  const eligible = existingOnly(all).filter(({ q }) => expected(q) === q.answer);
   expect(eligible.length, "the set of box-drawable questions changed size").toBe(16);
 
   const disagreements = all
