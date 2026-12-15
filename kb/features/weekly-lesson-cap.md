@@ -25,3 +25,4 @@ PR: [#129](https://github.com/eyalzur/learn-math/pull/129)
 * [product-spec](../../docs/features/weekly-lesson-cap/product-spec.md)
 * [status](../../docs/features/weekly-lesson-cap/status.md)
 * [tests](../../docs/features/weekly-lesson-cap/tests.md)
+* **עתיד (2026-12-13):** מבחן שנבנה מהרמות שהילד כבר עבר, במקום מספר שאלות שההורה קובע — "לעתיד". ראו [kids-ui-pass-2](/features/kids-ui-pass-2.md).

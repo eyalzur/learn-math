@@ -385,6 +385,7 @@ export function Practice({
         onExit();
       }}
       headerRightLabel={`שאלה ${index + 1} מתוך ${lesson.questions.length}`}
+      progress={{ at: index, total: lesson.questions.length }}
       title={
         titleBadge ? (
           <h2 className="practice-title">
@@ -403,7 +404,7 @@ export function Practice({
             type="button"
             className="speak-button"
             onClick={() => toggleSpeech("question")}
-            aria-label={speakingBox === "question" ? "עצרו את ההקראה" : "הקריאו לי את השאלה"}
+            aria-label={speakingBox === "question" ? "עצירת ההקראה" : "הקראת השאלה"}
           >
             {speakingBox === "question" ? "⏹" : "🔊"}
           </button>
@@ -457,7 +458,7 @@ export function Practice({
             className="answer-input answer-frac"
             role="textbox"
             aria-readonly="true"
-            aria-label={`התשובה שלכם: שבר, ${answerInput.split("/")[0]} חלקי ${answerInput.split("/")[1] || "?"}`}
+            aria-label={`התשובה: שבר, ${answerInput.split("/")[0]} חלקי ${answerInput.split("/")[1] || "?"}`}
             aria-disabled={feedback !== null}
           >
             <span className="answer-frac-num">{answerInput.split("/")[0]}</span>
@@ -484,7 +485,7 @@ export function Practice({
           }}
           disabled={feedback !== null}
           autoFocus
-          aria-label="התשובה שלכם"
+          aria-label="התשובה"
           placeholder="התשובה"
         />
         )}
@@ -602,7 +603,7 @@ export function Practice({
                 type="button"
                 className="speak-button"
                 onClick={() => toggleSpeech("diagnosis")}
-                aria-label={speakingBox === "diagnosis" ? "עצרו את ההקראה" : "הקריאו לי מה קרה"}
+                aria-label={speakingBox === "diagnosis" ? "עצירת ההקראה" : "הקראת ההסבר"}
               >
                 {speakingBox === "diagnosis" ? "⏹" : "🔊"}
               </button>

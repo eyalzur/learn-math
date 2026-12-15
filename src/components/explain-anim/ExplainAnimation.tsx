@@ -29,10 +29,10 @@ export function ExplainAnimation({ anim, autoPlayMs }: { anim: AnimSpec; autoPla
     <figure className="na-block" data-anim={anim.kind}>
       <SceneSvg scene={scene} p={p} />
       <figcaption className="na-caption" aria-live="polite">
-        {(caption ?? "לחצו על ״הראו לי״ ונראה איך פותרים.").split("\n").map(nikud).join("\n")}
+        {(caption ?? "לוחצים על ״מראים לי״ ורואים איך פותרים.").split("\n").map(nikud).join("\n")}
       </figcaption>
       <button className="na-play" type="button" onClick={play}>
-        {!started ? "הראו לי" : done ? "שוב" : "מההתחלה"}
+        {!started ? "מראים לי" : done ? "שוב" : "מההתחלה"}
       </button>
     </figure>
   );

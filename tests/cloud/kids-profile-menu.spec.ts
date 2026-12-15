@@ -67,7 +67,7 @@ test('5: closing or cancelling a dialog goes back to the menu; the menu goes bac
   const { kid } = await linkedKid(browser);
   await avatar(kid).click();
   await menu(kid).locator('.kid-menu-row', { hasText: 'הפרופיל שלי' }).click();
-  await kid.getByRole('button', { name: 'ביטול' }).click();
+  await kid.getByRole('button', { name: 'חזרה' }).click();
   await expect(menu(kid)).toBeVisible();
   await kid.getByRole('button', { name: /בחירת כיתה/ }).click();
   await kid.getByRole('button', { name: 'חזרה' }).click();

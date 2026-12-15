@@ -11,6 +11,7 @@ import { Practice } from "../components/Practice";
 import { SchoolWorld, type WorldTopic } from "./SchoolWorld";
 import { hasAnySettings } from "../lib/settingsVisibility";
 import { LevelResult } from "./LevelResult";
+import { artOf } from "./worldArt";
 import { KidMenu } from "./KidMenu";
 import { ProfessorReaction } from "./ProfessorReaction";
 import { ApiError, type ChildMe, type CloudApi, type FinishResult, type SessionView, type TopicLevelView } from "./server/types";
@@ -18,7 +19,7 @@ import { ApiError, type ChildMe, type CloudApi, type FinishResult, type SessionV
 type Screen =
   | { name: "home" }
   | { name: "practice"; session: SessionView; questions: Question[] }
-  | { name: "result"; result: FinishResult; topic: Topic };
+  | { name: "result"; result: FinishResult; topic: Topic; gradeId: string };
 
 const CODE_TEXT = "מקלידים את הקוד של ההורים";
 const STOP_TEXT = "בקשו מההורים להמשיך";
@@ -80,7 +81,7 @@ export function ChildApp({ api, initialCode, onLeave }: { api: CloudApi; initial
   }, [load]);
 
   if (!me) {
-    return <div className="cloud"><div className="cloud-card"><h1>{offline ? "אין חיבור עכשיו" : "רגע…"}</h1>{offline && <button className="cloud-btn" onClick={() => void load()}>נסו שוב</button>}</div></div>;
+    return <div className="cloud"><div className="cloud-card"><h1>{offline ? "אין חיבור עכשיו" : "רגע…"}</h1>{offline && <button className="cloud-btn" onClick={() => void load()}>מנסים שוב</button>}</div></div>;
   }
 
   // The grade the child last chose (spec M1), else the one they registered with.
@@ -162,7 +163,7 @@ export function ChildApp({ api, initialCode, onLeave }: { api: CloudApi; initial
             // Offline: the score is known here; the level change is not, so it is not shown.
             const result: FinishResult = fromServer ?? { score: lessonScore(correctCount, total), correct: correctCount, total, played: null, before: null, after: null, topicScore: null };
             const topic = gradeById(session.gradeId).topicSets.find((t) => t.id === session.topicId)!;
-            setScreen({ name: "result", result, topic });
+            setScreen({ name: "result", result, topic, gradeId: session.gradeId });
             void loadTopics();
           }}
           onExit={() => setScreen({ name: "home" })}
@@ -176,6 +177,7 @@ export function ChildApp({ api, initialCode, onLeave }: { api: CloudApi; initial
     return (
       <LevelResult
         result={screen.result}
+        art={artOf(screen.gradeId)}
         nextLevel={screen.result.after}
         onNext={() => void start(screen.topic, screen.result.after ?? undefined)}
         onHome={() => {

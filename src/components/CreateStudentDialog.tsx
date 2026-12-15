@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Grade } from "../data/curriculum";
 import { AvatarPicker } from "./AvatarPicker";
+import { CloseButton } from "../cloud/NavButtons";
 
 export interface CreateStudentDialogProps {
   open: boolean;
@@ -41,23 +42,24 @@ export function CreateStudentDialog({ open, grades, onCreate, onClose }: CreateS
         aria-labelledby="create-student-title"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* ✕ in the corner, like every kids' layer (UI pass round 2); the copy speaks to the child, no "/ה". */}
+        <CloseButton onClick={onClose} />
         <h2 className="create-student-title" id="create-student-title">
-          תלמיד/ה חדש/ה
+          פרופיל חדש
         </h2>
 
         <label className="create-student-label" htmlFor="create-student-name">
-          שם
+          איך קוראים לך?
         </label>
         <input
           id="create-student-name"
           className="create-student-input"
           type="text"
           value={name}
-          placeholder="לדוגמה: דנה"
           onChange={(e) => setName(e.target.value)}
         />
 
-        <p className="create-student-label">כיתה רגילה</p>
+        <p className="create-student-label">באיזו כיתה?</p>
         <div className="grade-list create-student-grade-list">
           {grades.map((grade) => (
             <button
@@ -77,15 +79,12 @@ export function CreateStudentDialog({ open, grades, onCreate, onClose }: CreateS
         </div>
         <p className="create-student-hint">אפשר ללמוד מכל כיתה גם אחר כך</p>
 
-        <p className="create-student-label">תמונה (לא חובה)</p>
+        <p className="create-student-label">בוחרים חיה (לא חובה)</p>
         <AvatarPicker compact value={avatar} onChange={(id) => setAvatar(id === avatar ? null : id)} />
 
         <div className="settings-actions">
           <button type="button" onClick={submit} disabled={!trimmedName}>
             יצירה
-          </button>
-          <button type="button" className="secondary" onClick={onClose}>
-            ביטול
           </button>
         </div>
       </div>

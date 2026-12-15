@@ -29,6 +29,8 @@ import observatory3 from "../assets/world/themes/observatory-l3.webp";
 
 export type Art = readonly [string, string, string];
 export const SCHOOL_ART: Art = [l1, l2, l3];
+/** A grade's three buildings (its style), or the default school. */
+export const artOf = (gradeId: string): Art => GRADE_ART[gradeId] ?? SCHOOL_ART;
 
 /** Each grade has its own architecture (user's choice, 2026-11-29; ג׳ ד׳ ה׳ ז׳ chosen 2026-12-05,
  *  docs/features/kids-profile-menu — cut from the concept sheets in

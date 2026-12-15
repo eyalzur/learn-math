@@ -19,7 +19,7 @@ export async function createKidProfile(page: Page, name: string, grade = 'כית
   await page.goto(path);
   await page.getByRole('button', { name: 'פרופיל חדש' }).click();
   const dialog = page.getByRole('dialog');
-  await dialog.getByLabel('שם', { exact: true }).fill(name);
+  await dialog.getByLabel('איך קוראים לך?', { exact: true }).fill(name);
   await dialog.locator('.grade-card', { hasText: grade }).click();
   if (avatar) await dialog.getByRole('button', { name: avatar }).click();
   await dialog.getByRole('button', { name: 'יצירה' }).click();

@@ -53,5 +53,5 @@ test('AC3: after a wrong answer the explanation animation starts by itself, abou
   await answerQuestion(kid, 999999);
   const play = kid.locator('.na-play');
   await expect(play).toBeVisible();
-  await expect(play).toHaveText(/מההתחלה|שוב/, { timeout: 4000 }); // no tap on "הראו לי"
+  await expect(play).toHaveText(/מההתחלה|שוב/, { timeout: 4000 }); // no tap on "מראים לי"
 });

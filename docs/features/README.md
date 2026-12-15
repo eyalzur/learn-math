@@ -119,4 +119,5 @@ architecture, implementation notes, and tests.
 | סבב UI על אפליקציית הילדים (סבב 1) | 🟢 done — מוזג ל-main | [status](./kids-ui-pass/status.md) |
 | פתיחת בית ספר במפה: החלפה רכה | 🟢 done — מוזג ל-main | [status](./school-open-motion/status.md) |
 | פתיחת בית ספר במפה: החלקה למרכז עם קפיץ | 🟢 done — מוזג ל-main | [status](./school-open-bounce/status.md) |
+| סבב UI על אפליקציית הילדים (סבב 2) | 🟢 done — מוזג ל-main | [status](./kids-ui-pass-2/status.md) |
 | הסרת האפליקציה הישנה | 🟢 done — מוזג ל-main | [status](./remove-old-app/status.md) |
