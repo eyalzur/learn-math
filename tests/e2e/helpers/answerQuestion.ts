@@ -27,7 +27,17 @@ export async function answerQuestion(page: Page, value: number | string) {
   // and no number pad. Tapping one is the answer. A value that is not one of the two numbers is how
   // callers say "answer this wrongly" (a sentinel like 999999), so the wrong button is tapped.
   const choices = page.getByRole("group", { name: "בחרו תשובה" }).getByRole("button");
-  if ((await choices.count()) === 2) {
+  // A tap-to-answer question with labels (docs/features/choice-answers/): `value` is the label to
+  // tap ("<", "נכון"), or a number that is not one of them, which taps the first wrong-looking one.
+  const n = await choices.count();
+  if (n >= 2 && typeof value === "string") {
+    const labels = (await choices.allInnerTexts()).map((t) => t.replace(/[✓✗]/g, "").trim());
+    const index = labels.indexOf(value);
+    await choices.nth(index >= 0 ? index : 0).click();
+    await expect(choices.nth(0)).toBeDisabled();
+    return;
+  }
+  if (n === 2) {
     const labels = (await choices.allInnerTexts()).map((t) => t.trim());
     let index = labels.findIndex((t) => t === String(value));
     if (index < 0) {

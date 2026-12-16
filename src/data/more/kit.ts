@@ -23,6 +23,10 @@ export interface QDef {
   analogy: string;
   anim: ExplainAnimation;
   choices?: readonly [number, number];
+  /** Tap-to-answer labels (docs/features/choice-answers/); `answer` is the right one's index. */
+  options?: readonly string[];
+  /** With `options`: the number the explanation picture ends on. */
+  animValue?: number;
   /** The answer typed as a fraction, numerator and denominator (`answer` is then n / d). */
   frac?: readonly [number, number];
   /** Only for "צמצמו" questions: an equal fraction that is not in lowest terms is wrong. */

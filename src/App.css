@@ -3048,6 +3048,28 @@ body:has(
   cursor: default;
 }
 
+/* Three or four buttons (docs/features/choice-answers/): "<  =  >" in one row, four options in
+   two rows of two. Words ("לא נכון", "מקבילית") are set smaller so they fit on one line. */
+.two-choice.choice-3 {
+  max-width: 380px;
+  gap: 12px;
+}
+.two-choice.choice-4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.two-choice.choice-3 .two-choice-button,
+.two-choice.choice-4 .two-choice-button {
+  min-height: 88px;
+}
+.two-choice.choice-words .two-choice-number {
+  font-size: 26px;
+  line-height: 1.15;
+  padding: 0 6px;
+  overflow-wrap: anywhere;
+}
+
 .two-choice-next {
   display: flex;
   justify-content: center;
