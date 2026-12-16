@@ -4,7 +4,7 @@ title: "כפתורי תשובה עם תוויות — 2 עד 4 אפשרויות"
 description: "שאלה יכולה להציג 2–4 כפתורים עם תוויות (<, =, >, נכון/לא נכון, מילים) במקום מקלדת מספרים; התשובה היא אינדקס התווית הנכונה."
 tags: [feature, choice, buttons, options, rtl]
 x-kb-aliases: ["choice-answers", "options", "ChoiceButtons", "TwoChoiceButtons", "animValue", "כפתורי תשובה", "בחירה מאפשרויות"]
-status: draft
+status: stable
 sources:
   - {id: curriculum, title: "curriculum.ts", resource: ../../src/data/curriculum.ts, x-kb-hash: "b3aaf738"}
   - {id: anim, title: "explainAnimation.ts", resource: ../../src/data/explainAnimation.ts, x-kb-hash: "ddaa121f"}
