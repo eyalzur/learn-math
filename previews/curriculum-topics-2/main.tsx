@@ -45,7 +45,13 @@ function seeded(seed: number) {
   let s = seed;
   return () => ((s = (s * 16807) % 2147483647) / 2147483647);
 }
+const cache = new Map<string, Q[]>();
 function samples(def: TopicDef, tier: number): Q[] {
+  const k = `${def.id}/${tier}`;
+  if (!cache.has(k)) cache.set(k, makeSamples(def, tier));
+  return cache.get(k)!;
+}
+function makeSamples(def: TopicDef, tier: number): Q[] {
   const gen = generatorOf(def), rng = seeded(tier * 1009 + def.id.length * 31 + 7), out: Q[] = [], seen = new Set<string>(), kinds = new Map<string, number>();
   for (let i = 0; out.length < PER_TIER && i < 400; i++) {
     const q = gen(tier, rng) as Q;
@@ -59,7 +65,7 @@ function samples(def: TopicDef, tier: number): Q[] {
   return out;
 }
 
-function Card({ q }: { q: Q }) {
+function Card({ q, note, onNote }: { q: Q; note: string; onNote: (v: string) => void }) {
   const scene = useMemo(() => {
     const a = explainAnimation(q);
     return a ? sceneFor(a) : null;
@@ -79,6 +85,10 @@ function Card({ q }: { q: Q }) {
         />
       )}
       {scene ? <Player q={q} scene={scene} /> : <p className="na-caption">⚠️ אין אנימציה</p>}
+      <label className="ct-note">
+        הערה על השאלה הזו
+        <textarea value={note} onChange={(e) => onNote(e.target.value)} rows={2} placeholder="מה לא טוב כאן? (נשמר לבד)" />
+      </label>
     </article>
   );
 }
@@ -136,7 +146,16 @@ function Demo() {
     setNotes(next);
     try { localStorage.setItem(NOTES_KEY, JSON.stringify(next)); } catch { /* sandboxed */ }
   };
-  const compiled = GRADES.flatMap((g) => g.topics.filter((t) => notes[t.id]?.trim()).map((t) => `[כיתה ${g.label}] ${t.id} — ${t.title}: ${notes[t.id].trim()}`)).join("\n");
+  // Notes are keyed "<topic id>/<tier>/<n>"; a key without "/" is a topic note from the earlier page.
+  const compiled = GRADES.flatMap((g) => g.topics.flatMap((t) => {
+    const lines: string[] = [];
+    if (notes[t.id]?.trim()) lines.push(`[כיתה ${g.label}] ${t.id} — ${t.title} (כל הנושא): ${notes[t.id].trim()}`);
+    [1, 2, 3].forEach((tier) => samples(t, tier).forEach((q, n) => {
+      const v = notes[`${t.id}/${tier}/${n + 1}`]?.trim();
+      if (v) lines.push(`[כיתה ${g.label}] ${t.id} — ${t.title} · רמה ${tier} · שאלה ${n + 1} ("${q.prompt.replace(/[\u2066-\u2069]/g, "")}", תשובה ${ansText(q)}): ${v}`);
+    }));
+    return lines;
+  })).join("\n");
   const copyAll = () => {
     const el = allRef.current;
     let ok = false;
@@ -155,7 +174,7 @@ function Demo() {
     <main className="na-page">
       <h1>עוד {total} נושאים — כיתות א׳ עד ח׳</h1>
       <p className="na-intro">
-        לפי תוכנית הלימודים של משרד החינוך. בכל נושא שלוש רמות, ובכל רמה שאלות לדוגמה מהמחולל: הרמזים, השלבים והאנימציה של "איך פותרים?". שאלות עם כפתורים מראות את הכפתורים, והתשובה הנכונה מסומנת.
+        לפי תוכנית הלימודים של משרד החינוך. בכל נושא שלוש רמות, ובכל רמה שאלות לדוגמה מהמחולל: הרמזים, השלבים והאנימציה של "איך פותרים?". שאלות עם כפתורים מראות את הכפתורים, והתשובה הנכונה מסומנת. מתחת לכל שאלה יש מקום להערה; בסוף לוחצים "העתיקו את כל ההערות" ומדביקים לי.
       </p>
       <nav className="na-tabs grades" aria-label="כיתה">
         {GRADES.map((g) => (
@@ -168,21 +187,20 @@ function Demo() {
           <a key={t.id} href={`#${grade.id}/${t.id}`} aria-current={t.id === topic.id ? "page" : undefined}>{t.title}</a>
         ))}
       </nav>
-      <label className="ct-note">
-        הערה על "{topic.title}":
-        <textarea value={notes[topic.id] ?? ""} onChange={(e) => setNote(topic.id, e.target.value)} rows={2} placeholder="מה לשנות בנושא הזה? (נשמר אוטומטית)" />
-      </label>
       {tiers.map((qs, i) => (
         <section key={`${topic.id}-${i}`} className="na-section">
           <h2>רמה {i + 1}</h2>
           <p className="na-tier-note">{topic.tierNotes[i]}</p>
           <div className="na-grid">
-            {qs.map((q) => <Card key={q.id} q={q} />)}
+            {qs.map((q, n) => {
+              const key = `${topic.id}/${i + 1}/${n + 1}`;
+              return <Card key={q.id} q={q} note={notes[key] ?? ""} onNote={(v) => setNote(key, v)} />;
+            })}
           </div>
         </section>
       ))}
       <aside className="ct-summary">
-        <strong>ההערות שלכם ({Object.values(notes).filter((v) => v.trim()).length})</strong>
+        <strong>ההערות שלכם ({compiled ? compiled.split("\n").length : 0}) — מכל הנושאים</strong>
         <textarea ref={allRef} readOnly value={compiled} rows={2} aria-label="כל ההערות" />
         <button type="button" onClick={copyAll}>העתיקו את כל ההערות</button> <span>{copied}</span>
       </aside>

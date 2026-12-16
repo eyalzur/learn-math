@@ -17,3 +17,7 @@
 .ct-note textarea { width: 100%; font: 15px/1.4 inherit; border-radius: 10px; border: 1.5px solid var(--border); padding: 8px; }
 .na-card .two-choice { margin: 8px 0; }
 .ct-summary textarea { max-height: 64px; }
+.na-card .ct-note { margin: 10px 0 0; font-size: 14px; color: var(--text); }
+.na-card .ct-note textarea { font-size: 15px; min-height: 52px; }
+.ct-note textarea:not(:placeholder-shown) { border-color: #c2185b; background: #fff8fb; }
+.ct-note textarea, .ct-summary textarea { font-family: inherit; }
