@@ -7,9 +7,9 @@
 - [x] Implementation — developer — 2026-12-16
 - [x] Tests — qa — 2026-12-16
 
-**Current phase:** tests — ממתין ל-PR
+**Current phase:** done — מוזג ל-`main`
 **Branch:** `feature/curriculum-topics-2` (on top of `feature/choice-answers`)
-**PR:** https://github.com/eyalzur/learn-math/pull/174
+**PR:** https://github.com/eyalzur/learn-math/pull/174 — מוזג 2026-12-16
 
 ## Open questions / blockers
 None.

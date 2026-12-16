@@ -4,7 +4,7 @@ title: "curriculum-topics-2 — 77 נושאי תרגול חדשים לפי תו�
 description: "77 נושאי תרגול חדשים בכיתות א׳–ח׳ (מחולל שאלות לכל נושא, שלוש רמות), רבים עם כפתורי תשובה; נוספו בסוף מערך הנושאים של כל כיתה."
 tags: [feature, topics, curriculum, grades, choice]
 x-kb-aliases: ["77 נושאים", "נושאי תוכנית 2", "GRADE1_EXTRA", "gradeNExtra"]
-status: draft
+status: stable
 sources:
   - {id: research, title: "דף המחקר מול תוכנית משרד החינוך", resource: "https://claude.ai/artifact/8QarwXsaqC1do6ZBM1EZHV"}
   - {id: docs, title: "docs/features/curriculum-topics-2/status.md", resource: ../../docs/features/curriculum-topics-2/status.md, x-kb-hash: ""}
