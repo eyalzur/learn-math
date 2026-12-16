@@ -1,5 +1,6 @@
 import type { ExplainAnimation } from "../explainAnimation";
 import { type QDef, type Rng, type TopicDef, bt, ltr, oneOf, pick, randInt } from "./kit";
+import { GRADE2_EXTRA } from "./grade2Extra";
 
 /** Grade 2 (ב׳): three new topics, after the existing nine. Numbers up to 100. */
 
@@ -180,4 +181,5 @@ export const twoSteps: TopicDef = {
   tiers: [(rng) => twoStep(rng, 20), (rng) => twoStep(rng, 100), (rng) => oneOf(rng, groupsPlus, (r) => twoStep(r, 100))],
 };
 
-export const GRADE2_MORE: TopicDef[] = [timesTable, numberLine100, twoSteps];
+// docs/features/curriculum-topics-2: ten more, after these.
+export const GRADE2_MORE: TopicDef[] = [timesTable, numberLine100, twoSteps, ...GRADE2_EXTRA];

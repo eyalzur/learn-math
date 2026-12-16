@@ -1,4 +1,5 @@
 import { type QDef, type Rng, type TopicDef, bt, compareOnLine, ltr, oneOf, pick, randInt, shuffle } from "./kit";
+import { GRADE1_EXTRA } from "./grade1Extra";
 
 /** Grade 1 (א׳): six new topics, added after the existing five. Numbers up to 100. */
 
@@ -353,4 +354,5 @@ export const patterns1: TopicDef = {
   tiers: [(rng) => seqQ(rng, [1, 2], 20, false, false), (rng) => seqQ(rng, [2, 5, 10], 50, false, false), (rng) => seqQ(rng, [2, 5, 10], 100, true, rng() < 0.4)],
 };
 
-export const GRADE1_MORE: TopicDef[] = [numbers100, roundTens, word20, shapes1, lengths1, patterns1];
+// docs/features/curriculum-topics-2: ten more, after these.
+export const GRADE1_MORE: TopicDef[] = [numbers100, roundTens, word20, shapes1, lengths1, patterns1, ...GRADE1_EXTRA];

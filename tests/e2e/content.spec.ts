@@ -1,5 +1,15 @@
 import { test, expect } from "@playwright/test";
 import { evalLine } from "../../src/data/moreAnim";
+import { explainAnimation } from "../../src/data/explainAnimation";
+import { generatorOf } from "../../src/data/more/kit";
+import { GRADE1_EXTRA } from "../../src/data/more/grade1Extra";
+import { GRADE2_EXTRA } from "../../src/data/more/grade2Extra";
+import { GRADE3_EXTRA } from "../../src/data/more/grade3Extra";
+import { GRADE4_EXTRA } from "../../src/data/more/grade4Extra";
+import { GRADE5_EXTRA } from "../../src/data/more/grade5Extra";
+import { GRADE6_EXTRA } from "../../src/data/more/grade6Extra";
+import { GRADE7_EXTRA } from "../../src/data/more/grade7Extra";
+import { GRADE8_EXTRA } from "../../src/data/more/grade8Extra";
 import { grades, promptSegments } from "../../src/data/curriculum";
 import type { Question } from "../../src/data/curriculum";
 import { explainQuestion } from "../../src/data/explain";
@@ -613,7 +623,8 @@ test("exactly sixteen place-value questions draw their box", () => {
   };
 
   const all = everyQuestion();
-  const eligible = all.filter(({ q }) => expected(q) === q.answer);
+  // The size pins the content that existed then; new topics are checked by the line below.
+  const eligible = existingOnly(all).filter(({ q }) => expected(q) === q.answer);
   expect(eligible.length, "the set of box-drawable questions changed size").toBe(16);
 
   const disagreements = all
@@ -1647,4 +1658,37 @@ test("a generated question's 'X עשרה/עשרות ועוד/פחות Y עשרה
     }
   }
   expect(wrong, `\n${wrong.join("\n")}\n`).toEqual([]);
+});
+
+/**
+ * docs/features/curriculum-topics-2: the ~80 topics added from the Ministry's curriculum are
+ * all generators, and the written levels hold only 30 of each. In practice a child meets
+ * 20 fresh questions a lesson, so the same `RULES`, a working picture, and a sane answer
+ * are checked on 150 generated questions per tier of every one of them.
+ */
+test("every generated question of the curriculum-topics-2 topics passes every rule and has its picture", () => {
+  const extras = [GRADE1_EXTRA, GRADE2_EXTRA, GRADE3_EXTRA, GRADE4_EXTRA, GRADE5_EXTRA, GRADE6_EXTRA, GRADE7_EXTRA, GRADE8_EXTRA];
+  const rng = seededRng(2026);
+  const problems: string[] = [];
+  extras.forEach((defs) => {
+    for (const def of defs) {
+      const gen = generatorOf(def);
+      for (let tier = 1; tier <= 3; tier++) {
+        for (let i = 0; i < 150; i++) {
+          const q = gen(tier, rng);
+          const tag = `${def.id} t${tier} "${q.prompt}"`;
+          if (!Number.isFinite(q.answer)) problems.push(`${tag}: answer ${q.answer}`);
+          if (/NaN|undefined|Infinity/.test(JSON.stringify(q))) problems.push(`${tag}: NaN/undefined in the question`);
+          if (q.options && (q.answer < 0 || q.answer >= q.options.length || !Number.isInteger(q.answer))) problems.push(`${tag}: answer index ${q.answer}`);
+          if (!explainAnimation(q)) problems.push(`${tag}: no picture`);
+          for (const rule of RULES) {
+            const p = rule.check(q, def.grade);
+            if (p) problems.push(`${tag} — ${rule.name}: ${p}`);
+          }
+        }
+      }
+    }
+  });
+  const unique = [...new Set(problems.map((p) => p.replace(/"[^"]*"/, "").trim() + " :: " + p))].slice(0, 60);
+  expect(unique, `\n${unique.join("\n")}\n`).toEqual([]);
 });

@@ -123,3 +123,4 @@ architecture, implementation notes, and tests.
 | הסרת האפליקציה הישנה | 🟢 done — מוזג ל-main | [status](./remove-old-app/status.md) |
 | כדור על מדרגות ופאי שנחתך | 🟢 done — מוזג ל-main | [status](./stairs-pie-animations/status.md) |
 | כפתורי תשובה חדשים: < = >, נכון / לא נכון, בחירה | 🟢 done — מוזג ל-main | [status](./choice-answers/status.md) |
+| עוד 77 נושאים לכל הכיתות (לפי תוכנית הלימודים) | 🟢 done — מוזג ל-main | [status](./curriculum-topics-2/status.md) |

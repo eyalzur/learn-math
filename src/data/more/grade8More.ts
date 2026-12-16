@@ -1,4 +1,5 @@
 import { type QDef, type Rng, type TopicDef, bt, ltr, num, oneOf, pick, r2, randInt } from "./kit";
+import { GRADE8_EXTRA } from "./grade8Extra";
 
 /** Grade 8 (ח׳): five new topics, after the existing seven. */
 
@@ -221,5 +222,6 @@ export const statistics8: TopicDef = {
   tiers: [(rng) => statQ(rng, rng() < 0.5 ? "range" : "mean"), (rng) => statQ(rng, rng() < 0.6 ? "median" : "mean"), (rng) => oneOf(rng, probPercent, (r) => statQ(r, "median"))],
 };
 
-export const GRADE8_MORE: TopicDef[] = [systems8, inequalities8, shortMul8, similarity8, statistics8];
+// docs/features/curriculum-topics-2: more, after these.
+export const GRADE8_MORE: TopicDef[] = [systems8, inequalities8, shortMul8, similarity8, statistics8, ...GRADE8_EXTRA];
 

@@ -1,4 +1,5 @@
 import { type QDef, type Rng, type TopicDef, bt, frac, ltr, num, oneOf, pick, randInt } from "./kit";
+import { GRADE3_EXTRA } from "./grade3Extra";
 
 /** Grade 3 (ג׳) — a new grade, nine topics. Numbers up to 10,000. */
 
@@ -406,4 +407,5 @@ export const charts3: TopicDef = {
   tiers: [(rng) => chartQ(rng, "value", false), (rng) => chartQ(rng, "diff", false), (rng) => chartQ(rng, rng() < 0.5 ? "sum" : "max", true)],
 };
 
-export const GRADE3: TopicDef[] = [numbers10k, column10k, timesDiv3, mulDiv1, remainder3, fractions3, measures3, polygons3, charts3];
+// docs/features/curriculum-topics-2: more, after these.
+export const GRADE3: TopicDef[] = [numbers10k, column10k, timesDiv3, mulDiv1, remainder3, fractions3, measures3, polygons3, charts3, ...GRADE3_EXTRA];
